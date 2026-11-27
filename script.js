@@ -25,7 +25,7 @@ import { layerRotHelp } from "./layerRot.js";
 import { patternRecog } from "./patternRecog.js";
 import { genScramb } from "./scrambleGen.js";
 import { shakeHelp } from "./shake.js";
-import { titleRepel } from "./repel.js";
+import { textInteraction } from "./textInteraction.js";
 
 // this is for the random scramble generation
 // so yeah i can add middle layers like r u b <- lowercase (maybe i'll add it later)
@@ -998,4 +998,4 @@ function createFaceRot(faceKey) {
   spinVel = 0;
 }
 
-titleRepel();
+textInteraction();
