@@ -14,7 +14,7 @@ export function textInteraction() {
     if (img) {
       interact.innerHTML = `<span>${img.outerHTML}</span>`;
     } else {
-      const text = interact.textContent;
+      const text = interact.textContent.trim();
 
       interact.innerHTML = [...text]
         .map((char, i) =>

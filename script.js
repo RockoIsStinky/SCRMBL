@@ -998,4 +998,6 @@ function createFaceRot(faceKey) {
   spinVel = 0;
 }
 
-textInteraction();
+document.fonts.ready.then(() => {
+  textInteraction();
+});
