@@ -25,6 +25,7 @@
 
 .overlay {
   position: fixed;
+  pointer-events: none;
   top: 0;
   left: 0;
   width: 100vw;
@@ -160,7 +161,7 @@ canvas {
   cursor: grab;
   margin-left: auto;
   margin-right: auto;
-  width: 500px;
+  width: min(80vw, 500px);
   height: auto;
   image-rendering: pixelated;
   display: block;

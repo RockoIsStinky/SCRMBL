@@ -8,7 +8,7 @@ export function textInteraction() {
     const isP = interact.tagName === "P";
     const img = interact.querySelector("img");
 
-    const currentRad = isP ? 2 : img ? 2 : 1;
+    const currentRad = isP ? 2 : img ? 2 : 1.4;
     const currentStrength = isP ? 0.08 : 0.03;
 
     if (img) {
@@ -56,7 +56,19 @@ export function textInteraction() {
     requestAnimationFrame(animateLetters);
   }
 
-  window.addEventListener("pointermove", (e) => {
+  window.addEventListener("pointermove", animateText);
+  window.addEventListener("pointermove", animateText);
+
+  window.addEventListener("pointerleave", () => {
+    letters.forEach((letter) => {
+      letter.targetY = 0;
+      letter.targetX = 0;
+      letter.targetRot = 0;
+      letter.targetScale = 1;
+    });
+  });
+
+  function animateText(e) {
     // animating the repelling of the text
     // detect moevment so we can move the text accordingly
     const mouseX = e.clientX;
@@ -98,16 +110,7 @@ export function textInteraction() {
         letter.targetScale = 1;
       }
     });
-  });
-
-  window.addEventListener("pointerleave", () => {
-    letters.forEach((letter) => {
-      letter.targetY = 0;
-      letter.targetX = 0;
-      letter.targetRot = 0;
-      letter.targetScale = 1;
-    });
-  });
+  }
 
   animateLetters();
 }

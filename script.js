@@ -820,6 +820,28 @@ document.addEventListener("click", function handleCardRotation(event) {
 });
 let hit;
 
+function pointerRst() {
+  isMouseDown = false;
+  isDragging = false;
+  rotX = 0;
+  rotY = 0;
+  spinVel = 0;
+  lastX = null;
+  lastY = null;
+  cubeRender.style.cursor = "grab";
+
+  if (currentHighlightedFace !== null) {
+    currentHighlightedFace = null;
+    highlight(null);
+  }
+  if (activeRotGroup) activeRotGroup = null;
+}
+
+window.addEventListener("blur", pointerRst);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pointerRst();
+});
+
 window.addEventListener("pointermove", (e) => {
   // this highlights the face, explanation is in the highlights helper function
   // but basically you get the intersecting object, get the name and then highlight that face
