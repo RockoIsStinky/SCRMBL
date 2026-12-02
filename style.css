@@ -337,7 +337,7 @@ canvas {
 }
 
 button {
-  font-size: 15px;
+  font-size: min(2vw, 15px);
   padding: 20px 20px;
   font-family: "Codetta", sans-serif;
   border-radius: 50px;
