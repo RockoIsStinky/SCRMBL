@@ -579,10 +579,10 @@ export const patterns = [
   },
 
   {
-    name: "Letter T",
-    tier: "anomaly",
+    name: "DIH",
+    tier: "epic",
     type: "shape",
-    exp: 3500,
+    exp: 67000,
     grid: [
       ["+", "+", "+"],
       ["X", "+", "X"],
