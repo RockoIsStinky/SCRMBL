@@ -12,6 +12,9 @@ Back in early September, I picked up speedcubing again after a year and a half! 
 ### Phase 2
 I don't want to make another generic website, because those are boring. I wanna make something niche, so that's where the idea of SCRMBL came from (It's just a bunch of things I found cool smashed together 🤤).
 
+### Phase 3
+Found Phantom, now an unofficial Phantom ship, (still unreviewed) <img src="https://emoji.slack-edge.com/T09V59WQY1E/angry-fart/86603aecf2f76c4b.png" align="top" width="30" alt="angry">
+
 ## WHAT MADE IT
 Made by a few friends that I stole the idea from on our small Discord server.
 This project was created in **Visual Studio Code** using **Three.js, HTML & CSS.**
@@ -22,6 +25,7 @@ This project was created in **Visual Studio Code** using **Three.js, HTML & CSS.
 This is kind of an unprofessional README, but I don't really know how to write a README. I would hopefully make a polished YouTube video documenting the making of this project, as it has been fun making it
 
 ## HOW TO INSTALL & RUN IT
+0. You can go to the website [SCRMBL](https://rockoisstinky.github.io/SCRMBL/)
 1. Clone the source code by typing this in your git terminal:
    `git clone https://github.com/RockoIsStinky/RockoIsStinky.github.io.git`
 2. Go to your project's directory:
