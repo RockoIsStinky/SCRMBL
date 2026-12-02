@@ -510,7 +510,7 @@ function handleGeneration() {
 
   scramText.classList.remove("hidden");
   scramText.textContent = scrambleVec.join(" ");
-  genNum.textContent = "Seed: " + finalSeed;
+  genNum.textContent = "SEED: " + finalSeed;
   genBtn.classList.add("down");
 
   const rawText = scrambleVec.join(" ");
