@@ -338,7 +338,7 @@ canvas {
 
 button {
   font-size: min(2vw, 15px);
-  padding: 20px 20px;
+  padding: min(2vw, 20px) min(2vw, 20px);
   font-family: "Codetta", sans-serif;
   border-radius: 50px;
   color: rgb(255, 255, 255);
@@ -503,24 +503,6 @@ a {
   padding-bottom: 50px;
 }
 
-#seedlookup {
-  pointer-events: all;
-  text-align: center;
-  color: rgb(255, 246, 232);
-  text-align: left;
-  font-family: "Codetta", sans-serif;
-  font-size: 20px;
-  font-weight: 10;
-  margin: 0;
-}
-
-#seedlookup {
-  font-size: 15px;
-  background-color: var(--accent-col);
-  padding: 5px 10px;
-  border-radius: 15px;
-}
-
 #logo {
   margin-top: 0px;
   display: flex;
@@ -548,7 +530,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 15px;
+  font-size: min(2vw, 15px);
   padding: 5px 10px;
   font-family: "Codetta", sans-serif;
   border-radius: 50px;
@@ -582,5 +564,5 @@ a {
   filter: drop-shadow(0px 0px 15px rgba(255, 197, 90, 0.636));
 }
 .icon {
-  width: 20px;
+  width: min(3vw, 20px);
 }
