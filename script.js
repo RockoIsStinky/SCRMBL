@@ -579,7 +579,7 @@ const cubeRender = document.querySelector("canvas");
 
 const shareHTML = `
   <button type="button" class="share">
-    <img class="shareicon" src="assets/share.svg" alt="share" />
+    <img class="shareicon" src="./assets/share.svg" alt="share" />
   </button>
 `;
 
