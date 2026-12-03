@@ -17,6 +17,9 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 // for the shaking of the cube
 import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
 
+// share icon bruh
+import shareIcon from "./assets/share.svg";
+
 // theese are all the helper fucntions
 import { patterns } from "./patterns.js";
 import { cubeHelp } from "./cube.js";
@@ -579,7 +582,7 @@ const cubeRender = document.querySelector("canvas");
 
 const shareHTML = `
   <button type="button" class="share">
-    <img class="shareicon" src="./assets/share.svg" alt="share" />
+    <img class="shareicon" src="${shareIcon}" alt="share" />
   </button>
 `;
 
