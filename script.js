@@ -475,6 +475,14 @@ function animate() {
           faceSelected = false;
           finished = true;
           midContainer.insertAdjacentHTML("beforeend", usernameHTML);
+          const userInput = document.getElementById("username");
+          const leaderboardAdd = document.getElementById("leaderboardAdd");
+          leaderboardAdd.addEventListener(
+            "click",
+            () => addUser(userInput.value, totalEXP, finalSeed),
+            { once: true },
+          );
+
           genBtn.remove();
           facePopup.classList.add("hidden");
           handleCards();
@@ -559,8 +567,6 @@ let totalEXP = 0;
 let currEXP = 0;
 
 const midContainer = document.getElementById("midContainer");
-const leaderboardAdd = document.getElementById("leaderboardAdd");
-const userInput = document.getElementById("username");
 const genBtn = document.getElementById("generate");
 const genNum = document.getElementById("genNum");
 const scramText = document.getElementById("scramble");
@@ -1043,10 +1049,5 @@ function createFaceRot(faceKey) {
 document.fonts.ready.then(() => {
   textInteraction();
 });
-
-leaderboardAdd?.addEventListener(
-  "click",
-  addUser(userInput.value, totalEXP, finalSeed),
-);
 
 loadLeaderboard();
