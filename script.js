@@ -26,6 +26,7 @@ import { patternRecog } from "./patternRecog.js";
 import { genScramb } from "./scrambleGen.js";
 import { shakeHelp } from "./shake.js";
 import { textInteraction } from "./textInteraction.js";
+import { loadLeaderboard, addUser } from "./leaderboards.js";
 
 // this is for the random scramble generation
 // so yeah i can add middle layers like r u b <- lowercase (maybe i'll add it later)
@@ -473,6 +474,7 @@ function animate() {
 
           faceSelected = false;
           finished = true;
+          midContainer.insertAdjacentHTML("beforeend", usernameHTML);
           genBtn.remove();
           facePopup.classList.add("hidden");
           handleCards();
@@ -556,6 +558,9 @@ function onAnimationComplete() {
 let totalEXP = 0;
 let currEXP = 0;
 
+const midContainer = document.getElementById("midContainer");
+const leaderboardAdd = document.getElementById("leaderboardAdd");
+const userInput = document.getElementById("username");
 const genBtn = document.getElementById("generate");
 const genNum = document.getElementById("genNum");
 const scramText = document.getElementById("scramble");
@@ -571,6 +576,21 @@ const shareHTML = `
     <img class="shareicon" src="assets/share.svg" alt="share" />
   </button>
 `;
+
+const usernameHTML = `    
+<div id="usernameContainer">
+   <input
+    type="text"
+    id="username"
+    name="username"
+    autocomplete="off"
+    autocorrect="off"
+    placeholder="rockothechud67"
+    minlength="4"
+    maxlength="16"
+  />
+  <button id="leaderboardAdd">add to leaderboards</button>
+</div>`;
 
 genBtn.addEventListener("click", (event) => {
   if (scrambleVec.length === 0) handleGeneration();
@@ -1023,3 +1043,10 @@ function createFaceRot(faceKey) {
 document.fonts.ready.then(() => {
   textInteraction();
 });
+
+leaderboardAdd?.addEventListener(
+  "click",
+  addUser(userInput.value, totalEXP, finalSeed),
+);
+
+loadLeaderboard();
