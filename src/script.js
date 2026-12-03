@@ -4,32 +4,30 @@
 // so i use comments :D
 // number 2: PHANTOPM and CITADEL YAYY
 import * as THREE from "three";
-import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import { OBJLoader } from "three/examples/jsm/Addons.js";
 
 // lovely post processing yum yum :D
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 
 // for the shaking of the cube
 import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
 
 // share icon bruh
-import shareIcon from "./assets/share.svg";
+import shareIcon from "../assets/share.svg";
 
 // theese are all the helper fucntions
-import { patterns } from "./patterns.js";
-import { cubeHelp } from "./cube.js";
-import { highlightHelp } from "./highlight.js";
-import { layerRotHelp } from "./layerRot.js";
-import { patternRecog } from "./patternRecog.js";
-import { genScramb } from "./scrambleGen.js";
-import { shakeHelp } from "./shake.js";
-import { textInteraction } from "./textInteraction.js";
-import { loadLeaderboard, addUser } from "./leaderboards.js";
+import { patterns } from "./cube/patterns.js";
+import { cubeHelp } from "./cube/cube.js";
+import { highlightHelp } from "./cube/highlight.js";
+import { layerRotHelp } from "./cube/layerRot.js";
+import { patternRecog } from "./cube/patternRecog.js";
+import { genScramb } from "./cube/scrambleGen.js";
+import { shakeHelp } from "./animations/shake.js";
+import { textInteraction } from "./animations/textInteraction.js";
+import { loadLeaderboard, addUser } from "./leaderboard/leaderboards.js";
+import { setupLight } from "./scene/lighting.js";
+import { setupPostProcessing } from "./scene/postprocessing.js";
 
 // this is for the random scramble generation
 // so yeah i can add middle layers like r u b <- lowercase (maybe i'll add it later)
@@ -324,57 +322,8 @@ const renderPass = new RenderPass(scene, camera);
 renderPass.clearAlpha = 0;
 composer.addPass(renderPass);
 
-const gtaoPass = new GTAOPass(scene, camera, windowPx, windowPx);
-gtaoPass.output = GTAOPass.OUTPUT.Default;
-gtaoPass.gtaoSampleRatio = 0.5;
-gtaoPass.blendIntensity = 0.9;
-gtaoPass.clearColor = new THREE.Color(0x000000);
-gtaoPass.clearAlpha = 0;
-
-gtaoPass.updateGtaoMaterial({
-  radius: 0.1,
-  distanceExponent: 1,
-  thickness: 0.4,
-});
-
-const bloomPass = new UnrealBloomPass(
-  new THREE.Vector2(window.innerWidth, window.innerHeight),
-  0.06,
-  0.04,
-  0.1,
-);
-
-// the lighting is one of my favorite parts :D
-scene.fog = new THREE.FogExp2(0x0c0a09, 0.15);
-
-RectAreaLightUniformsLib.init();
-
-// all the fancy lighting, the reason why i use rect light is because the reflection is super neat and nice
-const warmAmbient = new THREE.AmbientLight(0x2d1810, 10);
-scene.add(warmAmbient);
-
-const backLight = new THREE.RectAreaLight(0xedbb5c, 10, 1.2, 2);
-backLight.position.set(1, 0, -1.4);
-backLight.lookAt(0, -1.2, 0);
-scene.add(backLight);
-
-const frontLight = new THREE.RectAreaLight(0xffb300, 20, 1.2, 2);
-frontLight.position.set(-2, 1, 1.4);
-frontLight.lookAt(0, -1.2, 0);
-scene.add(frontLight);
-
-const bottomLight = new THREE.RectAreaLight(0xfad29d, 5, 0.7, 10);
-bottomLight.position.set(0, -2, 0);
-bottomLight.lookAt(0, 0, 0);
-scene.add(bottomLight);
-
-const goldenSun = new THREE.DirectionalLight(0xffe0ad, 10.0); // me in japan
-goldenSun.position.set(-5, 10, 4);
-scene.add(goldenSun);
-
-composer.addPass(bloomPass);
-composer.addPass(gtaoPass);
-composer.addPass(new OutputPass());
+setupPostProcessing(scene, composer, camera, windowPx);
+setupLight(scene);
 
 scene.add(cube);
 

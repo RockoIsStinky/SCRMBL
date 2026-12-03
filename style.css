@@ -625,3 +625,13 @@ td {
   padding: 5px 4vw 10px 4vw;
   text-align: center;
 }
+
+tbody tr {
+  background-color: transparent;
+  transition: background-color 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+tbody tr:hover {
+  background-color: var(--accent-col);
+  cursor: pointer;
+}
