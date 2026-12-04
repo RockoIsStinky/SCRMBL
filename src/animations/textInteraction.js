@@ -5,11 +5,13 @@ export function textInteraction() {
   let letters = [];
 
   interactables.forEach((interact) => {
-    const isP = interact.tagName === "P";
+    const tagName = interact.tagName;
     const img = interact.querySelector("img");
 
-    const currentRad = isP ? 2 : img ? 2 : 1.4;
-    const currentStrength = isP ? 0.08 : 0.03;
+    const currentRad =
+      tagName === "P" ? 2 : img ? 2 : tagName === "H3" ? 2 : 1.4;
+    const currentStrength =
+      tagName === "P" ? 0.08 : tagName === "H3" ? 0.09 : 0.03;
 
     if (img) {
       interact.innerHTML = `<span>${img.outerHTML}</span>`;
@@ -51,7 +53,7 @@ export function textInteraction() {
       letter.currentRot += (letter.targetRot - letter.currentRot) * alpha;
       letter.currentScale += (letter.targetScale - letter.currentScale) * alpha;
 
-      letter.style.transform = `translateY(${letter.currentY}px) translateX(${letter.currentX}px) rotate(${letter.currentRot}deg) scale(${1 + letter.currentScale * 1.2}, ${1 - letter.currentScale})`;
+      letter.style.transform = `translateY(${letter.currentY}px) translateX(${letter.currentX}px) rotate(${letter.currentRot}deg) scale(${1 + letter.currentScale * 1.2}, ${1 - letter.currentScale * 0.5})`;
     });
     requestAnimationFrame(animateLetters);
   }
@@ -101,7 +103,7 @@ export function textInteraction() {
 
         const normX = Math.abs(dx) / (dist || 1);
         const normY = Math.abs(dy) / (dist || 1);
-        letter.targetScale = (normY - normX) * force * 0.35;
+        letter.targetScale = (normY - normX) * force * 0.26;
       } else {
         letter.targetY = 0;
         letter.targetX = 0;
