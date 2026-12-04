@@ -4,8 +4,7 @@
 // so i use comments :D
 // number 2: PHANTOPM and CITADEL YAYY
 import * as THREE from "three";
-import { OBJLoader } from "three/examples/jsm/Addons.js";
-
+import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 // lovely post processing yum yum :D
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -25,9 +24,24 @@ import { patternRecog } from "./cube/patternRecog.js";
 import { genScramb } from "./cube/scrambleGen.js";
 import { shakeHelp } from "./animations/shake.js";
 import { textInteraction } from "./animations/textInteraction.js";
-import { loadLeaderboard, addUser } from "./leaderboard/leaderboards.js";
+import { loadLeaderboard } from "./leaderboard/leaderboards.js";
+import { addUsername } from "./leaderboard/username.js";
 import { setupLight } from "./scene/lighting.js";
 import { setupPostProcessing } from "./scene/postprocessing.js";
+import {
+  rotateCamera,
+  setCameraRot,
+  maekCamDrag,
+} from "./camera/cameradrag.js";
+import {
+  initSpinnyBoi,
+  createFaceRot,
+  destroyFaceRot,
+  spinnyBoi,
+  bongCore,
+} from "./cube/spinnyBoi.js";
+
+import { state } from "./helper/state.js";
 
 // this is for the random scramble generation
 // so yeah i can add middle layers like r u b <- lowercase (maybe i'll add it later)
@@ -58,14 +72,9 @@ let clearcoat = 1;
 let clearcoatRoughness = 0.1;
 
 let finishedCards = false;
-let faceSelected = false;
 let faceShot = false;
-let finished = false;
 
-let activeRotGroup = null;
-let activeAxis = "x";
-const rotationTimer = new THREE.Timer();
-const rotSpeedClamp = 700; // the max rotation speed we can go (also the rotation is inverted rn, ima fix that)
+const clock = new THREE.Timer();
 
 // this is the face to color map
 const faceAxis = {
@@ -149,33 +158,6 @@ for (const material of Object.values(faceMaterials)) {
   material.targetCol = material.color.clone();
 }
 
-let lastMoveTime = 0;
-let isDragging = false;
-let isMouseDown = false;
-let targetRotY = null;
-let targetRotX = null;
-let rotY = 0.0;
-let rotX = 0.0;
-let currVelY = 0.0;
-let currVelX = 0.0;
-let deltaX = 0.0;
-let deltaY = 0.0;
-let lastX = 0;
-let lastY = 0;
-
-let currMouseX = 0.0;
-let currMouseY = 0.0;
-let prevMouseX = 0.0;
-let prevMouseY = 0.0;
-
-let dragPivX = 0.0;
-let dragPivY = 0.0;
-
-const quarterTurn = Math.PI / 2;
-let targetLayerAngle = 0;
-let spinVel = 0;
-let spinDecel = 4;
-
 let lerpAlpha = 0.3;
 
 const camPiv = new THREE.Group();
@@ -186,14 +168,6 @@ const camera = new THREE.OrthographicCamera(-size, size, size, -size, 0.1, 100);
 camera.lookAt(0, 0, 0);
 
 let highlightFacesSize = 0.506;
-window.addEventListener("pointermove", (event) => {
-  // only pointermove works with both mobile and desktop
-  const rect = renderer.domElement.getBoundingClientRect();
-
-  mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-  mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-});
-
 // for sorting, the rarest will be at the bottom of the card container
 // hopefully there will be more patterns later on with more tiers!
 const rarityIndex = {
@@ -339,52 +313,23 @@ function animate() {
     shakeIntensity = larp(shakeIntensity, 0, 0.1); // haha larp larp larp sahur
   }
   shake(shakeIntensity, 3);
+  rotateCamera(camPiv, camPivX, state.faceSelected);
+  camPiv.rotation.y += state.rotY;
+  camPivX.rotation.x += state.rotX;
 
-  if (isMouseDown) {
-    currVelY += (rotY - currVelY) * lerpAlpha;
-    currVelX += (rotX - currVelX) * lerpAlpha;
-  } else {
-    currVelY *= 0.95;
-    currVelX *= 0.95;
-  }
-
-  if (targetRotY === null) targetRotY = camPiv.rotation.y;
-  if (targetRotX === null) targetRotX = camPivX.rotation.x;
-
-  if (!faceSelected) {
-    targetRotY += currVelY;
-    targetRotX += currVelX;
-  }
-  if (targetRotY !== null) {
-    const diffY = Math.atan2(
-      Math.sin(targetRotY - camPiv.rotation.y),
-      Math.cos(targetRotY - camPiv.rotation.y),
-    );
-    camPiv.rotation.y += diffY * 0.3;
-  }
-
-  if (targetRotX !== null) {
-    const diffX = Math.atan2(
-      Math.sin(targetRotX - camPivX.rotation.x),
-      Math.cos(targetRotX - camPivX.rotation.x),
-    );
-    camPivX.rotation.x += diffX * 0.3;
-  }
-
-  if (faceSelected) {
+  if (state.faceSelected) {
     faceShot = true;
     camera.zoom = larp(camera.zoom, 1.4, 0.08); // the zoom into the face
     camera.updateProjectionMatrix();
     facePopup.textContent = "drag the corners or edges to spin the face";
   } else {
     if (faceShot) {
-      if (finished) {
+      if (state.finished) {
         facePopup.textContent = "share with your friends!";
       } else {
         facePopup.textContent = "double-click to select a face";
       }
-      targetRotY = Math.PI / 4;
-      targetRotX = -Math.PI / 7;
+      setCameraRot(-25, 45);
       faceShot = false;
     }
     camera.zoom = larp(camera.zoom, 1, 0.08);
@@ -397,62 +342,10 @@ function animate() {
       child.material.color.lerp(child.material.targetCol, 0.1);
     });
   }
-  rotationTimer.update();
-  const frameDt = Math.min(rotationTimer.getDelta(), 0.05);
+  clock.update();
+  const frameDt = Math.min(clock.getDelta(), 0.05);
 
-  if (activeRotGroup && faceSelected) {
-    if (!isMouseDown) {
-      if (Math.abs(spinVel) >= 0.002) {
-        targetLayerAngle += spinVel * frameDt;
-      } else {
-        spinVel = 0;
-        targetLayerAngle = larp(
-          targetLayerAngle,
-          Math.round(targetLayerAngle / quarterTurn) * quarterTurn,
-          0.2,
-        );
-        if (
-          Math.abs(
-            targetLayerAngle -
-              Math.round(targetLayerAngle / quarterTurn) * quarterTurn,
-          ) <= 1e-5 // so close to the perfect dt
-        ) {
-          console.log("snapped");
-          const snappedTurns = Math.round(targetLayerAngle / quarterTurn);
-          const snappedAngle = snappedTurns * quarterTurn;
-
-          activeRotGroup.rotation[activeAxis] = snappedAngle;
-          updateGroupPos(activeRotGroup, activeAxis, snappedTurns);
-
-          faceSelected = false;
-          finished = true;
-          midContainer.insertAdjacentHTML("beforeend", usernameHTML);
-          const userInput = document.getElementById("username");
-          const leaderboardAdd = document.getElementById("leaderboardAdd");
-          leaderboardAdd.addEventListener(
-            "click",
-            () => addUser(userInput.value, totalEXP, finalSeed),
-            { once: true },
-          );
-
-          genBtn.remove();
-          facePopup.classList.add("hidden");
-          handleCards();
-          addShare();
-        }
-      }
-      if (spinVel > 0) {
-        spinVel = Math.max(0, spinVel - spinDecel * frameDt);
-      } else {
-        spinVel = Math.min(0, spinVel + spinDecel * frameDt);
-      }
-    }
-    activeRotGroup.rotation[activeAxis] = larp(
-      activeRotGroup.rotation[activeAxis],
-      targetLayerAngle,
-      0.8,
-    );
-  }
+  bongCore(frameDt); // phill reference
 
   composer.render();
 }
@@ -518,7 +411,6 @@ function onAnimationComplete() {
 let totalEXP = 0;
 let currEXP = 0;
 
-const midContainer = document.getElementById("midContainer");
 const genBtn = document.getElementById("generate");
 const genNum = document.getElementById("genNum");
 const scramText = document.getElementById("scramble");
@@ -529,26 +421,13 @@ const buttonContainer = document.querySelector(".btnContainer");
 const facePopup = document.querySelector(".facepopup");
 const cubeRender = document.querySelector("canvas");
 
+maekCamDrag(cubeRender);
+
 const shareHTML = `
   <button type="button" class="share">
     <img class="shareicon" src="${shareIcon}" alt="share" />
   </button>
 `;
-
-const usernameHTML = `    
-<div id="usernameContainer">
-   <input
-    type="text"
-    id="username"
-    name="username"
-    autocomplete="off"
-    autocorrect="off"
-    placeholder="rockothechud67"
-    minlength="4"
-    maxlength="16"
-  />
-  <button id="leaderboardAdd">add to leaderboards</button>
-</div>`;
 
 genBtn.addEventListener("click", (event) => {
   if (scrambleVec.length === 0) handleGeneration();
@@ -790,29 +669,29 @@ document.addEventListener("click", function handleCardRotation(event) {
   const face = clickedCard.dataset.face;
   if (faceAngle[face] === undefined) return;
 
-  currVelY = 0;
-  currVelX = 0;
+  state.currVelY = 0;
+  state.currVelX = 0;
 
-  targetRotY = faceAngle[face].y;
-  targetRotX = faceAngle[face].x;
+  state.targetRotY = faceAngle[face].y;
+  state.targetRotX = faceAngle[face].x;
 });
 let hit;
 
 function pointerRst() {
-  isMouseDown = false;
-  isDragging = false;
-  rotX = 0;
-  rotY = 0;
-  spinVel = 0;
-  lastX = null;
-  lastY = null;
+  state.isMouseDown = false;
+  state.isDragging = false;
+  state.rotX = 0;
+  state.rotY = 0;
+  state.spinVel = 0;
+  state.lastX = null;
+  state.lastY = null;
   cubeRender.style.cursor = "grab";
 
   if (currentHighlightedFace !== null) {
     currentHighlightedFace = null;
     highlight(null);
   }
-  if (activeRotGroup) activeRotGroup = null;
+  destroyFaceRot();
 }
 
 window.addEventListener("blur", pointerRst);
@@ -846,7 +725,13 @@ window.addEventListener("pointermove", (e) => {
 
 window.addEventListener("dblclick", () => {
   // this is the double click selection for the faces once you finish the scramble
-  if (!finishedCards || isDragging || faceSelected || finished) return; // some boundaries
+  if (
+    !finishedCards ||
+    state.isDragging ||
+    state.faceSelected ||
+    state.finished
+  )
+    return; // some boundaries
   const intersects = raycaster.intersectObjects(hitboxGroup.children, false);
 
   let faceKey = null;
@@ -859,144 +744,66 @@ window.addEventListener("dblclick", () => {
 
   // rotate the camera to that face :D
   if (faceKey && faceAngle[faceKey]) {
-    currVelY = 0;
-    currVelX = 0;
+    state.currVelY = 0;
+    state.currVelX = 0;
 
-    targetRotY = faceAngle[faceKey].y;
-    targetRotX = faceAngle[faceKey].x;
-    faceSelected = true;
+    state.targetRotY = faceAngle[faceKey].y;
+    state.targetRotX = faceAngle[faceKey].x;
+    state.faceSelected = true;
   }
+});
+
+initSpinnyBoi({
+  getLayer,
+  updateGroupPos,
+  faceAxis,
+  layerMultiplier,
+  larp,
+  onComplete: () => {
+    addUsername();
+    genBtn.remove();
+    facePopup.classList.add("hidden");
+    handleCards();
+    addShare();
+  },
 });
 
 cubeRender.addEventListener("pointerdown", (e) => {
+  // rahahahaha
   if (e.cancelable) e.preventDefault();
   cubeRender.style.cursor = "grabbing";
-  isMouseDown = true;
 
-  const coords = getCoordinates(e);
-  lastX = coords.x;
-  lastY = coords.y;
+  const { x, y } = getCoordinates(e);
+  Object.assign(state, {
+    isMouseDown: true,
+    lastX: x,
+    lastY: y,
+    lastMoveTime: performance.now(),
+    spinVel: 0,
+  });
 
-  lastMoveTime = performance.now();
-  spinVel = 0;
-  if (faceSelected) {
-    updateMouseVector(coords.x, coords.y);
-    const rect = renderer.domElement.getBoundingClientRect();
-
+  if (state.faceSelected) {
+    updateMouseVector(x, y);
     raycaster.setFromCamera(mouse, camera);
-    const intersects = raycaster.intersectObjects(hitboxGroup.children, false);
-    hit = intersects[0];
+    const [hit] = raycaster.intersectObjects(hitboxGroup.children, false);
 
     if (hit) {
-      // this will get the position of where our mouse landed on the cube face, via a raycast
-      const faceKey = hit.object.name;
+      const rect = renderer.domElement.getBoundingClientRect();
       const center = cube.getWorldPosition(new THREE.Vector3()).project(camera);
 
-      dragPivX = rect.left + ((center.x + 1) * rect.width) / 2;
-      dragPivY = rect.top + ((1 - center.y) * rect.height) / 2;
-
-      createFaceRot(faceKey); // make the rotaiton layer
+      state.dragPivX = rect.left + ((center.x + 1) * rect.width) / 2;
+      state.dragPivY = rect.top + ((1 - center.y) * rect.height) / 2;
+      createFaceRot(hit.object.name, cube);
     }
   }
-  if (targetRotY === null) targetRotY = camPiv.rotation.y;
-  if (targetRotX === null) targetRotX = camPivX.rotation.x;
+
+  state.targetRotY ??= camPiv.rotation.y;
+  state.targetRotX ??= camPivX.rotation.x;
 });
 
 cubeRender.addEventListener("pointermove", (e) => {
-  if (!isMouseDown) return;
-
-  // get the position of the movement
-  const coords = getCoordinates(e);
-  currMouseX = coords.x;
-  currMouseY = coords.y;
-
-  updateMouseVector(currMouseX, currMouseY);
-
-  // for camera rotation
-  deltaX = currMouseX - lastX;
-  deltaY = currMouseY - lastY;
-
-  const now = performance.now();
-  const moveDt = Math.max((now - lastMoveTime) / 1000, 1 / 240); //delta
-  lastMoveTime = now;
-
-  // camera rotation work, huss huss huss
-  if (Math.abs(deltaX) > 0 || Math.abs(deltaY) > 0) {
-    if (!isDragging) {
-      isDragging = true;
-    }
-    rotY = -deltaX * 0.01;
-    rotX = -deltaY * 0.01;
-  } else {
-    // the rotation will damp out if the pointer isnt moving, creates this spinny thing so that the rotation wont just stop abruptly or spin forever
-    rotY *= 0.5;
-    rotX *= 0.5;
-  }
-  if (activeRotGroup) {
-    // this is for when we have selected a face. The code bellow will just get the pivot, the drag position, and then rotate the layer while updating the piece positioning later
-    const currAngle = Math.atan2(currMouseY - dragPivY, currMouseX - dragPivX);
-    const prevAngle = Math.atan2(lastY - dragPivY, lastX - dragPivX);
-
-    let delta = currAngle - prevAngle; // this will be our drag value
-    delta = Math.atan2(Math.sin(delta), Math.cos(delta));
-
-    const targetDelta = delta * layerMultiplier[currSelectedFace];
-
-    targetLayerAngle += targetDelta;
-
-    const sampleVelocity = targetDelta / moveDt;
-    spinVel = THREE.MathUtils.clamp(
-      spinVel * 0.8 + sampleVelocity * 0.2,
-      -rotSpeedClamp,
-      rotSpeedClamp,
-    ); // clamping it so it wont go too fast (taking forever for the psin to finish or just glitching the layer sometimes)
-  }
-  // make sure to update the variables for future deltas
-  prevMouseX = currMouseX;
-  prevMouseY = currMouseY;
-  lastX = prevMouseX;
-  lastY = prevMouseY;
+  spinnyBoi(e);
 });
-
-// a few events to stop the camera rotation
-cubeRender.addEventListener("pointerout", (e) => {
-  isMouseDown = false;
-  isDragging = false;
-  cubeRender.style.cursor = "grab";
-  // we will need reset the rotation or else the cube will keep spinning
-  rotY = 0;
-  rotX = 0;
-});
-
-window.addEventListener("pointerup", () => {
-  isMouseDown = false;
-  isDragging = false;
-  cubeRender.style.cursor = "grab";
-});
-
-window.addEventListener("pointercancel", () => {
-  isMouseDown = false;
-  isDragging = false;
-  cubeRender.style.cursor = "grab";
-});
-
-function createRotGroup(move) {
-  // js makes a group and put all the cube pieces of a certain face to this group for rotation
-  // taken from the layerRot function, the final spin will be it's own helper function soon at spinnyBoi.js
-  const group = new THREE.Group();
-  cube.add(group);
-  for (const piece of getLayer(move)) group.attach(piece);
-  return group;
-}
-
-function createFaceRot(faceKey) {
-  //this makes the rotation layer :P
-  currSelectedFace = faceKey;
-  activeAxis = faceAxis[faceKey] ?? "x";
-  activeRotGroup = createRotGroup(faceKey);
-  targetLayerAngle = 0;
-  spinVel = 0;
-}
 
 document.fonts.ready.then(() => {
   textInteraction();
