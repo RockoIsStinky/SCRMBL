@@ -35,8 +35,8 @@ export function textInteraction() {
       letter.targetX = 0;
       letter.currentRot = 0;
       letter.targetRot = 0;
-      letter.currentScale = 1;
-      letter.targetScale = 1;
+      letter.currentScale = 0;
+      letter.targetScale = 0;
       letter.baseRad = rect.height * currentRad;
       letter.baseMaxMove = rect.height * currentStrength;
       letter.baseMaxAngle = rect.height * currentStrength * 10;
@@ -51,7 +51,7 @@ export function textInteraction() {
       letter.currentRot += (letter.targetRot - letter.currentRot) * alpha;
       letter.currentScale += (letter.targetScale - letter.currentScale) * alpha;
 
-      letter.style.transform = `translateY(${letter.currentY}px) translateX(${letter.currentX}px) rotate(${letter.currentRot}deg) scale(${letter.currentScale})`;
+      letter.style.transform = `translateY(${letter.currentY}px) translateX(${letter.currentX}px) rotate(${letter.currentRot}deg) scale(${1 + letter.currentScale * 1.2}, ${1 - letter.currentScale})`;
     });
     requestAnimationFrame(animateLetters);
   }
@@ -99,15 +99,14 @@ export function textInteraction() {
           force *
           currentMaxAngle;
 
-        const scaleX = dx / currentRadius;
-        const scaleY = dy / currentRadius;
-
-        letter.targetScale = 1 + (scaleX + scaleY) * force * -0.2;
+        const normX = Math.abs(dx) / (dist || 1);
+        const normY = Math.abs(dy) / (dist || 1);
+        letter.targetScale = (normY - normX) * force * 0.35;
       } else {
         letter.targetY = 0;
         letter.targetX = 0;
         letter.targetRot = 0;
-        letter.targetScale = 1;
+        letter.targetScale = 0;
       }
     });
   }
