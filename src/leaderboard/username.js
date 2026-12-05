@@ -3,7 +3,8 @@ import { addUser } from "./leaderboards";
 const midContainer = document.getElementById("midContainer");
 const usernameHTML = `    
 <div id="usernameContainer">
-   <input
+  <h3 style="color: #ffbb36;">Enter Username</h3>
+  <input
     type="text"
     id="username"
     name="username"

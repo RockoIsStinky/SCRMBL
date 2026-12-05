@@ -248,7 +248,6 @@ canvas {
   border-radius: 15px;
   background-color: var(--accent-col);
   color: rgb(255, 255, 255);
-  border: 2px solid var(--bright-col);
   box-shadow: 0px 0px 5px var(--accent-glow-col);
   animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
   transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
@@ -559,9 +558,13 @@ a {
 
 #usernameContainer {
   display: flex;
-  margin: 10px 30vw;
+  margin: 10px 30vw 15px 30vw;
   flex-direction: column;
   justify-content: center;
+  border: 2px solid var(--accent-col);
+  border-radius: 10px;
+  padding: 20px 20px;
+  box-shadow: 0px 0px 10px var(--accent-glow-col);
   gap: 10px;
 }
 
@@ -588,7 +591,7 @@ input[type="text"]:focus-visible {
   align-items: center;
   width: fit-content;
   margin: 0 auto;
-  border: 2px solid var(--bright-col);
+  border: 2px solid var(--accent-col);
   box-shadow: 0px 0px 10px var(--accent-glow-col);
   margin-bottom: 20px;
   margin-top: 10px;
@@ -637,4 +640,10 @@ tbody tr:active {
   background-color: var(--dark-col);
   box-shadow: 0px 0pc 0px var(--button-under);
   cursor: pointer;
+}
+
+#leaderboardAdd {
+  margin: 8px auto 0 auto;
+
+  padding: 10px 15px;
 }

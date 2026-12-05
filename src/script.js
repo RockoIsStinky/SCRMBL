@@ -539,7 +539,7 @@ async function handleCards() {
       faces: [cardItem.face],
       faceElement: newFace,
     });
-    await delay(1200);
+    await delay(Math.min(Math.max(cardItem.exp, 400), 2500));
   }
   facePopup.classList.remove("hidden");
   finishedCards = true;
