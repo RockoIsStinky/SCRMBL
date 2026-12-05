@@ -21,6 +21,7 @@
   --bright-col: rgb(255, 246, 232);
   --accent-glow-col: rgb(255, 143, 23);
   --bright-glow-col: rgb(255, 246, 232);
+  --button-under: #d58223;
 }
 
 .overlay {
@@ -247,8 +248,7 @@ canvas {
   border-radius: 15px;
   background-color: var(--accent-col);
   color: rgb(255, 255, 255);
-  border-width: 2px;
-  border-color: var(--bright-col);
+  border: 2px solid var(--bright-col);
   box-shadow: 0px 0px 5px var(--accent-glow-col);
   animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
   transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
@@ -325,14 +325,15 @@ canvas {
 
 button {
   cursor: grab;
-  margin: 10px auto;
-  padding: 18px;
+  margin: 10px, auto;
+  padding: min(2vw, 18px);
   width: fit-content;
   border-radius: 30px;
+  font-size: min(2.5vw, 15px);
+  font-family: "Codetta", sans-serif;
   background-color: var(--accent-col);
   color: rgb(255, 255, 255);
   border: 2px solid var(--bright-col);
-  border-color: var(--bright-col);
   box-shadow: 0px 0px 5px var(--accent-glow-col);
   animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
   transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
@@ -343,7 +344,7 @@ button:hover {
   background-color: #ffbf36;
   border-color: white;
   border-width: 2px;
-  box-shadow: 0px 6px 0px #c77d2a;
+  box-shadow: 0px 6px 0px var(--button-under);
 }
 
 button:active {
@@ -352,7 +353,7 @@ button:active {
   background-color: #0e120e;
   border: 2px solid rgb(255, 197, 90);
 
-  box-shadow: 0px 0px 0px #c77d2a;
+  box-shadow: 0px 0px 0px var(--button-under);
 }
 
 .genbtn {
@@ -519,41 +520,38 @@ a {
 }
 
 .linkbtn {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
-  font-size: min(2vw, 15px);
-  padding: 5px 10px;
+  cursor: grab;
+  padding: min(1.3vw, 3px) min(1.4vw, 10px);
+  width: fit-content;
+  border-radius: 30px;
+  font-size: min(2.5vw, 15px);
   font-family: "Codetta", sans-serif;
-  border-radius: 50px;
-  color: rgb(255, 255, 255);
   background-color: var(--accent-col);
-  border: 2px solid var(--accent-col);
-
-  filter: drop-shadow(0px 0px 5px var(--accent-glow-col));
-  transition:
-    transform 0.5s cubic-bezier(0.5, 2, 0.1, 0.8),
-    color 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
-    background-color 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
-    filter 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+  color: rgb(255, 255, 255);
+  border: 2px solid var(--bright-col);
+  box-shadow: 0px 0px 5px var(--accent-glow-col);
+  animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
+  transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
 }
 
 .linkbtn:hover {
-  transform: scale(1.1);
+  transform: translateY(-5px);
   color: rgb(255, 254, 254);
   border: 2px solid #fffefd;
   background-color: rgb(255, 200, 99);
 
-  filter: drop-shadow(0px 0px 10px rgba(255, 177, 163, 0.454));
+  box-shadow: 0px 6px 0px var(--button-under);
 }
 
 .linkbtn:active {
-  transform: scale(0.95);
+  cursor: grabbing;
+  transform: translateY(0px);
   color: rgb(255, 197, 90);
   background-color: #0e120e;
   border: 2px solid rgb(255, 197, 90);
-
-  filter: drop-shadow(0px 0px 15px rgba(255, 197, 90, 0.636));
+  box-shadow: 0px 0px 0px var(--button-under);
 }
 .icon {
   width: min(3vw, 20px);
@@ -572,8 +570,7 @@ input[type="text"] {
   font-family: "Buse", sans-serif;
   background-color: var(--dark-col);
   color: var(--accent-col);
-  border: 4px solid;
-  border-color: var(--accent-col);
+  border: 4px solid var(--accent-col);
   padding: 5px 10px 10px 10px;
   border-radius: 10px;
   transition: outline 1s cubic-bezier(0.075, 0.82, 0.165, 1);
@@ -591,8 +588,7 @@ input[type="text"]:focus-visible {
   align-items: center;
   width: fit-content;
   margin: 0 auto;
-  border: 2px solid;
-  border-color: var(--bright-col);
+  border: 2px solid var(--bright-col);
   box-shadow: 0px 0px 10px var(--accent-glow-col);
   margin-bottom: 20px;
   margin-top: 10px;
@@ -614,6 +610,7 @@ td {
 
 th,
 td {
+  user-select: none;
   font-size: min(2vw, 15px);
   border: none;
   padding: 5px 4vw 10px 4vw;
@@ -621,11 +618,24 @@ td {
 }
 
 tbody tr {
-  background-color: transparent;
-  transition: background-color 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+  background-color: var(--dark-col);
+  box-shadow: 0px 0px 0px var(--button-under);
+  transition:
+    transform 0.35s cubic-bezier(0.5, 2, 0.1, 0.8),
+    background-color 0.4s cubic-bezier(0.075, 0.82, 0.165, 1),
+    box-shadow 0.35s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
 tbody tr:hover {
   background-color: var(--accent-col);
+  transform: translateY(-5px);
+  box-shadow: 0px 5px 0px var(--button-under);
+  cursor: pointer;
+}
+
+tbody tr:active {
+  transform: translateY(0px);
+  background-color: var(--dark-col);
+  box-shadow: 0px 0pc 0px var(--button-under);
   cursor: pointer;
 }
