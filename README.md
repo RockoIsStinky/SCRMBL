@@ -10,10 +10,10 @@ An RNG and skill-based game website, made by a cuber for cubers & gamblers!! You
 Back in early September, I picked up speedcubing again after a year and a half! And one of my friends gave me my beloved WRM V9 (Red ballcore btw). And then I was trying to brainstorm a qualifier project for Citadel, and I decided, why not make another website? Is it extremely accessible on all devices?
 
 ### Phase 2
-I don't want to make another generic website, because those are boring. I wanna make something niche, so that's where the idea of SCRMBL came from (It's just a bunch of things I found cool smashed together 🤤).
+I don't want to make another generic website, because those are boring. I wanna make something niche, so that's where the idea of SCRMBL came from (It's just a bunch of things I found cool smashed together 🤤). At the same time, my friends showed me a website called RNGdle and yuh, that's where it all started 🧃
 
 ### Phase 3
-Found Phantom, now an unofficial Phantom ship, (still unreviewed) <img src="https://emoji.slack-edge.com/T09V59WQY1E/angry-fart/86603aecf2f76c4b.png" align="top" width="30" alt="angry">
+Found Phantom, now an unofficial Phantom ship (still unreviewed) <img src="https://emoji.slack-edge.com/T09V59WQY1E/angry-fart/86603aecf2f76c4b.png" align="top" width="30" alt="angry">
 
 ## WHAT MADE IT
 Made by a few friends that I stole the idea from on our small Discord server.
