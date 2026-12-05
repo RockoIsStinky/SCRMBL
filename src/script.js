@@ -313,7 +313,7 @@ function animate() {
   } else {
     if (faceShot) {
       if (state.finished) {
-        facePopup.textContent = "share with your friends!";
+        facePopup.textContent = "you scrambled a cube, go touch grass";
       } else {
         facePopup.textContent = "double-click to select a face";
       }
