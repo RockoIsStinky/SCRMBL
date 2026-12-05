@@ -339,11 +339,11 @@ button {
 }
 
 button:hover {
-  transform: translateY(-10px);
+  transform: translateY(-6px);
   background-color: #ffbf36;
   border-color: white;
   border-width: 2px;
-  box-shadow: 0px 10px 0px #c77d2a;
+  box-shadow: 0px 6px 0px #c77d2a;
 }
 
 button:active {
@@ -421,7 +421,6 @@ button:active {
 }
 
 .share {
-  animation: spawn-width 0.35s ease-out;
   overflow: hidden;
   flex-shrink: 0;
   margin-top: 28px;
