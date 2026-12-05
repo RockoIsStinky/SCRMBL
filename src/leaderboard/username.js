@@ -15,13 +15,13 @@ const usernameHTML = `
   />
   <button id="leaderboardAdd">add to leaderboards</button>
 </div>`;
-export function addUsername() {
+export function addUsername(exp, seed) {
   midContainer.insertAdjacentHTML("beforeend", usernameHTML);
   const userInput = document.getElementById("username");
   const leaderboardAdd = document.getElementById("leaderboardAdd");
   leaderboardAdd.addEventListener(
     "click",
-    () => addUser(userInput.value, totalEXP, finalSeed),
+    () => addUser(userInput.value, exp, seed),
     { once: true },
   );
 }

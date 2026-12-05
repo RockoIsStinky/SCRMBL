@@ -97,7 +97,7 @@ const layerMultiplier = {
 };
 let currSelectedFace;
 
-const windowPx = 256; // the pixel count for the cube display
+const windowPx = 200; // the pixel count for the cube display
 
 let currentHighlightedFace = null;
 let buttonShareSpawn = false;
@@ -342,13 +342,13 @@ animate();
 
 // once i click the gen btn it generates the scramble
 function handleGeneration() {
-  finalSeed = "";
+  finalSeed = "89805780";
   let completedCount = 0;
   scrambleVec.length = 0;
 
-  for (let i = 0; i < 8; i++) {
-    finalSeed += String(Math.floor(Math.random() * 10));
-  }
+  //for (let i = 0; i < 8; i++) {
+  //finalSeed += String(Math.floor(Math.random() * 10));
+  //}
   scrambleVec.push(...genScramb(parseInt(finalSeed, 10), faces, modifiers));
 
   scramText.classList.remove("hidden");
@@ -747,11 +747,13 @@ initSpinnyBoi({
   faceAxis,
   layerMultiplier,
   larp,
-  onComplete: () => {
-    addUsername();
+  onComplete: async () => {
     genBtn.remove();
     facePopup.classList.add("hidden");
-    handleCards();
+
+    await handleCards();
+
+    addUsername(totalEXP, finalSeed);
     addShare();
   },
 });

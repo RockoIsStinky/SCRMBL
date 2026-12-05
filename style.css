@@ -247,25 +247,11 @@ canvas {
   border-radius: 15px;
   background-color: var(--accent-col);
   color: rgb(255, 255, 255);
+  border-width: 2px;
   border-color: var(--bright-col);
-  filter: drop-shadow(0px 0px 10px --accent-glow-col);
+  box-shadow: 0px 0px 5px var(--accent-glow-col);
   animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
   transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  background-color: #ffbf36;
-  border-color: white;
-  filter: drop-shadow(0px 8px 15px rgba(241, 163, 8, 0.9));
-}
-
-.card:active {
-  cursor: grabbing;
-  transform: translateY(0px);
-  background-color: #0e120e;
-  border-color: #ffbf36;
-  filter: drop-shadow(0px 8px 15px rgba(241, 163, 8, 0.9));
 }
 
 .cardBottom {
@@ -338,62 +324,44 @@ canvas {
 }
 
 button {
-  font-size: min(2vw, 15px);
-  padding: min(2vw, 20px) min(2vw, 20px);
-  font-family: "Codetta", sans-serif;
-  border-radius: 50px;
-  color: rgb(255, 255, 255);
+  cursor: grab;
+  margin: 10px auto;
+  padding: 18px;
+  width: fit-content;
+  border-radius: 30px;
   background-color: var(--accent-col);
+  color: rgb(255, 255, 255);
   border: 2px solid var(--bright-col);
-
-  filter: drop-shadow(0px 0px 5px var(--accent-glow-col));
-  transition:
-    transform 0.5s cubic-bezier(0.5, 2, 0.1, 0.8),
-    color 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
-    background-color 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
-    filter 1s cubic-bezier(0.215, 0.61, 0.355, 1),
-    border 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+  border-color: var(--bright-col);
+  box-shadow: 0px 0px 5px var(--accent-glow-col);
+  animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
+  transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
 }
 
 button:hover {
-  transform: scale(1.1);
-  color: rgb(255, 254, 254);
-  border: 2px solid #fffefd;
-  background-color: rgb(255, 200, 99);
-  border: 4px solid var(--bright-col);
-
-  filter: drop-shadow(0px 0px 10px rgba(255, 177, 163, 0.454));
+  transform: translateY(-10px);
+  background-color: #ffbf36;
+  border-color: white;
+  border-width: 2px;
+  box-shadow: 0px 10px 0px #c77d2a;
 }
 
 button:active {
-  transform: scale(0.95);
+  transform: translateY(0);
   color: rgb(255, 197, 90);
   background-color: #0e120e;
   border: 2px solid rgb(255, 197, 90);
 
-  filter: drop-shadow(0px 0px 15px rgba(255, 197, 90, 0.636));
+  box-shadow: 0px 0px 0px #c77d2a;
 }
 
 .genbtn {
   cursor: grab;
-  transition:
-    transform 0.8s cubic-bezier(0.5, 3s 0.1, 0.8),
-    background-color 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
-    filter 1s cubic-bezier(0.215, 0.61, 0.355, 1),
-    margin-bottom 2s cubic-bezier(0.075, 0.82, 0.165, 1);
   margin-bottom: 0px;
-  transform: translateY(0px) scale(1);
-}
-
-.genbtn {
-  --y-pos: 0px;
-  margin-bottom: 0px;
-  transform: translateY(var(--y-pos)) scale(1);
 }
 
 .genbtn.down {
-  margin-bottom: 30px;
-  transform: translateY(30px) scale(1);
+  margin-top: 30px;
 }
 
 .genbtn.hidden {
@@ -402,20 +370,6 @@ button:active {
   opacity: 0;
 }
 
-.genbtn:hover {
-  transform: translateY(0px) scale(1.1);
-}
-.genbtn.down:hover {
-  transform: translateY(30px) scale(1.1);
-}
-
-.genbtn:active {
-  cursor: grabbing;
-  transform: translateY(0px) scale(0.95);
-}
-.genbtn.down:active {
-  transform: translateY(30px) scale(0.95);
-}
 .slot-char {
   display: inline-block;
   font-family: monospace;

@@ -31,12 +31,14 @@ export function createFaceRot(faceKey, cube) {
   state.targetLayerAngle = 0;
   state.spinVel = 0;
 }
-
 export function destroyFaceRot() {
   const group = state.activeRotGroup;
   if (!group) return;
+
   const cube = group.parent;
-  group.rotation[activeAxis] = 0;
+  if (!cube) return;
+
+  group.updateMatrixWorld(true);
 
   for (const piece of [...group.children]) {
     cube.attach(piece);
@@ -125,8 +127,7 @@ export function bongCore(frameDt) {
         state.faceSelected = false;
         state.finished = true;
 
-        state.activeRotGroup.parent?.remove(state.activeRotGroup);
-        state.activeRotGroup = null;
+        destroyFaceRot();
 
         onComplete?.();
         return;
