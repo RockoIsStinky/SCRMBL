@@ -342,13 +342,13 @@ animate();
 
 // once i click the gen btn it generates the scramble
 function handleGeneration() {
-  finalSeed = "89805780";
+  finalSeed = "";
   let completedCount = 0;
   scrambleVec.length = 0;
 
-  //for (let i = 0; i < 8; i++) {
-  //finalSeed += String(Math.floor(Math.random() * 10));
-  //}
+  for (let i = 0; i < 8; i++) {
+    finalSeed += String(Math.floor(Math.random() * 10));
+  }
   scrambleVec.push(...genScramb(parseInt(finalSeed, 10), faces, modifiers));
 
   scramText.classList.remove("hidden");
