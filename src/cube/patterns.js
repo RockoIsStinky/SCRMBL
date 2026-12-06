@@ -845,6 +845,19 @@ export const patterns = [
   },
 
   {
+    name: "3x2",
+    tier: "uncommon",
+    type: "shape",
+    exp: 1000,
+    grid: [
+      ["X", "X", "X"],
+      ["X", "+", "+"],
+      ["X", "+", "+"],
+    ],
+    rotatable: "true",
+  },
+
+  {
     name: "2x2x2",
     tier: "anomaly",
     type: "3d",

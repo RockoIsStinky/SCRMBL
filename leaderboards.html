@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCRMBL</title>
+    <link rel="icon" type="image/png" href="assets/Cube.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="overlay"></div>
+    <h2 class="interactable intro">LEADERBOARDS</h2>
+
+    <div class="navContainer">
+      <a class="linkbtn" href="index.html">back to SCRMBL</a>
+    </div>
+    <div id="tableContainer">
+      <table cellspacing="0" cellpadding="0">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Username</th>
+            <th>Seed</th>
+            <th>EXP</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardContainer"></tbody>
+      </table>
+    </div>
+    <div id="midContainer"></div>
+
+    <script type="module" src="./src/leaderboardpage.js"></script>
+  </body>
+</html>

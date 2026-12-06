@@ -129,6 +129,19 @@ h1 {
   filter: drop-shadow(0px 0px 10px var(--accent-glow-col));
 }
 
+h2 {
+  user-select: none;
+  padding: 0;
+  color: var(--accent-col);
+  text-align: center;
+  font-family: "Buse", sans-serif;
+  font-size: min(17vw, 100px);
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 0;
+  filter: drop-shadow(0px 0px 10px var(--accent-glow-col));
+}
+
 h3 {
   user-select: none;
   padding: 0;
@@ -649,4 +662,10 @@ tbody tr:active {
   margin: 8px auto 0 auto;
 
   padding: 10px 15px;
+}
+
+.navContainer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
 }
