@@ -16,32 +16,32 @@ import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
 import shareIcon from "../assets/share.svg";
 
 // theese are all the helper fucntions
-import { patterns } from "./cube/patterns.js";
-import { cubeHelp } from "./cube/cube.js";
-import { highlightHelp } from "./cube/highlight.js";
-import { layerRotHelp } from "./cube/layerRot.js";
-import { patternRecog } from "./cube/patternRecog.js";
-import { genScramb } from "./cube/scrambleGen.js";
-import { shakeHelp } from "./animations/shake.js";
-import { textInteraction } from "./animations/textInteraction.js";
-import { loadLeaderboard } from "./leaderboard/leaderboards.js";
-import { addUsername } from "./leaderboard/username.js";
-import { setupLight } from "./scene/lighting.js";
-import { setupPostProcessing } from "./scene/postprocessing.js";
+import { patterns } from "./js/cube/patterns.js";
+import { cubeHelp } from "./js/cube/cube.js";
+import { highlightHelp } from "./js/cube/highlight.js";
+import { layerRotHelp } from "./js/cube/layerRot.js";
+import { patternRecog } from "./js/cube/patternRecog.js";
+import { genScramb } from "./js/cube/scrambleGen.js";
+import { shakeHelp } from "./js/animations/shake.js";
+import { textInteraction } from "./js/animations/textInteraction.js";
+import { loadLeaderboard } from "./js/leaderboard/leaderboards.js";
+import { addUsername } from "./js/leaderboard/username.js";
+import { setupLight } from "./js/scene/lighting.js";
+import { setupPostProcessing } from "./js/scene/postprocessing.js";
 import {
   rotateCamera,
   setCameraRot,
   maekCamDrag,
-} from "./camera/cameradrag.js";
+} from "./js/camera/cameradrag.js";
 import {
   initSpinnyBoi,
   createFaceRot,
   destroyFaceRot,
   spinnyBoi,
   bongCore,
-} from "./cube/spinnyBoi.js";
+} from "./js/cube/spinnyBoi.js";
 
-import { state } from "./helper/state.js";
+import { state } from "./js/helper/state.js";
 
 // this is for the random scramble generation
 // so yeah i can add middle layers like r u b <- lowercase (maybe i'll add it later)

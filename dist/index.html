@@ -3,18 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CubeRNG</title>
-    <script type="module" crossorigin src="/assets/index-Pc2xHzoK.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-ycorTZZr.css">
+    <title>SCRMBL</title>
+    <link rel="icon" type="image/png" href="/SCRMBL/assets/Cube-C51B7HEH.png" />
+    <script type="module" crossorigin src="/SCRMBL/assets/main-C0-9cltV.js"></script>
+    <link rel="modulepreload" crossorigin href="/SCRMBL/assets/leaderboards-Dc0Xjuj0.js">
+    <link rel="stylesheet" crossorigin href="/SCRMBL/assets/main-DrAp0lov.css">
   </head>
   <body>
     <div class="overlay"></div>
-    <h1>SCRMBL</h1>
-    <p class="softglow">PRNG-Based Cube Scramble Generator</p>
+    <h1 class="interactable intro">SCRMBL</h1>
+    <div id="logo">
+      <a href="https://phantom.hackclub.com/?ref=u6Cjr" target="_blank"
+        ><h3 class="interactable" id="blackedoutlikeaphantom">
+          MADE FOR PHANTOM -
+        </h3></a
+      >
+      <span class="interactable">
+        <img src="data:image/svg+xml,%3csvg%20width='383'%20height='154'%20viewBox='0%200%20383%20154'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3crect%20x='7.5'%20y='7.5'%20width='368'%20height='139'%20rx='69.5'%20stroke-width='15'%20stroke='%23FFBB36'/%3e%3ccircle%20cx='69'%20cy='69'%20r='20'%20fill='%23FFBB36'/%3e%3ccircle%20cx='315'%20cy='69'%20r='20'%20fill='%23FFBB36'/%3e%3crect%20x='112.5'%20y='56.5'%20width='157'%20height='21'%20rx='10.5'%20fill='%23FFBB36'%20stroke='black'/%3e%3crect%20x='218'%20y='60'%20width='27'%20height='33'%20rx='13.5'%20fill='%23FFBB36'/%3e%3crect%20x='201'%20y='64'%20width='24'%20height='50'%20rx='12'%20fill='%23FFBB36'/%3e%3crect%20x='177'%20y='64'%20width='30'%20height='34'%20rx='15'%20fill='%23FFBB36'/%3e%3crect%20x='242'%20y='96'%20width='18'%20height='18'%20rx='9'%20fill='%23FFBB36'/%3e%3c/svg%3e" id="rocko" />
+      </span>
+    </div>
+    <p class="interactable softglow">PRNG-Based Cube Gambling</p>
+
     <p class="facepopup hidden">double click to select a face</p>
     <div id="canvasContainer"></div>
     <div class="statsContainer">
-      <p class="genNum softglow hidden" id="genNum">10428523</p>
+      <h3 class="genNum softglow hidden" id="genNum">10428523</h3>
       <p class="scramble softglow hidden" id="scramble">R U R F</p>
       <div class="btnContainer">
         <button class="genbtn" id="generate">Generate Scramble</button>
@@ -37,7 +50,36 @@
           <p class="cardCount">x3</p>
         </div>
       </div>
-      -->
+    </div> -->
     </div>
+    <div id="tableContainer">
+      <table cellspacing="0" cellpadding="0">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Username</th>
+            <th>Seed</th>
+            <th>EXP</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardContainer"></tbody>
+      </table>
+    </div>
+    <div id="midContainer"></div>
+    <div id="bottom">
+      <a class="linkbtn" id="leaderboards" href="leaderboards.html"
+        >Leaderboards</a
+      >
+      <a
+        class="linkbtn"
+        id="repo"
+        target="_blank"
+        href="https://github.com/RockoIsStinky/SCRMBL/tree/main"
+      >
+        <img class="icon" src="/SCRMBL/assets/GitHub_Invertocat_White-CG2Lj2ck.png" />
+      </a>
+      <a class="linkbtn" id="seedlookup">Seed Lookup</a>
+    </div>
+
   </body>
 </html>

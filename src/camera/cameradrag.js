@@ -1,6 +1,6 @@
 import * as THREE from "three";
-import { getCoordinates } from "../helper/mouseCoords";
-import { state } from "../helper/state";
+import { getCoordinates } from "../js/helper/mouseCoords";
+import { state } from "../js/helper/state";
 
 const lerpAlpha = 0.3;
 

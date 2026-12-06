@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/Addons.js";
-import { bayerdither } from "../shaders/bayerdither";
+import { bayerdither } from "../js/shaders/bayerdither";
 
 export function setupPostProcessing(scene, composer, camera, windowPx) {
   const bloomPass = new UnrealBloomPass(

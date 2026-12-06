@@ -1,5 +1,5 @@
-import { textInteraction } from "./animations/textInteraction.js";
-import { loadAllLeaderboard } from "./leaderboard/leaderboards.js";
+import { textInteraction } from "./js/animations/textInteraction.js";
+import { loadAllLeaderboard } from "./js/leaderboard/leaderboards.js";
 
 textInteraction();
 loadAllLeaderboard();
