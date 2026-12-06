@@ -68,8 +68,6 @@ const { shake, larp } = shakeHelp({ cube, noise: shakeNoise });
 const loader = new OBJLoader();
 
 let roughness = 0.01;
-let clearcoat = 1;
-let clearcoatRoughness = 0.1;
 
 let finishedCards = false;
 let faceShot = false;
@@ -145,8 +143,6 @@ for (const material of Object.values(faceMaterials)) {
   material.oldCol = material.color.clone();
   material.targetCol = material.color.clone();
 }
-
-let lerpAlpha = 0.3;
 
 const camPiv = new THREE.Group();
 const camPivX = new THREE.Group();

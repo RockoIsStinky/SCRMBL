@@ -1,0 +1,624 @@
+// hey guys, so if you decide to look at my source code and see all the yap
+// it's one of two reasons:
+// number 1: i livestream with my friends while we talk so ometimes i cnat turn on my mic since its late
+// so i use comments :D
+// number 2: PHANTOPM and CITADEL YAYY
+import * as THREE from "three";
+import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+// lovely post processing yum yum :D
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+
+// for the shaking of the cube
+import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
+
+// share icon bruh
+import shareIcon from "../assets/share.svg";
+
+// theese are all the helper fucntions
+import { patterns } from "./js/cube/patterns.js";
+import { cubeHelp } from "./js/cube/cube.js";
+import { highlightHelp } from "./js/cube/highlight.js";
+import { layerRotHelp } from "./js/cube/layerRot.js";
+import { patternRecog } from "./js/cube/patternRecog.js";
+import { genScramb } from "./js/cube/scrambleGen.js";
+import { shakeHelp } from "./js/animations/shake.js";
+import { textInteraction } from "./js/animations/textInteraction.js";
+import { loadLeaderboard } from "./js/leaderboard/leaderboards.js";
+import { addUsername } from "./js/leaderboard/username.js";
+import { setupLight } from "./js/scene/lighting.js";
+import { setupPostProcessing } from "./js/scene/postprocessing.js";
+import {
+  rotateCamera,
+  setCameraRot,
+  maekCamDrag,
+} from "./js/camera/cameradrag.js";
+import {
+  initSpinnyBoi,
+  createFaceRot,
+  destroyFaceRot,
+  spinnyBoi,
+  bongCore,
+} from "./js/cube/spinnyBoi.js";
+
+import { state } from "./js/helper/state.js";
+
+// this is the pieces array to sotre lal the pieces in the cube
+const pieces = [];
+const cube = new THREE.Group();
+const { moveToRot, updateGroupPos, getLayer } = layerRotHelp({ cube, pieces });
+
+const scrambleVec = []; // the scramble and the seed
+let finalSeed = "";
+
+const spacing = 0.33; // spacing between the cube pieces
+const size = 1.75; // size of the cube (more of the camera but)
+const pieceScale = 0.17; // piece scale
+
+let scrambling = false;
+let shakeIntensity = 0;
+const shakeNoise = new SimplexNoise();
+const { shake, larp } = shakeHelp({ cube, noise: shakeNoise });
+
+const loader = new OBJLoader();
+
+let roughness = 0.01;
+
+let finishedCards = false;
+let faceShot = false;
+
+const clock = new THREE.Timer();
+
+// this is the face to color map
+const faceAxis = {
+  R: "x",
+  L: "x",
+  U: "y",
+  D: "y",
+  F: "z",
+  B: "z",
+};
+
+// for the final face spin
+const layerMultiplier = {
+  F: -1,
+  B: 1,
+  R: -1,
+  L: 1,
+  U: -1,
+  D: 1,
+};
+let currSelectedFace;
+
+const windowPx = 200; // the pixel count for the cube display
+
+let currentHighlightedFace = null;
+let buttonShareSpawn = false;
+
+// all the materials for later cloning
+const innerMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0xffffff,
+  roughness: 1,
+});
+
+const faceMaterials = {
+  U: new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    roughness: roughness,
+    name: "W",
+  }),
+  D: new THREE.MeshPhysicalMaterial({
+    color: 0xffff00,
+    roughness: roughness,
+    name: "Y",
+  }),
+  R: new THREE.MeshPhysicalMaterial({
+    color: 0xed1c3d,
+    roughness: roughness,
+    name: "R",
+  }),
+  L: new THREE.MeshPhysicalMaterial({
+    color: 0xff8000,
+    roughness: roughness,
+    name: "O",
+  }),
+  F: new THREE.MeshPhysicalMaterial({
+    color: 0x15d10a,
+    roughness: roughness,
+    name: "G",
+  }),
+  B: new THREE.MeshPhysicalMaterial({
+    color: 0x0000ff,
+    roughness: roughness,
+    name: "B",
+  }),
+};
+
+for (const material of Object.values(faceMaterials)) {
+  material.oldCol = material.color.clone();
+  material.targetCol = material.color.clone();
+}
+
+let lerpAlpha = 0.3;
+
+const camPiv = new THREE.Group();
+const camPivX = new THREE.Group();
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+const camera = new THREE.OrthographicCamera(-size, size, size, -size, 0.1, 100);
+camera.lookAt(0, 0, 0);
+
+let highlightFacesSize = 0.506;
+// for sorting, the rarest will be at the bottom of the card container
+// hopefully there will be more patterns later on with more tiers!
+const rarityIndex = {
+  common: 1,
+  uncommon: 2,
+  rare: 3,
+  anomally: 4,
+  epic: 5,
+  mythic: 6,
+};
+
+const faceColors = {
+  U: "W",
+  D: "Y",
+  F: "G",
+  B: "B",
+  R: "R",
+  L: "O",
+};
+
+// MUAHAHAHAH
+const cubeTools = cubeHelp({
+  pieces,
+  cube,
+  loader,
+  spacing,
+  pieceScale,
+  faceMaterials,
+  faceColors,
+  innerMaterial,
+});
+
+const faceIndex = {
+  0: "F",
+  1: "B",
+  2: "U",
+  3: "D",
+  4: "R",
+  5: "L",
+};
+
+const opposites = {
+  R: "O",
+  O: "R",
+  B: "G",
+  G: "B",
+  W: "Y",
+  Y: "W",
+};
+
+// for the 3d shape recog pluh
+const adjacentFaces = new Map([
+  ["F", { left: "L", right: "R", top: "U", bottom: "D" }],
+  ["R", { left: "F", right: "B", top: "U", bottom: "D" }],
+  ["L", { left: "B", right: "F", top: "U", bottom: "D" }],
+  ["B", { left: "R", right: "L", top: "U", bottom: "D" }],
+  ["U", { left: "L", right: "R", top: "B", bottom: "F" }],
+  ["D", { left: "L", right: "R", top: "F", bottom: "B" }],
+]);
+
+class Card {
+  constructor(name, face, exp, rarity) {
+    this.name = name;
+    this.face = face;
+    this.exp = exp;
+    this.rarity = rarity;
+  }
+}
+
+const totalCards = [];
+const totalCardsMap = new Map();
+const patternTools = patternRecog({
+  pieces,
+  opposites,
+  totalCards,
+  Card,
+  adjacentFaces,
+});
+const { getCurrFace, getFaceDir, getFaceGrid, matchPattern, oppositesMatch } =
+  patternTools;
+const highlightTools = highlightHelp({
+  cube,
+  pieces,
+  highlightFacesSize,
+  getFaceDir,
+  getCurrFace,
+});
+const { hitboxGroup, highlight } = highlightTools;
+
+const scene = new THREE.Scene();
+const renderer = new THREE.WebGLRenderer({
+  alpha: true,
+  antialias: false,
+});
+
+camera.position.set(0, 0, 7);
+camera.lookAt(0, 0, 0);
+scene.add(camPiv);
+camPiv.add(camPivX);
+camPivX.add(camera);
+
+camPiv.rotation.y = Math.PI / 4;
+camPivX.rotation.x = -Math.PI / 7;
+
+// so the camera can rotate the the faces
+const faceAngle = {
+  F: { y: 0, x: 0 },
+  B: { y: Math.PI, x: 0 },
+  U: { y: 0, x: -Math.PI / 2 },
+  D: { y: 0, x: Math.PI / 2 },
+  R: { y: Math.PI / 2, x: 0 },
+  L: { y: -Math.PI / 2, x: 0 },
+};
+
+renderer.setSize(windowPx, windowPx, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.75;
+
+renderer.setClearColor(0x000000, 0);
+const container = document.getElementById("canvasContainer");
+container.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+
+const renderPass = new RenderPass(scene, camera);
+renderPass.clearAlpha = 0;
+composer.addPass(renderPass);
+
+setupPostProcessing(scene, composer, camera, windowPx);
+setupLight(scene);
+
+scene.add(cube);
+
+cubeTools.initCube();
+highlightTools.initHitboxes();
+
+// the loop
+function animate() {
+  requestAnimationFrame(animate);
+  if (scrambling) {
+    shakeIntensity = 0.042;
+  } else {
+    shakeIntensity = larp(shakeIntensity, 0, 0.1); // haha larp larp larp sahur
+  }
+  shake(shakeIntensity, 3);
+  rotateCamera(camPiv, camPivX, state.faceSelected);
+  camPiv.rotation.y += state.rotY;
+  camPivX.rotation.x += state.rotX;
+
+  if (state.faceSelected) {
+    faceShot = true;
+    camera.zoom = larp(camera.zoom, 1.4, 0.08); // the zoom into the face
+    camera.updateProjectionMatrix();
+    facePopup.textContent = "drag the corners or edges to spin the face";
+  } else {
+    if (faceShot) {
+      if (state.finished) {
+        facePopup.textContent = "you scrambled a cube, go touch grass";
+      } else {
+        facePopup.textContent = "double-click to select a face";
+      }
+      setCameraRot(-25, 45);
+      faceShot = false;
+    }
+    camera.zoom = larp(camera.zoom, 1, 0.08);
+    camera.updateProjectionMatrix();
+  }
+  for (const piece of pieces) {
+    piece.traverse((child) => {
+      if (!child.material || !child.material.targetCol) return;
+
+      child.material.color.lerp(child.material.targetCol, 0.1);
+    });
+  }
+  clock.update();
+  const frameDt = Math.min(clock.getDelta(), 0.05);
+
+  bongCore(frameDt); // phill reference
+
+  composer.render();
+}
+
+animate();
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+async function playScramble() {
+  for (const move of scrambleVec) {
+    scrambling = true;
+    await moveToRot(move);
+    await delay(50);
+  }
+  scrambling = false;
+  await handleCards();
+}
+
+async function handleCards() {
+  expCount.classList.remove("hidden");
+  totalCards.length = 0;
+  totalCardsMap.clear();
+  totalEXP = 0;
+  currEXP = 0;
+  cardContainer.innerHTML = "";
+
+  const cardElementsMap = new Map();
+
+  for (let i = 0; i < 6; i++) {
+    const face = faceIndex[i];
+    const faceGrid = getFaceGrid(face);
+
+    for (let j = 0; j < patterns.length; j++) {
+      if (matchPattern(patterns[j], faceGrid, face)) {
+        console.log(patterns[j].name + ": true on " + face);
+        totalCards.push(
+          new Card(patterns[j].name, face, patterns[j].exp, patterns[j].tier),
+        );
+      }
+    }
+    oppositesMatch(faceGrid, face);
+  }
+  totalCards.sort((a, b) => {
+    const rankA = rarityIndex[a.rarity.toLowerCase()] || 99;
+    const rankB = rarityIndex[b.rarity.toLowerCase()] || 99;
+    return rankA - rankB;
+  });
+
+  let expAnimationActive = false;
+
+  async function animateEXP() {
+    if (expAnimationActive) return;
+    expAnimationActive = true;
+    while (totalEXP - currEXP > 0.1) {
+      currEXP += (totalEXP - currEXP) * 0.25;
+      expCount.textContent = "EXP: " + Math.floor(currEXP);
+      await delay(30);
+    }
+    currEXP = totalEXP;
+    expCount.textContent = "EXP: " + totalEXP;
+    expAnimationActive = false;
+  }
+
+  for (const cardItem of totalCards) {
+    // YESS I FIXED IT :D
+    const cardKey = `${cardItem.name}`;
+
+    const count = (totalCardsMap.get(cardKey) || 0) + 1;
+    totalCardsMap.set(cardKey, count);
+
+    totalEXP += cardItem.exp;
+    animateEXP();
+
+    if (cardElementsMap.has(cardKey)) {
+      const existingCardCount = cardElementsMap.get(cardKey);
+      existingCardCount.count.textContent = `x${count}`;
+      existingCardCount.faces.push(cardItem.face);
+      existingCardCount.faceElement.textContent =
+        "Face: " + existingCardCount.faces.join(", ");
+      await delay(850);
+      continue;
+    }
+
+    const newCard = document.createElement("button");
+    const newTitleContainer = document.createElement("div");
+    const newTitle = document.createElement("h3");
+    const newLine = document.createElement("div");
+    const newEXP = document.createElement("p");
+    const newRarity = document.createElement("p");
+    const newFace = document.createElement("p");
+    const newInform = document.createElement("div");
+    const newBottom = document.createElement("div");
+    const cardCount = document.createElement("p");
+
+    newTitleContainer.className = "titleContainer";
+    newLine.className = "line";
+    newEXP.textContent = "EXP: " + cardItem.exp;
+    newRarity.textContent = cardItem.rarity.toUpperCase();
+    newTitle.textContent = cardItem.name.toUpperCase();
+    newFace.textContent = "Face: " + cardItem.face;
+    newCard.className = "card";
+    newInform.className = "cardInformation";
+    newBottom.className = "cardBottom";
+    cardCount.className = "cardCount";
+    cardCount.textContent = "x1";
+
+    newTitleContainer.appendChild(newTitle);
+    newTitleContainer.appendChild(newRarity);
+    newInform.appendChild(newEXP);
+    newInform.appendChild(newFace);
+    newBottom.appendChild(newInform);
+    newBottom.appendChild(cardCount);
+    newCard.appendChild(newTitleContainer);
+    newCard.appendChild(newLine);
+    newCard.appendChild(newBottom);
+    Object.assign(newCard.dataset, cardItem);
+    cardContainer.prepend(newCard);
+
+    cardElementsMap.set(cardKey, {
+      count: cardCount,
+      faces: [cardItem.face],
+      faceElement: newFace,
+    });
+    await delay(Math.min(Math.max(cardItem.exp, 400), 2500));
+  }
+  facePopup.classList.remove("hidden");
+  finishedCards = true;
+}
+
+function getCoordinates(e) {
+  if (e.touches && e.touches.length > 0) {
+    return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  } else if (e.changedTouches && e.changedTouches.length > 0) {
+    return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+  }
+  return { x: e.clientX, y: e.clientY };
+}
+
+function updateMouseVector(clientX, clientY) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  mouse.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+  mouse.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+}
+
+document.addEventListener("click", function handleCardRotation(event) {
+  const clickedCard = event.target.closest(".card");
+  if (!clickedCard) return;
+
+  const face = clickedCard.dataset.face;
+  if (faceAngle[face] === undefined) return;
+
+  state.currVelY = 0;
+  state.currVelX = 0;
+
+  state.targetRotY = faceAngle[face].y;
+  state.targetRotX = faceAngle[face].x;
+});
+let hit;
+
+function pointerRst() {
+  state.isMouseDown = false;
+  state.isDragging = false;
+  state.rotX = 0;
+  state.rotY = 0;
+  state.spinVel = 0;
+  state.lastX = null;
+  state.lastY = null;
+  cubeRender.style.cursor = "grab";
+
+  if (currentHighlightedFace !== null) {
+    currentHighlightedFace = null;
+    highlight(null);
+  }
+  destroyFaceRot();
+}
+
+const cubeRender = document.querySelector("canvas");
+
+window.addEventListener("blur", pointerRst);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pointerRst();
+});
+
+window.addEventListener("pointermove", (e) => {
+  // this highlights the face, explanation is in the highlights helper function
+  // but basically you get the intersecting object, get the name and then highlight that face
+  const coords = getCoordinates(e);
+  updateMouseVector(coords.x, coords.y);
+
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(hitboxGroup.children, false);
+  if (intersects.length > 0) {
+    hit = intersects[0];
+    const faceKey = hit.object.name;
+
+    if (currentHighlightedFace !== faceKey) {
+      currentHighlightedFace = faceKey;
+      highlight(faceKey);
+    }
+  } else {
+    if (currentHighlightedFace !== null) {
+      currentHighlightedFace = null;
+      highlight(null);
+    }
+  }
+});
+
+window.addEventListener("dblclick", () => {
+  // this is the double click selection for the faces once you finish the scramble
+  if (
+    !finishedCards ||
+    state.isDragging ||
+    state.faceSelected ||
+    state.finished
+  )
+    return; // some boundaries
+  const intersects = raycaster.intersectObjects(hitboxGroup.children, false);
+
+  let faceKey = null;
+
+  // if we are intersecting a face with our raycast, each piece will have a unique userdata (name)
+  if (intersects.length > 0) {
+    hit = intersects[0];
+    faceKey = hit.object.name;
+  }
+
+  // rotate the camera to that face :D
+  if (faceKey && faceAngle[faceKey]) {
+    state.currVelY = 0;
+    state.currVelX = 0;
+
+    state.targetRotY = faceAngle[faceKey].y;
+    state.targetRotX = faceAngle[faceKey].x;
+    state.faceSelected = true;
+  }
+});
+
+initSpinnyBoi({
+  getLayer,
+  updateGroupPos,
+  faceAxis,
+  layerMultiplier,
+  larp,
+  onComplete: async () => {
+    genBtn.remove();
+    facePopup.classList.add("hidden");
+
+    await handleCards();
+
+    addUsername(totalEXP, finalSeed);
+    addShare();
+  },
+});
+
+cubeRender.addEventListener("pointerdown", (e) => {
+  // rahahahaha
+  if (e.cancelable) e.preventDefault();
+  cubeRender.style.cursor = "grabbing";
+
+  const { x, y } = getCoordinates(e);
+  Object.assign(state, {
+    isMouseDown: true,
+    lastX: x,
+    lastY: y,
+    lastMoveTime: performance.now(),
+    spinVel: 0,
+  });
+
+  if (state.faceSelected) {
+    updateMouseVector(x, y);
+    raycaster.setFromCamera(mouse, camera);
+    const [hit] = raycaster.intersectObjects(hitboxGroup.children, false);
+
+    if (hit) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      const center = cube.getWorldPosition(new THREE.Vector3()).project(camera);
+
+      state.dragPivX = rect.left + ((center.x + 1) * rect.width) / 2;
+      state.dragPivY = rect.top + ((1 - center.y) * rect.height) / 2;
+      createFaceRot(hit.object.name, cube);
+    }
+  }
+
+  state.targetRotY ??= camPiv.rotation.y;
+  state.targetRotX ??= camPivX.rotation.x;
+});
+
+cubeRender.addEventListener("pointermove", (e) => {
+  spinnyBoi(e);
+});
+
+document.fonts.ready.then(() => {
+  textInteraction();
+});
