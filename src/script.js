@@ -21,13 +21,16 @@ import { cubeHelp } from "./js/cube/cube.js";
 import { highlightHelp } from "./js/cube/highlight.js";
 import { layerRotHelp } from "./js/cube/layerRot.js";
 import { patternRecog } from "./js/cube/patternRecog.js";
-import { genScramb } from "./js/cube/scrambleGen.js";
+import { faces, genScramb } from "./js/cube/scrambleGen.js";
 import { shakeHelp } from "./js/animations/shake.js";
 import { textInteraction } from "./js/animations/textInteraction.js";
 import { loadLeaderboard } from "./js/leaderboard/leaderboards.js";
 import { addUsername } from "./js/leaderboard/username.js";
 import { setupLight } from "./js/scene/lighting.js";
 import { setupPostProcessing } from "./js/scene/postprocessing.js";
+
+import { larp, delay } from "./js/helper/functions.js";
+
 import {
   rotateCamera,
   setCameraRot,
@@ -44,11 +47,6 @@ import {
 import { state } from "./js/helper/state.js";
 import { properties, Card } from "./js/helper/properties.js";
 
-// this is for the random scramble generation
-// so yeah i can add middle layers like r u b <- lowercase (maybe i'll add it later)
-const faces = ["R", "L", "U", "D", "F", "B"];
-const modifiers = ["", "'", "2"];
-
 // this is the pieces array to sotre lal the pieces in the cube
 const pieces = [];
 const cube = new THREE.Group();
@@ -60,7 +58,7 @@ let finalSeed = "";
 let scrambling = false;
 let shakeIntensity = 0;
 const shakeNoise = new SimplexNoise();
-const { shake, larp } = shakeHelp({ cube, noise: shakeNoise });
+const { shake } = shakeHelp({ cube, noise: shakeNoise });
 
 const loader = new OBJLoader();
 
@@ -72,7 +70,6 @@ const clock = new THREE.Timer();
 
 let currentHighlightedFace = null;
 let buttonShareSpawn = false;
-
 
 for (const material of Object.values(properties.faceMaterials)) {
   material.oldCol = material.color.clone();
@@ -223,7 +220,7 @@ function handleGeneration() {
   for (let i = 0; i < 8; i++) {
     finalSeed += String(Math.floor(Math.random() * 10));
   }
-  scrambleVec.push(...genScramb(parseInt(finalSeed, 10), faces, modifiers));
+  scrambleVec.push(...genScramb(parseInt(finalSeed, 10)));
 
   scramText.classList.remove("hidden");
   scramText.textContent = scrambleVec.join(" ");
@@ -257,14 +254,14 @@ function handleGeneration() {
       span.classList.remove("spinning");
       completedCount++;
       if (completedCount === rawScramble.length) {
-        onAnimationComplete();
+        scrambleTextDone();
       }
       span.classList.add("locked");
     }, spinDuration);
   });
 }
 
-function onAnimationComplete() {
+function scrambleTextDone() {
   genNum.classList.remove("hidden");
   playScramble();
 }
@@ -295,9 +292,6 @@ genBtn.addEventListener("click", (event) => {
   if (scrambleVec.length === 0) handleGeneration();
 });
 
-function delay(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
 async function playScramble() {
   for (const move of scrambleVec) {
     scrambling = true;
@@ -309,6 +303,7 @@ async function playScramble() {
 }
 
 async function handleCards() {
+  // reset everything
   expCount.classList.remove("hidden");
   totalCards.length = 0;
   totalCardsMap.clear();
@@ -318,6 +313,7 @@ async function handleCards() {
 
   const cardElementsMap = new Map();
 
+  // maximum check passes is 24 per pattern
   for (let i = 0; i < 6; i++) {
     const face = properties.faceIndex[i];
     const faceGrid = getFaceGrid(face);
@@ -332,6 +328,7 @@ async function handleCards() {
     }
     oppositesMatch(faceGrid, face);
   }
+  // sort it so it wont be jumbeled up
   totalCards.sort((a, b) => {
     const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
     const rankB = properties.rarityIndex[b.rarity.toLowerCase()] || 99;
@@ -341,10 +338,11 @@ async function handleCards() {
   let expAnimationActive = false;
 
   async function animateEXP() {
+    // i might change the curve later
     if (expAnimationActive) return;
     expAnimationActive = true;
     while (totalEXP - currEXP > 0.1) {
-      currEXP += (totalEXP - currEXP) * 0.25;
+      currEXP = larp(currEXP, totalEXP, 0.25); // larp larp larp sahur
       expCount.textContent = "EXP: " + Math.floor(currEXP);
       await delay(30);
     }

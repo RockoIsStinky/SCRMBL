@@ -1,3 +1,7 @@
+// this is for the random scramble generation
+// so yeah i can add middle layers like r u b <- lowercase (maybe i'll add it later)
+export const faces = ["R", "L", "U", "D", "F", "B"];
+const modifiers = ["", "'", "2"];
 // pseudo rng
 export function mulberry32(seed) {
   let t = seed + 0x6d2b79f5; // some fancy bit opperations i do not understand
@@ -9,7 +13,7 @@ export function mulberry32(seed) {
 }
 
 // randomly generates the seed and the length of the scramble
-export function genScramb(seed, faces, modifiers) {
+export function genScramb(seed) {
   const random = mulberry32(seed);
   const length = Math.floor(random() * 25);
   const scramble = [];

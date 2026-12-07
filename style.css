@@ -262,7 +262,7 @@ canvas {
   margin: 0.625rem auto;
   padding: 1.25rem;
   width: 85%;
-  border-radius: 0.9375rem;
+  border-radius: 0.8rem;
   background-color: var(--accent-col);
   color: rgb(255, 255, 255);
   box-shadow: 0 0 0.3125rem var(--accent-glow-col);
@@ -301,13 +301,13 @@ canvas {
 .expCount {
   font-size: clamp(0.75rem, 0.9375rem, 0.9375rem);
   background-color: var(--accent-col);
-  border-radius: 1rem;
+  border-radius: 0.8rem;
   padding: 0.3125rem 0.9375rem;
   width: fit-content;
   text-align: center;
   color: #fffffe;
   box-shadow: 0 0 0.3125rem var(--accent-col);
-  margin: 1.25rem auto 0.625rem auto;
+  margin: 2rem auto 0 auto;
   transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -343,9 +343,9 @@ canvas {
 button {
   cursor: grab;
   margin: 0.625rem auto;
-  padding: min(2vw, 1.125rem);
+  padding: min(1.3vw, 1.125rem);
   width: fit-content;
-  border-radius: 1.875rem;
+  border-radius: 0.8rem;
   font-size: clamp(0.75rem, 0.9375rem, 0.9375rem);
   font-family: "Codetta", sans-serif;
   background-color: var(--accent-col);
@@ -374,17 +374,30 @@ button:active {
 
 .genbtn {
   cursor: grab;
-  margin-bottom: 0;
+  position: relative;
+  top: -80px;
 }
 
 .genbtn.down {
-  margin-top: 1.875rem;
+  top: 15px;
+  margin-bottom: 0;
 }
 
 .genbtn.hidden {
   width: 0;
   padding: 0;
   opacity: 0;
+}
+
+.genbtn.lookup {
+  cursor: grab;
+  position: relative;
+  top: -30px;
+}
+
+.genbtn.down.lookup {
+  top: 25px;
+  margin-bottom: 0;
 }
 
 .slot-char {
@@ -548,7 +561,7 @@ a {
   cursor: grab;
   padding: min(1.3vw, 0.1875rem) min(1.4vw, 0.625rem);
   width: fit-content;
-  border-radius: 1.875rem;
+  border-radius: 0.8rem;
   font-size: clamp(0.75rem, 0.9375rem, 0.9375rem);
   font-family: "Codetta", sans-serif;
   background-color: var(--accent-col);
@@ -707,6 +720,9 @@ input[type="number"] {
 }
 
 .numberInput {
+  position: relative;
+  top: -35px;
+
   cursor: pointer;
   caret-color: var(--bright-col);
   caret-shape: block;
@@ -725,6 +741,10 @@ input[type="number"] {
   box-shadow: 0 0 0.3125rem var(--accent-glow-col);
   animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
   transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
+}
+
+.numberInput.down {
+  top: 15px;
 }
 
 .numberInput:hover {

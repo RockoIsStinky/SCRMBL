@@ -8,11 +8,6 @@ export function shakeHelp({ cube, noise }) {
     return noise.noise(x, 0);
   }
 
-  // haha get it? like lerp to larp hahaha
-  function larp(start, end, alpha) {
-    return start + (end - start) * alpha;
-  }
-
   function shake(intensity, offset) {
     // each axis will have an offset so the rotation won't be unatural
     scrollTime += 0.065; // shake speed
@@ -21,5 +16,5 @@ export function shakeHelp({ cube, noise }) {
     cube.rotation.z = getNoise(scrollTime + offset * 2) * intensity;
   }
 
-  return { larp, shake };
+  return { shake };
 }
