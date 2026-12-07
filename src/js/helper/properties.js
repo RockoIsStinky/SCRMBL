@@ -1,3 +1,7 @@
+import * as THREE from "three";
+
+let roughness = 0; // face material roughness, i like it shiny because of uv coat
+
 export class Card {
   constructor(name, face, exp, rarity) {
     this.name = name;
@@ -11,6 +15,45 @@ export const properties = {
   spacing: 0.33,
   size: 1.75,
   pieceScale: 0.17,
+
+  pxCount: 256,
+  // mmm primary internals
+  innerMaterial: new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    roughness: 1,
+  }),
+  faceMaterials: {
+    U: new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: roughness,
+      name: "W",
+    }),
+    D: new THREE.MeshPhysicalMaterial({
+      color: 0xffff00,
+      roughness: roughness,
+      name: "Y",
+    }),
+    R: new THREE.MeshPhysicalMaterial({
+      color: 0xed1c3d,
+      roughness: roughness,
+      name: "R",
+    }),
+    L: new THREE.MeshPhysicalMaterial({
+      color: 0xff8000,
+      roughness: roughness,
+      name: "O",
+    }),
+    F: new THREE.MeshPhysicalMaterial({
+      color: 0x15d10a,
+      roughness: roughness,
+      name: "G",
+    }),
+    B: new THREE.MeshPhysicalMaterial({
+      color: 0x0000ff,
+      roughness: roughness,
+      name: "B",
+    }),
+  },
 
   rarityIndex: {
     common: 1,

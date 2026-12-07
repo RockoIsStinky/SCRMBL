@@ -64,59 +64,17 @@ const { shake, larp } = shakeHelp({ cube, noise: shakeNoise });
 
 const loader = new OBJLoader();
 
-let roughness = 0;
-
 // events
 let finishedCards = false;
 let faceShot = false;
 
 const clock = new THREE.Timer();
 
-const windowPx = 200; // the pixel count for the cube display
-
 let currentHighlightedFace = null;
 let buttonShareSpawn = false;
 
-// all the materials for later cloning
-const innerMaterial = new THREE.MeshPhysicalMaterial({
-  color: 0xffffff,
-  roughness: 1,
-});
 
-const faceMaterials = {
-  U: new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    roughness: roughness,
-    name: "W",
-  }),
-  D: new THREE.MeshPhysicalMaterial({
-    color: 0xffff00,
-    roughness: roughness,
-    name: "Y",
-  }),
-  R: new THREE.MeshPhysicalMaterial({
-    color: 0xed1c3d,
-    roughness: roughness,
-    name: "R",
-  }),
-  L: new THREE.MeshPhysicalMaterial({
-    color: 0xff8000,
-    roughness: roughness,
-    name: "O",
-  }),
-  F: new THREE.MeshPhysicalMaterial({
-    color: 0x15d10a,
-    roughness: roughness,
-    name: "G",
-  }),
-  B: new THREE.MeshPhysicalMaterial({
-    color: 0x0000ff,
-    roughness: roughness,
-    name: "B",
-  }),
-};
-
-for (const material of Object.values(faceMaterials)) {
+for (const material of Object.values(properties.faceMaterials)) {
   material.oldCol = material.color.clone();
   material.targetCol = material.color.clone();
 }
@@ -132,7 +90,7 @@ const camera = new THREE.OrthographicCamera(
   properties.size,
   -properties.size,
   0.1,
-  100,
+  8,
 );
 camera.lookAt(0, 0, 0);
 
@@ -146,9 +104,9 @@ const cubeTools = cubeHelp({
   loader,
   spacing: properties.spacing,
   pieceScale: properties.pieceScale,
-  faceMaterials,
+  faceMaterials: properties.faceMaterials,
   faceColors: properties.faceColors,
-  innerMaterial,
+  innerMaterial: properties.innerMaterial,
 });
 
 const totalCards = [];
@@ -183,10 +141,10 @@ scene.add(camPiv);
 camPiv.add(camPivX);
 camPivX.add(camera);
 
-camPiv.rotation.y = Math.PI / 4;
-camPivX.rotation.x = -Math.PI / 7;
+camPiv.rotation.y = THREE.MathUtils.degToRad(45);
+camPivX.rotation.x = THREE.MathUtils.degToRad(-25);
 
-renderer.setSize(windowPx, windowPx, false);
+renderer.setSize(properties.pxCount, properties.pxCount, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.75;
 
@@ -200,7 +158,7 @@ const renderPass = new RenderPass(scene, camera);
 renderPass.clearAlpha = 0;
 composer.addPass(renderPass);
 
-setupPostProcessing(scene, composer, camera, windowPx);
+setupPostProcessing(scene, composer, camera, properties.pxCount);
 setupLight(scene);
 
 scene.add(cube);
