@@ -2,7 +2,7 @@
 // it's one of two reasons:
 // number 1: i livestream with my friends while we talk so ometimes i cnat turn on my mic since its late
 // so i use comments :D
-// number 2: PHANTOPM and CITADEL YAYY
+// number 2: PHANTOPM
 import * as THREE from "three";
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 // lovely post processing yum yum :D
@@ -42,6 +42,7 @@ import {
 } from "./js/cube/spinnyBoi.js";
 
 import { state } from "./js/helper/state.js";
+import { properties, Card } from "./js/helper/properties.js";
 
 // this is for the random scramble generation
 // so yeah i can add middle layers like r u b <- lowercase (maybe i'll add it later)
@@ -56,10 +57,6 @@ const { moveToRot, updateGroupPos, getLayer } = layerRotHelp({ cube, pieces });
 const scrambleVec = []; // the scramble and the seed
 let finalSeed = "";
 
-const spacing = 0.33; // spacing between the cube pieces
-const size = 1.75; // size of the cube (more of the camera but)
-const pieceScale = 0.17; // piece scale
-
 let scrambling = false;
 let shakeIntensity = 0;
 const shakeNoise = new SimplexNoise();
@@ -67,33 +64,13 @@ const { shake, larp } = shakeHelp({ cube, noise: shakeNoise });
 
 const loader = new OBJLoader();
 
-let roughness = 0.01;
+let roughness = 0;
 
+// events
 let finishedCards = false;
 let faceShot = false;
 
 const clock = new THREE.Timer();
-
-// this is the face to color map
-const faceAxis = {
-  R: "x",
-  L: "x",
-  U: "y",
-  D: "y",
-  F: "z",
-  B: "z",
-};
-
-// for the final face spin
-const layerMultiplier = {
-  F: -1,
-  B: 1,
-  R: -1,
-  L: 1,
-  U: -1,
-  D: 1,
-};
-let currSelectedFace;
 
 const windowPx = 200; // the pixel count for the cube display
 
@@ -144,91 +121,44 @@ for (const material of Object.values(faceMaterials)) {
   material.targetCol = material.color.clone();
 }
 
+// camera related nodes
 const camPiv = new THREE.Group();
 const camPivX = new THREE.Group();
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
-const camera = new THREE.OrthographicCamera(-size, size, size, -size, 0.1, 100);
+const camera = new THREE.OrthographicCamera(
+  -properties.size,
+  properties.size,
+  properties.size,
+  -properties.size,
+  0.1,
+  100,
+);
 camera.lookAt(0, 0, 0);
 
 let highlightFacesSize = 0.506;
 // for sorting, the rarest will be at the bottom of the card container
 // hopefully there will be more patterns later on with more tiers!
-const rarityIndex = {
-  common: 1,
-  uncommon: 2,
-  rare: 3,
-  anomally: 4,
-  epic: 5,
-  mythic: 6,
-};
-
-const faceColors = {
-  U: "W",
-  D: "Y",
-  F: "G",
-  B: "B",
-  R: "R",
-  L: "O",
-};
-
 // MUAHAHAHAH
 const cubeTools = cubeHelp({
   pieces,
   cube,
   loader,
-  spacing,
-  pieceScale,
+  spacing: properties.spacing,
+  pieceScale: properties.pieceScale,
   faceMaterials,
-  faceColors,
+  faceColors: properties.faceColors,
   innerMaterial,
 });
-
-const faceIndex = {
-  0: "F",
-  1: "B",
-  2: "U",
-  3: "D",
-  4: "R",
-  5: "L",
-};
-
-const opposites = {
-  R: "O",
-  O: "R",
-  B: "G",
-  G: "B",
-  W: "Y",
-  Y: "W",
-};
-
-// for the 3d shape recog pluh
-const adjacentFaces = new Map([
-  ["F", { left: "L", right: "R", top: "U", bottom: "D" }],
-  ["R", { left: "F", right: "B", top: "U", bottom: "D" }],
-  ["L", { left: "B", right: "F", top: "U", bottom: "D" }],
-  ["B", { left: "R", right: "L", top: "U", bottom: "D" }],
-  ["U", { left: "L", right: "R", top: "B", bottom: "F" }],
-  ["D", { left: "L", right: "R", top: "F", bottom: "B" }],
-]);
-
-class Card {
-  constructor(name, face, exp, rarity) {
-    this.name = name;
-    this.face = face;
-    this.exp = exp;
-    this.rarity = rarity;
-  }
-}
 
 const totalCards = [];
 const totalCardsMap = new Map();
 const patternTools = patternRecog({
   pieces,
-  opposites,
+  opposites: properties.opposites,
   totalCards,
   Card,
-  adjacentFaces,
+  adjacentFaces: properties.adjacentFaces,
 });
 const { getCurrFace, getFaceDir, getFaceGrid, matchPattern, oppositesMatch } =
   patternTools;
@@ -255,16 +185,6 @@ camPivX.add(camera);
 
 camPiv.rotation.y = Math.PI / 4;
 camPivX.rotation.x = -Math.PI / 7;
-
-// so the camera can rotate the the faces
-const faceAngle = {
-  F: { y: 0, x: 0 },
-  B: { y: Math.PI, x: 0 },
-  U: { y: 0, x: -Math.PI / 2 },
-  D: { y: 0, x: Math.PI / 2 },
-  R: { y: Math.PI / 2, x: 0 },
-  L: { y: -Math.PI / 2, x: 0 },
-};
 
 renderer.setSize(windowPx, windowPx, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -441,7 +361,7 @@ async function handleCards() {
   const cardElementsMap = new Map();
 
   for (let i = 0; i < 6; i++) {
-    const face = faceIndex[i];
+    const face = properties.faceIndex[i];
     const faceGrid = getFaceGrid(face);
 
     for (let j = 0; j < patterns.length; j++) {
@@ -455,8 +375,8 @@ async function handleCards() {
     oppositesMatch(faceGrid, face);
   }
   totalCards.sort((a, b) => {
-    const rankA = rarityIndex[a.rarity.toLowerCase()] || 99;
-    const rankB = rarityIndex[b.rarity.toLowerCase()] || 99;
+    const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
+    const rankB = properties.rarityIndex[b.rarity.toLowerCase()] || 99;
     return rankA - rankB;
   });
 
@@ -651,13 +571,13 @@ document.addEventListener("click", function handleCardRotation(event) {
   if (!clickedCard) return;
 
   const face = clickedCard.dataset.face;
-  if (faceAngle[face] === undefined) return;
+  if (properties.faceAngle[face] === undefined) return;
 
   state.currVelY = 0;
   state.currVelX = 0;
 
-  state.targetRotY = faceAngle[face].y;
-  state.targetRotX = faceAngle[face].x;
+  state.targetRotY = properties.faceAngle[face].y;
+  state.targetRotX = properties.faceAngle[face].x;
 });
 let hit;
 
@@ -727,12 +647,12 @@ window.addEventListener("dblclick", () => {
   }
 
   // rotate the camera to that face :D
-  if (faceKey && faceAngle[faceKey]) {
+  if (faceKey && properties.faceAngle[faceKey]) {
     state.currVelY = 0;
     state.currVelX = 0;
 
-    state.targetRotY = faceAngle[faceKey].y;
-    state.targetRotX = faceAngle[faceKey].x;
+    state.targetRotY = properties.faceAngle[faceKey].y;
+    state.targetRotX = properties.faceAngle[faceKey].x;
     state.faceSelected = true;
   }
 });
@@ -740,8 +660,8 @@ window.addEventListener("dblclick", () => {
 initSpinnyBoi({
   getLayer,
   updateGroupPos,
-  faceAxis,
-  layerMultiplier,
+  faceAxis: properties.faceAxis,
+  layerMultiplier: properties.layerMultiplier,
   larp,
   onComplete: async () => {
     genBtn.remove();
