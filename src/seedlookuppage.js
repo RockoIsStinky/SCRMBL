@@ -22,6 +22,13 @@ import { setupLight } from "./js/scene/lighting";
 import { setupPostProcessing } from "./js/scene/postprocessing";
 import { ThreeMFLoader } from "three/examples/jsm/Addons.js";
 import { textInteraction } from "./js/animations/textInteraction";
+import {
+  rotateCamera,
+  setCameraRot,
+  maekCamDrag,
+} from "./js/camera/cameradrag.js";
+
+import { state } from "./js/helper/state";
 
 const pieces = [];
 const cube = new THREE.Group();
@@ -105,6 +112,11 @@ cubeTools.initCube();
 function animate() {
   requestAnimationFrame(animate);
   composer.render();
+  rotateCamera(camPiv, camPivX, state.faceSelected);
 }
+
 animate();
+
+const cubeRender = document.querySelector("canvas");
+maekCamDrag(cubeRender);
 textInteraction();

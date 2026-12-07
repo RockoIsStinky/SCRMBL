@@ -48,16 +48,27 @@ export function setCameraRot(x, y) {
 }
 
 export function maekCamDrag(cubeRender) {
-  cubeRender.addEventListener("pointermove", (e) => {
-    state.mouseMoved = true;
-    if (!state.isMouseDown || state.activeRotGroup) return;
+  cubeRender.addEventListener("pointerdown", (e) => {
+    if (state.activeRotGroup) return;
 
+    state.isMouseDown = true;
+    state.mouseMoved = false;
+
+    const { x, y } = getCoordinates(e);
+    state.lastX = x;
+    state.lastY = y;
+
+    cubeRender.style.cursor = "grabbing";
+  });
+  cubeRender.addEventListener("pointermove", (e) => {
+    if (!state.isMouseDown || state.activeRotGroup) return;
     const { x: currMouseX, y: currMouseY } = getCoordinates(e);
     const deltaX = currMouseX - state.lastX;
     const deltaY = currMouseY - state.lastY;
 
     if (Math.abs(deltaX) > 0 || Math.abs(deltaY) > 0) {
       state.isDragging = true;
+      state.mouseMoved = true;
       state.rotY = -deltaX * 0.01;
       state.rotX = -deltaY * 0.01;
     } else {
@@ -73,11 +84,6 @@ export function maekCamDrag(cubeRender) {
     state.isDragging = false;
     cubeRender.style.cursor = "grab";
   };
-  cubeRender.addEventListener("pointerout", () => {
-    stopDraggin();
-    state.rotY = 0;
-    state.rotX = 0;
-  });
 
   window.addEventListener("pointerup", stopDraggin);
   window.addEventListener("pointercancel", stopDraggin);
