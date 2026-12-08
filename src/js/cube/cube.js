@@ -159,11 +159,12 @@ export function cubeHelp({
           // because blender's bevel sucks but i ended up doing some wierd displace modifier magic
           const modelPath =
             count === 3
-              ? `${import.meta.env.BASE_URL}models/Corner.obj`
+              ? `${import.meta.env.BASE_URL}models/Corner.glb`
               : count === 2
-                ? `${import.meta.env.BASE_URL}models/Edge.obj`
-                : `${import.meta.env.BASE_URL}models/CenterPiece.obj`;
-          loader.load(modelPath, (object) => {
+                ? `${import.meta.env.BASE_URL}models/Edge.glb`
+                : `${import.meta.env.BASE_URL}models/CenterPiece.glb`;
+          loader.load(modelPath, (gltf) => {
+            const object = gltf.scene;
             // set the transforms of the pieces
             object.scale.setScalar(pieceScale);
             object.position.set(x * spacing, y * spacing, z * spacing);

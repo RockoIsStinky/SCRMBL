@@ -4,7 +4,7 @@
 // so i use comments :D
 // number 2: PHANTOPM
 import * as THREE from "three";
-import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 // lovely post processing yum yum :D
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -60,7 +60,7 @@ let shakeIntensity = 0;
 const shakeNoise = new SimplexNoise();
 const { shake } = shakeHelp({ cube, noise: shakeNoise });
 
-const loader = new OBJLoader();
+const loader = new GLTFLoader();
 
 // events
 let finishedCards = false;
