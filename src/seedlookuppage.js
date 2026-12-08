@@ -4,7 +4,7 @@
 // so i use comments :D
 // number 2: PHANTOPM and CITADEL YAYY
 import * as THREE from "three";
-import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 // lovely post processing yum yum :D
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -48,7 +48,7 @@ const shakeNoise = new SimplexNoise();
 const { shake } = shakeHelp({ cube, noise: shakeNoise });
 
 // cube stuff
-const loader = new OBJLoader();
+const loader = new GLTFLoader();
 let roughness = 0.01;
 
 // events
