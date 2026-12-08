@@ -52,7 +52,7 @@ const pieces = [];
 const cube = new THREE.Group();
 const { moveToRot, updateGroupPos, getLayer } = layerRotHelp({ cube, pieces });
 
-const scrambleVec = []; // the scramble and the seed
+let scrambleVec = []; // the scramble and the seed
 let finalSeed = "";
 
 let scrambling = false;
@@ -220,7 +220,37 @@ function handleGeneration() {
   for (let i = 0; i < 8; i++) {
     finalSeed += String(Math.floor(Math.random() * 10));
   }
-  scrambleVec.push(...genScramb(parseInt(finalSeed, 10)));
+  //scrambleVec.push(...genScramb(parseInt(finalSeed, 10)));
+  scrambleVec = [
+    "R",
+    "U",
+    "R'",
+    "U'",
+    "R'",
+    "F",
+    "R2",
+    "U'",
+    "R'",
+    "U'",
+    "R",
+    "U",
+    "R'",
+    "F'",
+    "R",
+    "U",
+    "R'",
+    "U'",
+    "R'",
+    "F",
+    "R2",
+    "U'",
+    "R'",
+    "U'",
+    "R",
+    "U",
+    "R'",
+    "F'",
+  ];
 
   scramText.classList.remove("hidden");
   genNum.classList.remove("hidden");
