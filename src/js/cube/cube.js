@@ -147,6 +147,7 @@ export function cubeHelp({
     const defaultUp = new THREE.Vector3(0, 0, 1); // the global forward dir
     obj.quaternion.setFromUnitVectors(defaultUp, targetDir);
   }
+
   // make the cube
   function initCube() {
     // using 3 nested loops we can do a 3x3x3 cube

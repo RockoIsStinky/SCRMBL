@@ -214,7 +214,7 @@ canvas {
 }
 
 .facepopup.hidden {
-  width: 100%;
+  width: 90%;
   border-radius: 0;
   transform: translateY(0.9375rem);
   background-color: #ffffff00;
