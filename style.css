@@ -290,12 +290,31 @@ canvas {
 }
 
 .genNum {
-  color: rgb(255, 255, 255);
-  margin-bottom: 0.625rem;
-  transform: scale(1) translateY(0.625rem);
-  transition:
-    transform 0.7s cubic-bezier(0.25, 1, 0.5, 1),
-    color 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  display: inline-flex;
+}
+
+.genNum.hidden span {
+  opacity: 0;
+}
+
+.genNum:not(.hidden) span {
+  display: inline-block;
+  animation: poopypoper 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes poopypoper {
+  from {
+    color: rgb(255, 178, 0);
+    opacity: 0;
+    translate: 0 3.125rem;
+    scale: 0;
+  }
+  to {
+    color: inherit;
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
 }
 
 .expCount {
@@ -311,6 +330,14 @@ canvas {
   transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
+.expCount.hidden {
+  pointer-events: none;
+  box-shadow: none;
+  background-color: #fcfcfc00;
+  color: #00000000;
+  margin: 0 10vw;
+}
+
 .scramble {
   color: rgb(255, 255, 255);
   margin: 0 3.125rem;
@@ -318,22 +345,9 @@ canvas {
   transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.genNum.hidden {
-  color: rgb(255, 178, 0);
-  transform: scale(0) translateY(3.125rem);
-}
-
 .scramble.hidden {
   color: rgba(255, 255, 255, 0);
   transform: scale(0) translateY(3.125rem);
-}
-
-.expCount.hidden {
-  pointer-events: none;
-  box-shadow: none;
-  background-color: #fcfcfc00;
-  color: #00000000;
-  margin: 0 10vw;
 }
 
 .statsContainer {
@@ -455,7 +469,7 @@ button:active {
   overflow: hidden;
   flex-shrink: 0;
   margin-top: 1.75rem;
-  padding: 0.875rem 1.5625rem;
+  padding: 0.625rem 1rem;
 }
 
 .shareicon {

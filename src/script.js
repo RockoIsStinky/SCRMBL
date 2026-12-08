@@ -223,9 +223,12 @@ function handleGeneration() {
   scrambleVec.push(...genScramb(parseInt(finalSeed, 10)));
 
   scramText.classList.remove("hidden");
+  genNum.classList.remove("hidden");
   scramText.textContent = scrambleVec.join(" ");
   genNum.textContent = "SEED: " + finalSeed;
+  scramText.dataset.split = "false";
   genBtn.classList.add("down");
+  textInteraction();
 
   const rawText = scrambleVec.join(" ");
   const rawScramble = scrambleVec.join("");
@@ -254,17 +257,14 @@ function handleGeneration() {
       span.classList.remove("spinning");
       completedCount++;
       if (completedCount === rawScramble.length) {
-        scrambleTextDone();
+        playScramble();
       }
+
       span.classList.add("locked");
     }, spinDuration);
   });
 }
 
-function scrambleTextDone() {
-  genNum.classList.remove("hidden");
-  playScramble();
-}
 // html part / camera rotation
 
 let totalEXP = 0;
