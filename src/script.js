@@ -52,7 +52,7 @@ const pieces = [];
 const cube = new THREE.Group();
 const { moveToRot, updateGroupPos, getLayer } = layerRotHelp({ cube, pieces });
 
-let scrambleVec = []; // the scramble and the seed
+scrambleVec = []; // the scramble and the seed
 let finalSeed = "";
 
 let scrambling = false;
@@ -226,30 +226,26 @@ function handleGeneration() {
     "U",
     "R'",
     "U'",
-    "R'",
-    "F",
-    "R2",
-    "U'",
+    "R",
+    "U",
     "R'",
     "U'",
     "R",
     "U",
     "R'",
-    "F'",
+    "U'",
     "R",
     "U",
-    "R'",
-    "U'",
-    "R'",
-    "F",
-    "R2",
-    "U'",
     "R'",
     "U'",
     "R",
     "U",
     "R'",
-    "F'",
+    "U'",
+    "R",
+    "U",
+    "R'",
+    "U'",
   ];
 
   scramText.classList.remove("hidden");
