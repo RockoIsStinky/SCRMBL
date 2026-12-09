@@ -1,9 +1,9 @@
 export const patterns = [
   {
-    name: "Kinda sus? RED",
+    name: "KINDA SUS - RED",
     tier: "mythic",
     type: "color",
-    exp: 25000,
+    exp: 55000,
     grid: [
       ["R", "R", "R"],
       ["B", "B", "R"],
@@ -13,10 +13,10 @@ export const patterns = [
   },
 
   {
-    name: "Kinda sus? ORANGE",
+    name: "KINDA SUS - ORANGE",
     tier: "mythic",
     type: "color",
-    exp: 25000,
+    exp: 55000,
     grid: [
       ["O", "O", "O"],
       ["B", "B", "O"],
@@ -26,10 +26,10 @@ export const patterns = [
   },
 
   {
-    name: "Kinda sus? YELLOW",
+    name: "KINDA SUS - YELLOW",
     tier: "mythic",
     type: "color",
-    exp: 25000,
+    exp: 55000,
     grid: [
       ["W", "W", "W"],
       ["B", "B", "W"],
@@ -39,10 +39,10 @@ export const patterns = [
   },
 
   {
-    name: "Kinda sus? WHITE",
+    name: "KINDA SUS - WHITE",
     tier: "mythic",
     type: "color",
-    exp: 25000,
+    exp: 55000,
     grid: [
       ["W", "W", "W"],
       ["B", "B", "W"],
@@ -52,10 +52,10 @@ export const patterns = [
   },
 
   {
-    name: "Kinda sus? GREEN",
+    name: "KINDA SUS - GREEN",
     tier: "mythic",
     type: "color",
-    exp: 25000,
+    exp: 55000,
     grid: [
       ["G", "G", "G"],
       ["B", "B", "G"],
@@ -68,7 +68,7 @@ export const patterns = [
     name: "China",
     tier: "epic",
     type: "color",
-    exp: 4500,
+    exp: 45000,
     grid: [
       ["Y", "R", "R"],
       ["R", "R", "R"],
@@ -81,7 +81,7 @@ export const patterns = [
     name: "England",
     tier: "epic",
     type: "color",
-    exp: 5500,
+    exp: 55000,
     grid: [
       ["W", "R", "W"],
       ["R", "R", "R"],
@@ -94,7 +94,7 @@ export const patterns = [
     name: "France",
     tier: "epic",
     type: "color",
-    exp: 3500,
+    exp: 35000,
     grid: [
       ["B", "W", "R"],
       ["B", "W", "R"],
@@ -107,7 +107,7 @@ export const patterns = [
     name: "Italy",
     tier: "epic",
     type: "color",
-    exp: 3500,
+    exp: 35000,
     grid: [
       ["G", "W", "R"],
       ["G", "W", "R"],
@@ -120,7 +120,7 @@ export const patterns = [
     name: "Ireland",
     tier: "epic",
     type: "color",
-    exp: 4000,
+    exp: 40000,
     grid: [
       ["G", "W", "O"],
       ["G", "W", "O"],
@@ -133,7 +133,7 @@ export const patterns = [
     name: "Austria",
     tier: "epic",
     type: "color",
-    exp: 4000,
+    exp: 80000,
     grid: [
       ["R", "R", "R"],
       ["W", "W", "W"],
@@ -146,7 +146,7 @@ export const patterns = [
     name: "Denmark",
     tier: "epic",
     type: "color",
-    exp: 5000,
+    exp: 40000,
     grid: [
       ["R", "W", "R"],
       ["W", "W", "W"],
@@ -159,7 +159,7 @@ export const patterns = [
     name: "Sweeden",
     tier: "epic",
     type: "color",
-    exp: 5500,
+    exp: 55500,
     grid: [
       ["B", "Y", "B"],
       ["Y", "Y", "Y"],
@@ -172,7 +172,7 @@ export const patterns = [
     name: "Portugal",
     tier: "epic",
     type: "color",
-    exp: 6500,
+    exp: 70000,
     grid: [
       ["G", "R", "R"],
       ["Y", "R", "R"],
@@ -185,7 +185,7 @@ export const patterns = [
     name: "Ukrain",
     tier: "epic",
     type: "color",
-    exp: 4500,
+    exp: 45000,
     grid: [
       ["Y", "Y", "Y"],
       ["B", "B", "B"],
@@ -198,7 +198,7 @@ export const patterns = [
     name: "India",
     tier: "epic",
     type: "color",
-    exp: 6000,
+    exp: 60000,
     grid: [
       ["O", "O", "O"],
       ["W", "B", "W"],
@@ -211,7 +211,7 @@ export const patterns = [
     name: "Netherlands",
     tier: "epic",
     type: "color",
-    exp: 3500,
+    exp: 35000,
     grid: [
       ["R", "R", "R"],
       ["W", "W", "W"],
@@ -224,7 +224,7 @@ export const patterns = [
     name: "Finland",
     tier: "epic",
     type: "color",
-    exp: 5000,
+    exp: 50000,
     grid: [
       ["W", "B", "W"],
       ["B", "B", "B"],
@@ -237,7 +237,7 @@ export const patterns = [
     name: "Spain",
     tier: "epic",
     type: "color",
-    exp: 3500,
+    exp: 35000,
     grid: [
       ["R", "R", "R"],
       ["Y", "Y", "Y"],
@@ -250,7 +250,7 @@ export const patterns = [
     name: "Scotland",
     tier: "epic",
     type: "color",
-    exp: 7000,
+    exp: 70000,
     grid: [
       ["W", "B", "W"],
       ["B", "W", "B"],
@@ -263,7 +263,7 @@ export const patterns = [
     name: "South Africa",
     tier: "epic",
     type: "color",
-    exp: 8500,
+    exp: 85000,
     grid: [
       ["G", "R", "R"],
       ["Y", "G", "G"],
@@ -276,7 +276,7 @@ export const patterns = [
     name: "Japan",
     tier: "epic",
     type: "color",
-    exp: 5000,
+    exp: 50000,
     grid: [
       ["W", "W", "W"],
       ["W", "R", "W"],
@@ -289,7 +289,7 @@ export const patterns = [
     name: "Romania",
     tier: "epic",
     type: "color",
-    exp: 4000,
+    exp: 40000,
     grid: [
       ["B", "Y", "R"],
       ["B", "Y", "R"],
@@ -302,7 +302,7 @@ export const patterns = [
     name: "Brazil",
     tier: "epic",
     type: "color",
-    exp: 7500,
+    exp: 75000,
     grid: [
       ["B", "Y", "B"],
       ["Y", "G", "Y"],
@@ -315,7 +315,7 @@ export const patterns = [
     name: "Russia",
     tier: "epic",
     type: "color",
-    exp: 4000,
+    exp: 40000,
     grid: [
       ["W", "W", "W"],
       ["B", "B", "B"],
@@ -328,7 +328,7 @@ export const patterns = [
     name: "USA",
     tier: "epic",
     type: "color",
-    exp: 6500,
+    exp: 65000,
     grid: [
       ["B", "R", "R"],
       ["W", "W", "W"],
@@ -341,7 +341,7 @@ export const patterns = [
     name: "Cyprus",
     tier: "epic",
     type: "color",
-    exp: 9000,
+    exp: 90000,
     grid: [
       ["W", "W", "Y"],
       ["Y", "Y", "W"],
@@ -354,7 +354,7 @@ export const patterns = [
     name: "Vietnam",
     tier: "epic",
     type: "color",
-    exp: 6000,
+    exp: 60000,
     grid: [
       ["R", "R", "R"],
       ["R", "Y", "R"],
@@ -367,7 +367,7 @@ export const patterns = [
     name: "Argentina",
     tier: "epic",
     type: "color",
-    exp: 5000,
+    exp: 50000,
     grid: [
       ["B", "B", "B"],
       ["W", "Y", "W"],
@@ -380,7 +380,7 @@ export const patterns = [
     name: "Cambodia / Laos",
     tier: "epic",
     type: "color",
-    exp: 6500,
+    exp: 65000,
     grid: [
       ["R", "R", "R"],
       ["B", "Y", "B"],
@@ -393,7 +393,7 @@ export const patterns = [
     name: "Congo",
     tier: "epic",
     type: "color",
-    exp: 9000,
+    exp: 90000,
     grid: [
       ["B", "B", "Y"],
       ["B", "Y", "R"],
@@ -406,7 +406,7 @@ export const patterns = [
     name: "Somali",
     tier: "epic",
     type: "color",
-    exp: 7500,
+    exp: 75000,
     grid: [
       ["B", "B", "B"],
       ["B", "W", "B"],
@@ -607,7 +607,7 @@ export const patterns = [
     name: "Trident",
     tier: "anomaly",
     type: "shape",
-    exp: 5000,
+    exp: 8000,
     grid: [
       ["+", "X", "+"],
       ["+", "+", "+"],

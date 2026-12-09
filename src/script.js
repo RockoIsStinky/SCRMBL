@@ -420,6 +420,7 @@ async function handleCards() {
 function addShare() {
   // this just adds the sharing button :D
   if (buttonContainer && !buttonShareSpawn) {
+    genBtn.remove();
     buttonContainer.insertAdjacentHTML("beforeend", shareHTML);
     buttonShareSpawn = true;
   } else {
@@ -620,7 +621,6 @@ initSpinnyBoi({
   layerMultiplier: properties.layerMultiplier,
   larp,
   onComplete: async () => {
-    genBtn.remove();
     facePopup.classList.add("hidden");
 
     await handleCards();
