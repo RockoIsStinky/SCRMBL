@@ -220,8 +220,7 @@ function handleGeneration() {
   for (let i = 0; i < 8; i++) {
     finalSeed += String(Math.floor(Math.random() * 10));
   }
-  //scrambleVec.push(...genScramb(parseInt(finalSeed, 10)));
-  scrambleVec = [];
+  scrambleVec.push(...genScramb(parseInt(finalSeed, 10)));
 
   scramText.classList.remove("hidden");
   genNum.classList.remove("hidden");

@@ -15,7 +15,7 @@ import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
 import { patternRecog } from "./js/cube/patternRecog";
 import { patterns } from "./js/cube/patterns";
 import { cubeHelp } from "./js/cube/cube";
-import { properties } from "./js/helper/properties";
+import { properties, Card } from "./js/helper/properties";
 import { layerRotHelp } from "./js/cube/layerRot";
 import { shakeHelp } from "./js/animations/shake";
 import { setupLight } from "./js/scene/lighting";
@@ -63,7 +63,7 @@ const patternTools = patternRecog({
   pieces,
   opposites: properties.opposites,
   totalCards,
-  Card: properties.Card,
+  Card,
   adjacentFaces: properties.adjacentFaces,
 });
 
@@ -124,6 +124,7 @@ const seedInput = document.querySelector(".numberInput");
 const scramText = document.getElementById("scramble");
 const expCount = document.querySelector(".expCount");
 const buttonContainer = document.querySelector(".btnContainer");
+const facePopup = document.querySelector(".facepopup");
 
 container.appendChild(renderer.domElement);
 
@@ -211,7 +212,7 @@ async function playScramble() {
 }
 
 scrambleBtn.addEventListener("click", (event) => {
-  if (scrambleVec.length === 0) findScramble();
+  if (scrambleVec.length === 0 && seedInput.value) findScramble();
 });
 
 async function handleCards() {
@@ -229,8 +230,8 @@ async function handleCards() {
     const face = properties.faceIndex[i];
     const faceGrid = getFaceGrid(face);
 
-    for (let j = 0; j < patterns.length(); j++) {
-      if (matchPattern(pattern[j], faceGrid, face)) {
+    for (let j = 0; j < patterns.length; j++) {
+      if (matchPattern(patterns[j], faceGrid, face)) {
         totalCards.push(
           new Card(patterns[j].name, face, patterns[j].exp, patterns[j].tier),
         );
@@ -239,15 +240,87 @@ async function handleCards() {
     oppositesMatch(faceGrid, face);
   }
   totalCards.sort((a, b) => {
-    const rankA = properties.rarityIndex[a.rarityIndex.toLowerCase()] || 99;
-    const rankB = properties.rarityIndex[b.rarityIndex.toLowerCase()] || 99;
+    const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
+    const rankB = properties.rarityIndex[b.rarity.toLowerCase()] || 99;
     return rankA - rankB;
   });
 
   let expAnimationActive = false;
   async function animateEXP() {
     if (expAnimationActive) return;
+    expAnimationActive = true;
+    while (totalEXP - currEXP > 0.1) {
+      currEXP = larp(currEXP, totalEXP, 0.25); // this will never get old
+      expCount.textContent = "EXP: " + Math.floor(currEXP);
+      await delay(30);
+    }
+    currEXP = totalEXP;
+    expCount.textContent = "EXP: " + totalEXP;
+    expAnimationActive = false;
   }
+
+  for (const cardItem of totalCards) {
+    const cardKey = `${cardItem.name}`;
+
+    const count = (totalCardsMap.get(cardKey) || 0) + 1;
+    totalCardsMap.set(cardKey, count); // hashmap go brr
+
+    totalEXP += cardItem.exp;
+    animateEXP();
+
+    if (cardElementsMap.has(cardKey)) {
+      const existingCardCount = cardElementsMap.get(cardKey);
+      existingCardCount.count.textContent = `x${count}`;
+      existingCardCount.faces.push(cardItem.face);
+      existingCardCount.faceElement.textContent =
+        "Face: " + existingCardCount.faces.join(", ");
+      await delay(850);
+      continue;
+    }
+    const newCard = document.createElement("button");
+    const newTitleContainer = document.createElement("div");
+    const newTitle = document.createElement("h3");
+    const newLine = document.createElement("div");
+    const newEXP = document.createElement("p");
+    const newRarity = document.createElement("p");
+    const newFace = document.createElement("p");
+    const newInform = document.createElement("div");
+    const newBottom = document.createElement("div");
+    const cardCount = document.createElement("p");
+
+    newTitleContainer.className = "titleContainer";
+    newLine.className = "line";
+    newEXP.textContent = "EXP: " + cardItem.exp;
+    newRarity.textContent = cardItem.rarity.toUpperCase();
+    newTitle.textContent = cardItem.name.toUpperCase();
+    newFace.textContent = "Face: " + cardItem.face;
+    newCard.className = "card";
+    newInform.className = "cardInformation";
+    newBottom.className = "cardBottom";
+    cardCount.className = "cardCount";
+    cardCount.textContent = "x1";
+
+    newTitleContainer.appendChild(newTitle);
+    newTitleContainer.appendChild(newRarity);
+    newInform.appendChild(newEXP);
+    newInform.appendChild(newFace);
+    newBottom.appendChild(newInform);
+    newBottom.appendChild(cardCount);
+    newCard.appendChild(newTitleContainer);
+    newCard.appendChild(newLine);
+    newCard.appendChild(newBottom);
+    Object.assign(newCard.dataset, cardItem);
+    cardContainer.prepend(newCard);
+
+    cardElementsMap.set(cardKey, {
+      count: cardCount,
+      faces: [cardItem.face],
+      faceElement: newFace,
+    });
+    await delay(Math.min(Math.max(cardItem.exp, 400), 2500));
+  }
+  facePopup.classList.remove("hidden");
+  finishedCards = true;
 }
 
 const cubeRender = document.querySelector("canvas");

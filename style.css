@@ -335,13 +335,13 @@ canvas {
   box-shadow: none;
   background-color: #fcfcfc00;
   color: #00000000;
-  margin: 0 10vw;
+  width: 10rem;
 }
 
 .scramble {
   color: rgb(255, 255, 255);
   margin: 0 3.125rem;
-  transform: scale(1) translateY(0.625rem);
+  transform: scale(1) translateY(0.925rem);
   transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -410,7 +410,7 @@ button:active {
 }
 
 .genbtn.down.lookup {
-  top: 25px;
+  top: 20px;
   margin-bottom: 0;
 }
 
@@ -452,6 +452,14 @@ button:active {
   gap: 0.9375rem;
   padding: 0 30vw;
   align-items: center;
+}
+
+.btnContainer:has(.genbtn) {
+  height: 0;
+}
+
+.btnContainer:has(.genbtn.down) {
+  height: fit-content;
 }
 
 @keyframes popup {
@@ -643,10 +651,9 @@ input[type="text"]:focus-visible {
   border-radius: 0.625rem;
   align-items: center;
   width: fit-content;
-  margin: 0 auto 1.25rem;
+  margin: 3rem auto 1.25rem;
   border: 0.125rem solid var(--accent-col);
   box-shadow: 0 0 0.625rem var(--accent-glow-col);
-  margin-top: 0.625rem;
 }
 
 table {
@@ -713,6 +720,8 @@ select:focus {
 
 .yellow {
   color: var(--accent-col);
+  margin-bottom: 0;
+  filter: drop-shadow(0px 0px 5px var(--accent-glow-col));
 }
 
 .seedContainer {
@@ -758,7 +767,7 @@ input[type="number"] {
 }
 
 .numberInput.down {
-  top: 15px;
+  top: 20px;
 }
 
 .numberInput:hover {
@@ -814,7 +823,6 @@ input[type="number"] {
   }
 
   .scramble {
-    margin: 0 0.625rem;
     overflow-wrap: anywhere;
   }
 
