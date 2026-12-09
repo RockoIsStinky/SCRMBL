@@ -58,7 +58,7 @@ Hi reviewers! A little background on this project: I originally made this for Ci
 
 - **4×4 Bayer Dithering** by [kbjwes77](https://www.shadertoy.com/user/kbjwes77), adapted for Three.js and compatibility.
   - Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- Fonts: Codetta-Bold, Buse
+- Fonts: Codetta-Bold, Buse, Blocky
   - Downloaded from Fontesk
 - Logo: GitHub
   
