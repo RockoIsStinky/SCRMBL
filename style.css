@@ -12,64 +12,18 @@
 }
 
 @font-face {
-  font-family: "Chorus";
-  src: url("fonts/CHORUS-SEMI-BLACK.otf") format("opentype");
+  font-family: "Blocky";
+  src: url("fonts/blocky.ttf") format("truetype");
 }
 
 :root {
-  --dark-col: #10120e;
+  --dark-col: #09160e;
   --accent-col: #ffbb36;
   --bright-col: rgb(255, 246, 232);
-  --accent-glow-col: rgb(255, 143, 23);
+  --accent-glow-col: rgb(255, 104, 23);
   --bright-glow-col: rgb(255, 246, 232);
-  --button-under: #d58223;
-}
-
-.overlay {
-  position: fixed;
-  pointer-events: none;
-  top: 0;
-  left: 0;
-  width: 100%;
-  min-height: 10vw;
-  height: auto;
-  z-index: 9999;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.1) 0rem,
-      rgba(255, 255, 255, 0.1) 0.0625rem,
-      transparent 0.125rem,
-      transparent 0.1875rem
-    ),
-    radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.08) 0rem, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(0, 238, 255, 0.03) 0rem, transparent 40%),
-    linear-gradient(
-      to bottom,
-      rgba(14, 18, 14, 0.4) 0%,
-      rgba(14, 18, 14, 0.1) 70%,
-      transparent 100%
-    );
-  backdrop-filter: blur(0.5rem) saturate(160%) contrast(180%);
-  -webkit-backdrop-filter: blur(0.5rem) saturate(180%) contrast(110%);
-  border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 0 0.0625rem 0 0 rgba(255, 255, 255, 0.15),
-    0 1.25rem 3.125rem rgba(0, 0, 0, 0.3);
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    rgba(0, 0, 0, 0) 30%,
-    rgba(0, 0, 0, 0.1) 80%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    rgba(0, 0, 0, 0.6) 30%,
-    rgba(0, 0, 0, 0) 80%,
-    transparent 100%
-  );
+  --button-under: #c26e00;
+  --text-glow: 0.5rem;
 }
 
 html,
@@ -122,11 +76,11 @@ h1 {
   color: var(--accent-col);
   text-align: center;
   font-family: "Buse", sans-serif;
-  font-size: clamp(2.5rem, 9.375rem, 9.375rem);
-  font-weight: 400;
+  font-size: 9rem;
+  font-weight: 100;
   margin-top: 0;
   margin-bottom: 0;
-  filter: drop-shadow(0 0 0.625rem var(--accent-glow-col));
+  filter: drop-shadow(0 0 var(--text-glow) var(--accent-glow-col));
 }
 
 h2 {
@@ -147,8 +101,9 @@ h3 {
   padding: 0;
   color: rgb(255, 255, 255);
   text-align: center;
-  font-family: "Buse", sans-serif;
-  font-size: clamp(1.25rem, 2.5rem, 2.5rem);
+  letter-spacing: -0.02em !important;
+  font-family: "Blocky", sans-serif;
+  font-size: 2rem;
   letter-spacing: 0.3125rem;
   font-weight: 100;
   margin: 0 0 0.3125rem 0;
@@ -181,7 +136,7 @@ canvas {
   height: auto;
   image-rendering: pixelated;
   display: block;
-  filter: drop-shadow(0.625rem 0.625rem 0.3125rem rgb(0, 0, 0));
+  filter: drop-shadow(10px 10px 0.4rem rgb(0, 0, 0)); /* faek bloom */
   border-radius: 1.25rem;
 }
 
@@ -367,12 +322,11 @@ button {
   border: 0.125rem solid var(--accent-col);
   box-shadow: 0 0 0.3125rem var(--accent-glow-col);
   animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
-  transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
+  transition: all 0.5s cubic-bezier(0.5, 2.3, 0.1, 0.8);
 }
 
 button:hover {
   transform: translateY(-0.375rem);
-  background-color: #ffbf36;
   border-color: white;
   border-width: 0.125rem;
   box-shadow: 0 0.375rem 0 var(--button-under);
@@ -435,12 +389,12 @@ button:active {
 @keyframes slotSnap {
   0% {
     transform: scale(1.4) translateY(-0.25rem);
-    filter: drop-shadow(0 0 0.9375rem var(--accent-glow-col));
+    filter: drop-shadow(0 0 var(--text-glow) var(--accent-glow-col));
     color: #ffbb00;
   }
   100% {
     transform: scale(1) translateY(0);
-    filter: drop-shadow(0 0 0.9375rem var(--bright-glow-col));
+    filter: drop-shadow(0 0 var(--text-glow * 0.8) var(--bright-glow-col));
     color: inherit;
   }
 }
@@ -561,7 +515,7 @@ a {
 
 #rocko {
   width: min(10vw, 5.625rem);
-  filter: drop-shadow(0 0 0.625rem var(--accent-glow-col));
+  filter: drop-shadow(0 0 var(--text-glow) var(--accent-glow-col));
 }
 
 #blackedoutlikeaphantom {
@@ -570,7 +524,7 @@ a {
   font-style: italic;
   color: var(--accent-col);
   letter-spacing: normal;
-  filter: drop-shadow(0 0 0.3125rem var(--accent-glow-col));
+  filter: drop-shadow(0 0 var(--text-glow) var(--accent-glow-col));
 }
 
 #blackedoutlikeaphantom:hover {
