@@ -1,5 +1,6 @@
 export const patterns = [
   {
+    // amonguses
     name: "KINDA SUS - RED",
     tier: "mythic",
     type: "color",
@@ -77,6 +78,7 @@ export const patterns = [
     rotatable: "true",
   },
 
+  // COUNTRY FLAGS
   {
     name: "England",
     tier: "epic",

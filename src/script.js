@@ -30,6 +30,13 @@ import { setupLight } from "./js/scene/lighting.js";
 import { setupPostProcessing } from "./js/scene/postprocessing.js";
 
 import { larp, delay } from "./js/helper/functions.js";
+import {
+  setupSounds,
+  scrambleLoaded,
+  loadCard,
+  scrambleLoading,
+  turn,
+} from "./js/audio/audioHandler.js";
 
 import {
   rotateCamera,
@@ -229,10 +236,12 @@ function handleGeneration() {
   scramText.dataset.split = "false";
   genBtn.classList.add("down");
   textInteraction();
+  scrambleLoaded();
 
   const rawText = scrambleVec.join(" ");
   const rawScramble = scrambleVec.join("");
   scramText.innerHTML = "";
+  scrambleLoading(true);
 
   rawText.split("").forEach((finalChar, index) => {
     const span = document.createElement("span");
@@ -251,12 +260,14 @@ function handleGeneration() {
     const interval = setInterval(() => {
       span.textContent = faces[Math.floor(Math.random() * faces.length)];
     }, speed);
+
     setTimeout(() => {
       clearInterval(interval);
       span.textContent = finalChar;
       span.classList.remove("spinning");
       completedCount++;
       if (completedCount === rawScramble.length) {
+        scrambleLoading(false);
         playScramble();
       }
 
@@ -295,8 +306,8 @@ genBtn.addEventListener("click", (event) => {
 async function playScramble() {
   for (const move of scrambleVec) {
     scrambling = true;
+    turn();
     await moveToRot(move);
-    await delay(50);
   }
   scrambling = false;
   await handleCards();
@@ -411,6 +422,7 @@ async function handleCards() {
       faces: [cardItem.face],
       faceElement: newFace,
     });
+    loadCard(newCard);
     await delay(Math.min(Math.max(cardItem.exp, 400), 2500));
   }
   facePopup.classList.remove("hidden");
@@ -669,6 +681,7 @@ cubeRender.addEventListener("pointermove", (e) => {
 
 document.fonts.ready.then(() => {
   textInteraction();
+  setupSounds();
 });
 
 loadLeaderboard();
