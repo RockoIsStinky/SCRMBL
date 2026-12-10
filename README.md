@@ -55,10 +55,12 @@ Hi reviewers! A little background on this project: I originally made this for Ci
 - [ ] Cube Choices
 
 ## Credits
-
 - **4×4 Bayer Dithering** by [kbjwes77](https://www.shadertoy.com/user/kbjwes77), adapted for Three.js and compatibility.
   - Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - Fonts: Codetta-Bold, Buse, Blocky
   - Downloaded from Fontesk
 - Logo: GitHub
-  
+
+- **Procedural SFX:** Generated using [GLORB](https://github.io) by Matteo Bassi.
+- **Asset Packs:** Audio assets by [Kenney](https://kenney.nl) (CC0 1.0 Universal).
+- **Sound Effects:** Additional CC0 sound effects sourced from [Freesound](https://freesound.org) (including recordings by [MrFossy](https://freesound.org), [Funky_Audio](https://freesound.org/people/Funky_Audio/) and [Pixabay](https://pixabay.com).
