@@ -28,6 +28,7 @@ import { loadLeaderboard } from "./js/leaderboard/leaderboards.js";
 import { addUsername } from "./js/leaderboard/username.js";
 import { setupLight } from "./js/scene/lighting.js";
 import { setupPostProcessing } from "./js/scene/postprocessing.js";
+import {} from "./js/animations/loading.js";
 
 import { larp, delay } from "./js/helper/functions.js";
 import {
@@ -36,6 +37,7 @@ import {
   loadCard,
   scrambleLoading,
   turn,
+  rustleText,
 } from "./js/audio/audioHandler.js";
 
 import {
@@ -423,7 +425,7 @@ async function handleCards() {
       faceElement: newFace,
     });
     loadCard(newCard);
-    await delay(Math.min(Math.max(cardItem.exp, 400), 2500));
+    await delay(Math.min(Math.max(cardItem.exp, 400), 4000));
   }
   facePopup.classList.remove("hidden");
   finishedCards = true;
@@ -679,9 +681,10 @@ cubeRender.addEventListener("pointermove", (e) => {
   spinnyBoi(e);
 });
 
-document.fonts.ready.then(() => {
-  textInteraction();
+export function setupShit() {
   setupSounds();
-});
+  textInteraction();
+  rustleText();
+}
 
 loadLeaderboard();

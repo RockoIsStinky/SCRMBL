@@ -5,6 +5,8 @@ import seedloadUrl from "../../../audio/seedload.wav";
 import cardURL from "../../../audio/drop_002.ogg";
 import cardHoverURL from "../../../audio/drop_002.ogg";
 
+import rustleURL from "../../../audio/rustle.wav";
+
 import turn1URL from "../../../audio/turn1.mp3";
 import turn2URL from "../../../audio/turn2.mp3";
 import turn3URL from "../../../audio/turn3.mp3";
@@ -19,6 +21,7 @@ export function setupSounds() {
 
   const hover = new Audio(hoverURL);
   const down = new Audio(downURL);
+
   hover.preservesPitch = false;
 
   genBtn.addEventListener("mouseenter", () => {
@@ -38,6 +41,24 @@ export function setupSounds() {
     down.currentTime = 0;
     down.playbackRate = 2 + Math.random() * 0.5;
     down.play().catch(() => {});
+  });
+}
+
+const rustlePool = Array.from(
+  { length: 5 },
+  () => new Audio("path/to/sfx.mp3"),
+);
+let index = 0;
+
+export function rustleText() {
+  document.querySelectorAll(".intro span").forEach((span) => {
+    span.addEventListener("mouseenter", () => {
+      const rustle = rustlePool[index++ % rustlePool.length];
+      rustle.currentTime = 0;
+      rustle.volume = 0.42;
+      rustle.playbackRate = 1.5 + Math.random() * 2;
+      rustle.play().catch(() => {});
+    });
   });
 }
 
@@ -108,7 +129,7 @@ export function turn() {
   const audio = new Audio(turnURLs[turnNum - 1]);
 
   audio.preservesPitch = false;
-  audio.volume = 0.5;
+  audio.volume = 0.8;
   audio.playbackRate = 1 + Math.random() * 0.6;
   audio.play().catch(() => {});
 }

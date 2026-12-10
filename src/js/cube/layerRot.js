@@ -62,7 +62,7 @@ export function layerRotHelp({ cube, pieces }) {
   // i took this neat function from geekforgeeks
   function easeOutBack(t) {
     const c1 = 2;
-    const c3 = c1 + 1; // overshoot
+    const c3 = c1 + 2; // overshoot
 
     return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
   }
@@ -96,7 +96,7 @@ export function layerRotHelp({ cube, pieces }) {
       const angle = (turns * Math.PI) / 2;
       const moveGroup = createRotGroup(face);
       const start = performance.now();
-      const duration = 250;
+      const duration = 200;
 
       function animate(now) {
         const t = Math.min((now - start) / duration, 1);

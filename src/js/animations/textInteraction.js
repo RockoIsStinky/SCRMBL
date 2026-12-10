@@ -1,6 +1,9 @@
+import slideURL from "../../../audio/rustle.wav";
 const alpha = 0.2;
 let letters = [];
 let loopStarted = false;
+
+const slideBase = new Audio(slideURL);
 
 function animateLetters() {
   letters.forEach((letter) => {
@@ -29,8 +32,9 @@ export function textInteraction() {
     const currentStrength =
       tagName === "P" ? 0.08 : tagName === "H3" ? 0.09 : 0.03;
 
-    // Faster stagger on genNum, normal stagger on everything else
-    const delayStep = interact.id === "genNum" ? 0.04 : 0.11;
+    const delayStep = interact.id === "genNum" ? 0.04 : 0.15;
+    const hasIntro = interact.classList.contains("intro");
+    const soundDelay = 155;
 
     if (img) {
       interact.innerHTML = `<span>${img.outerHTML}</span>`;
@@ -38,11 +42,25 @@ export function textInteraction() {
       const text = interact.textContent.trim();
 
       interact.innerHTML = [...text]
-        .map((char, i) =>
-          char === " "
-            ? "&nbsp;"
-            : `<span style="animation-delay:${i * delayStep}s">${char}</span>`,
-        )
+        .map((char, i) => {
+          if (char === " ") return "&nbsp;";
+
+          if (hasIntro) {
+            setTimeout(
+              () => {
+                const slide = slideBase.cloneNode();
+                slide.preservePitch = false;
+                slide.volume = 0.38;
+                slide.currentTime = 0;
+                slide.playbackRate = 3 + Math.random() * 1;
+                slide.play().catch(() => {});
+              },
+              i * delayStep * 1000 + soundDelay,
+            );
+          }
+
+          return `<span style="animation-delay:${i * delayStep}s">${char}</span>`;
+        })
         .join("");
     }
 

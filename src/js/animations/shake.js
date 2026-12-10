@@ -10,7 +10,7 @@ export function shakeHelp({ cube, noise }) {
 
   function shake(intensity, offset) {
     // each axis will have an offset so the rotation won't be unatural
-    scrollTime += 0.045; // shake speed
+    scrollTime += 0.055; // shake speed
     cube.rotation.x = getNoise(scrollTime) * intensity;
     cube.rotation.y = getNoise(scrollTime + offset) * intensity;
     cube.rotation.z = getNoise(scrollTime + offset * 2) * intensity;
