@@ -1,5 +1,6 @@
 import { setupShit } from "../../script";
 
+import pewURL from "../../../audio/pew.wav";
 import insertURL from "../../../audio/insert.wav";
 
 let percentage = 0;
@@ -29,11 +30,18 @@ function updatePct(currTime) {
     loadingScreen.style.cursor = "pointer";
 
     const insert = new Audio(insertURL);
+    const pew = new Audio(pewURL);
+    pew.preservesPitch = false;
 
     loadingScreen.addEventListener(
       "click",
       () => {
         insert.currentTime = 0;
+        pew.currentTime = 0;
+        pew.volume = 0.5;
+        insert.volume = 0.67; // AHAHAHAHAHA
+        pew.playbackRate = 5.7;
+        pew.play().catch(() => {});
         insert.play().catch(() => {});
         loadingScreen.classList.add("fade");
         setupShit();

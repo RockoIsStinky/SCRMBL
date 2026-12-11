@@ -37,7 +37,6 @@ import {
   loadCard,
   scrambleLoading,
   turn,
-  rustleText,
 } from "./js/audio/audioHandler.js";
 
 import {
@@ -684,7 +683,6 @@ cubeRender.addEventListener("pointermove", (e) => {
 export function setupShit() {
   setupSounds();
   textInteraction();
-  rustleText();
 }
 
 loadLeaderboard();

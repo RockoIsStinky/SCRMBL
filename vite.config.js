@@ -3,6 +3,11 @@ import { resolve } from "path";
 
 export default defineConfig({
   base: "/SCRMBL/",
+  server: {
+    watch: {
+      usePolling: true,
+    },
+  },
   build: {
     rollupOptions: {
       input: {

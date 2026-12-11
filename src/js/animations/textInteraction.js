@@ -1,4 +1,11 @@
 import slideURL from "../../../audio/rustle.wav";
+import turn1URL from "../../../audio/turn1.mp3";
+import turn2URL from "../../../audio/turn2.mp3";
+import turn3URL from "../../../audio/turn3.mp3";
+import turn4URL from "../../../audio/turn4.mp3";
+import turn5URL from "../../../audio/turn5.mp3";
+
+const turnURLs = [turn1URL, turn2URL, turn3URL, turn4URL, turn5URL];
 const alpha = 0.2;
 let letters = [];
 let loopStarted = false;
@@ -20,7 +27,7 @@ function animateLetters() {
 export function textInteraction() {
   // took from RAIL.CO, one of my other projects, a slightly modified version of my old code
   const interactables = document.querySelectorAll(".interactable");
-
+  let rustleIndex = 0;
   interactables.forEach((interact) => {
     if (interact.dataset.split && interact.id !== "genNum") return;
     interact.dataset.split = "true"; // so intro
@@ -62,6 +69,21 @@ export function textInteraction() {
           return `<span style="animation-delay:${i * delayStep}s">${char}</span>`;
         })
         .join("");
+
+      // attach hover for rsutles, i saw it on ruffle
+      if (hasIntro) {
+        interact.querySelectorAll("span").forEach((span) => {
+          span.addEventListener("mouseenter", () => {
+            const turnNum = Math.ceil(Math.random() * 5);
+            const audio = new Audio(turnURLs[turnNum - 1]);
+
+            audio.preservesPitch = false;
+            audio.volume = 0.2;
+            audio.playbackRate = 1 + Math.random() * 0.6;
+            audio.play().catch(() => {});
+          });
+        });
+      }
     }
 
     const interactableLetters = interact.querySelectorAll("span");
