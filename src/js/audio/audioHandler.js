@@ -169,7 +169,7 @@ export function addShareAudio() {
   shareBtn.addEventListener("click", () => {
     shareShutter.volume = 0.6;
     shareShutter.currentTime = 0;
-    shareShutter.playbackRate = 1 + Math.random() * 1;
+    shareShutter.playbackRate = 1 + Math.random() * 0.3;
     shareShutter.play().catch(() => {});
   });
 }

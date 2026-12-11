@@ -682,9 +682,10 @@ cubeRender.addEventListener("pointermove", (e) => {
   spinnyBoi(e);
 });
 
-export function setupShit() {
+// reciever
+window.addEventListener("setupShit", () => {
   setupSounds();
   textInteraction();
-}
+});
 
 loadLeaderboard();

@@ -1,12 +1,16 @@
-import { setupShit } from "../../script";
-
 import pewURL from "../../../audio/pew.wav";
 import insertURL from "../../../audio/insert.wav";
+import { element } from "three/tsl";
 
 let percentage = 0;
 let duration = 2500; // yes, loading is fake but i mean come on the cube takes a while to load even with the cache shit and of course the sfx got cut out if theres no loading so
 let startTime = null;
 let barLength = 20;
+
+const loadingPct = document.getElementById("loadingPercentage");
+const loadingScreen = document.querySelector(".loading");
+
+const transitions = document.querySelectorAll(".transition");
 
 function maekBar(pct, length) {
   const filled = Math.round((pct / 100) * length);
@@ -15,8 +19,6 @@ function maekBar(pct, length) {
 }
 
 function updatePct(currTime) {
-  const loadingPct = document.getElementById("loadingPercentage");
-  const loadingScreen = document.querySelector(".loading");
   if (!startTime) startTime = currTime;
   const passed = currTime - startTime;
   percentage = Math.min((passed / duration) * 100, 100);
@@ -44,10 +46,29 @@ function updatePct(currTime) {
         pew.play().catch(() => {});
         insert.play().catch(() => {});
         loadingScreen.classList.add("fade");
-        setupShit();
+        window.dispatchEvent(new CustomEvent("setupShit"));
       },
       { once: true },
     );
   }
 }
 requestAnimationFrame(updatePct);
+
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a.transition");
+  if (!link) return;
+
+  e.preventDefault();
+  cover(link.href);
+});
+
+function cover(targetURL) {
+  loadingScreen.classList.remove("fade");
+  void loadingScreen.offsetWidth;
+  loadingScreen.classList.add("cover");
+  loadingPct.textContent = "0% ~~~~~~~~~~~~~~~~~~~~";
+
+  setTimeout(() => {
+    window.location.href = targetURL;
+  }, 900);
+}
