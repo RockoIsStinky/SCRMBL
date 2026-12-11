@@ -37,6 +37,7 @@ import {
   loadCard,
   scrambleLoading,
   turn,
+  addShareAudio,
 } from "./js/audio/audioHandler.js";
 
 import {
@@ -435,6 +436,7 @@ function addShare() {
   if (buttonContainer && !buttonShareSpawn) {
     genBtn.remove();
     buttonContainer.insertAdjacentHTML("beforeend", shareHTML);
+    addShareAudio();
     buttonShareSpawn = true;
   } else {
     console.warn("cannot find btncontainer");

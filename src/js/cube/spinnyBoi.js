@@ -105,22 +105,19 @@ export function bongCore(frameDt) {
       state.targetLayerAngle += state.spinVel * frameDt;
     } else {
       state.spinVel = 0;
+      let targetTurn =
+        Math.round(state.targetLayerAngle / quarterTurn) * quarterTurn;
 
-      state.targetLayerAngle = larp(
-        state.targetLayerAngle,
-        Math.round(state.targetLayerAngle / quarterTurn) * quarterTurn,
-        0.2,
-      );
-
-      if (
-        Math.abs(
-          state.targetLayerAngle -
-            Math.round(state.targetLayerAngle / quarterTurn) * quarterTurn,
-        ) <= 1e-5
-      ) {
+      const t = 1 - Math.exp(-12 * frameDt);
+      state.targetLayerAngle = larp(state.targetLayerAngle, targetTurn, t);
+      state.activeRotGroup.rotation[activeAxis] = state.targetLayerAngle;
+      // once we get close enough
+      if (Math.abs(state.targetLayerAngle - targetTurn) <= 1e-3) {
+        // the perfect pid dt (close enough atleast)
         const snappedTurns = Math.round(state.targetLayerAngle / quarterTurn);
         const snappedAngle = snappedTurns * quarterTurn;
 
+        state.targetLayerAngle = snappedAngle;
         state.activeRotGroup.rotation[activeAxis] = snappedAngle;
         updateGroupPos(state.activeRotGroup, activeAxis, snappedTurns);
 

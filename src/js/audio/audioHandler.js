@@ -5,6 +5,7 @@ import seedloadUrl from "../../../audio/seedload.wav";
 import cardURL from "../../../audio/drop_002.ogg";
 import cardHoverURL from "../../../audio/drop_002.ogg";
 import wooshURL from "../../../audio/whoosh.wav";
+import shareShutterURL from "../../../audio/shareshutter.wav";
 
 import turn1URL from "../../../audio/turn1.mp3";
 import turn2URL from "../../../audio/turn2.mp3";
@@ -16,12 +17,14 @@ const turnURLs = [turn1URL, turn2URL, turn3URL, turn4URL, turn5URL];
 
 const hover = new Audio(hoverURL);
 const down = new Audio(downURL);
+hover.preservesPitch = false;
 
 export function setupSounds() {
   const genBtn = document.getElementById("generate");
+  const linkBtns = document.querySelectorAll(".linkbtn");
   if (!genBtn) return;
-
-  hover.preservesPitch = false;
+  const click = new Audio(clickURL);
+  click.preservesPitch = false;
 
   genBtn.addEventListener("mouseenter", () => {
     hover.volume = 0.1;
@@ -40,6 +43,26 @@ export function setupSounds() {
     down.currentTime = 0;
     down.playbackRate = 1.7 + Math.random() * 0.5;
     down.play().catch(() => {});
+  });
+  linkBtns.forEach((linkBtn) => {
+    linkBtn.addEventListener("mouseenter", () => {
+      hover.volume = 0.1;
+      hover.currentTime = 0;
+      hover.playbackRate = 4.6 + Math.random() * 0.5;
+      hover.play().catch(() => {});
+    });
+    linkBtn.addEventListener("mouseleave", () => {
+      hover.volume = 0.1;
+      hover.currentTime = 0;
+      hover.playbackRate = 3.7 + Math.random() * 0.5;
+      hover.play().catch(() => {});
+    });
+    linkBtn.addEventListener("click", () => {
+      click.volume = 0.3;
+      click.currentTime = 0;
+      click.playbackRate = 1.7 + Math.random() * 0.5;
+      click.play().catch(() => {});
+    });
   });
 }
 
@@ -111,7 +134,7 @@ export function scrambleLoading(enabler) {
     woosh.preservesPitch = false;
     woosh.currentTime = 0;
     woosh.volume = 0.3;
-    woosh.playbackRate = 2;
+    woosh.playbackRate = 1.3;
     woosh.play().catch(() => {});
   }
 }
@@ -124,4 +147,29 @@ export function turn() {
   audio.volume = 0.8;
   audio.playbackRate = 1 + Math.random() * 0.6;
   audio.play().catch(() => {});
+}
+
+export function addShareAudio() {
+  const shareBtn = document.querySelector(".share");
+  const shareShutter = new Audio(shareShutterURL);
+  shareShutter.preservesPitch = false;
+
+  shareBtn.addEventListener("mouseenter", () => {
+    shareShutter.volume = 0.4;
+    shareShutter.currentTime = 0;
+    shareShutter.playbackRate = 3 + Math.random() * 2;
+    shareShutter.play().catch(() => {});
+  });
+  shareBtn.addEventListener("mouseleave", () => {
+    shareShutter.volume = 0.4;
+    shareShutter.currentTime = 0;
+    shareShutter.playbackRate = 2 + Math.random() * 2;
+    shareShutter.play().catch(() => {});
+  });
+  shareBtn.addEventListener("click", () => {
+    shareShutter.volume = 0.6;
+    shareShutter.currentTime = 0;
+    shareShutter.playbackRate = 1 + Math.random() * 1;
+    shareShutter.play().catch(() => {});
+  });
 }
