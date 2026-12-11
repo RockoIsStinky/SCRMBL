@@ -854,8 +854,7 @@ input[type="number"] {
     clip-path: inset(0% 0% 0% 0%);
     background-color: var(--dark-col);
   }
-  45% {
-    clip-path: inset(5% 0% 5% 0%);
+  10% {
     background-color: var(--dark-col);
   }
   65% {

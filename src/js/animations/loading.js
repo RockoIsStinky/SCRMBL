@@ -1,16 +1,13 @@
 import pewURL from "../../../audio/pew.wav";
 import insertURL from "../../../audio/insert.wav";
-import { element } from "three/tsl";
 
 let percentage = 0;
-let duration = 2500; // yes, loading is fake but i mean come on the cube takes a while to load even with the cache shit and of course the sfx got cut out if theres no loading so
+let duration = 1800; // yes, loading is fake but i mean come on the cube takes a while to load even with the cache shit and of course the sfx got cut out if theres no loading so
 let startTime = null;
 let barLength = 20;
 
 const loadingPct = document.getElementById("loadingPercentage");
 const loadingScreen = document.querySelector(".loading");
-
-const transitions = document.querySelectorAll(".transition");
 
 function maekBar(pct, length) {
   const filled = Math.round((pct / 100) * length);
