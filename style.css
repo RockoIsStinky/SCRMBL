@@ -217,7 +217,7 @@ canvas {
 
 .card {
   cursor: grab;
-  margin: 0.625rem auto;
+  margin: 0.325rem auto;
   padding: 1.25rem;
   width: 85%;
   border-radius: var(--button-radius);
@@ -610,15 +610,18 @@ input[type="text"]:focus-visible {
   outline-color: var(--bright-col);
 }
 
+#tableMargin {
+  margin-top: 3rem;
+}
+
 #tableContainer {
   display: block;
   overflow-x: auto;
   border-radius: var(--button-radius);
   align-items: center;
   width: fit-content;
-  margin: 3rem auto 1.25rem;
-  border: 0.125rem solid var(--accent-col);
-  box-shadow: 0 0 0.625rem var(--accent-glow-col);
+  margin: 0rem auto 1.25rem;
+  filter: drop-shadow(0px 2px 0px var(--button-under));
 }
 
 table {
@@ -629,6 +632,18 @@ th {
   color: var(--bright-col);
   font-family: "Buse", sans-serif;
   background-color: var(--accent-col);
+}
+
+th:first-child,
+td:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+th:last-child,
+td:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
 }
 
 td {
@@ -647,22 +662,15 @@ td {
 tbody tr {
   background-color: var(--dark--col);
   color: var(--accent-col);
-  box-shadow: 0 0 0 var(--button-under);
+  filter: drop-shadow(0 0 0 var(--button-under));
   transition: all 0.35s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
 tbody tr:hover {
   background-color: var(--accent-col);
-  transform: translateY(-0.3125rem);
-  box-shadow: 0 0.3125rem 0 var(--button-under);
+  transform: translateY(-3px);
+  filter: drop-shadow(0 3px 0 var(--button-under));
   color: var(--bright-col);
-  cursor: pointer;
-}
-
-tbody tr:active {
-  transform: translateY(0);
-  background-color: var(--dark-col);
-  box-shadow: 0 0 0 var(--button-under);
   cursor: pointer;
 }
 
@@ -910,4 +918,38 @@ input[type="number"] {
 #loadingPercentage {
   margin-top: 5px;
   color: var(--accent-col);
+}
+
+#podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.stand {
+  position: relative;
+  top: 2px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--dark--col);
+  border: 2px solid var(--accent-col);
+  padding: 5px 20px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.5, 2.3, 0.1, 0.8);
+}
+
+.leaderboardName {
+  font-size: 1rem;
+  font-family: "Buse", sans-serif;
+}
+
+.stand p {
+  text-align: center;
+  font-size: 1rem;
+  border: none;
+}
+
+#top {
+  padding-bottom: 30px;
 }
