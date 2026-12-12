@@ -904,7 +904,7 @@ input[type="number"] {
 
 #loadingText {
   color: var(--bright-col);
-  font-size: 5rem;
+  font-size: clamp(2.5rem, 8vw, 5rem) !important;
 }
 
 #loadingPercentage {
