@@ -23,6 +23,9 @@ import { setupPostProcessing } from "./js/scene/postprocessing";
 import { ThreeMFLoader } from "three/examples/jsm/Addons.js";
 import { textInteraction } from "./js/animations/textInteraction";
 
+import { setupSounds, scrambleLoading } from "./js/audio/audioHandler.js";
+import {} from "./js/animations/loading.js";
+
 import { larp, delay } from "./js/helper/functions.js";
 
 import {
@@ -34,6 +37,7 @@ import {
 import { state } from "./js/helper/state";
 import { exportCubeFormat } from "three/examples/jsm/inspector/extensions/color-grading/LUTMath.js";
 import { faces, genScramb } from "./js/cube/scrambleGen.js";
+import { maekCard } from "./js/ui/cards.js";
 
 const pieces = [];
 const cube = new THREE.Group();
@@ -261,63 +265,41 @@ async function handleCards() {
 
   for (const cardItem of totalCards) {
     const cardKey = `${cardItem.name}`;
-
     const count = (totalCardsMap.get(cardKey) || 0) + 1;
-    totalCardsMap.set(cardKey, count); // hashmap go brr
-
-    totalEXP += cardItem.exp;
-    animateEXP();
+    totalCardsMap.set(cardKey, count);
+    let cardCurrEXP = cardItem.exp;
 
     if (cardElementsMap.has(cardKey)) {
       const existingCardCount = cardElementsMap.get(cardKey);
-      existingCardCount.count.textContent = `x${count}`;
+      existingCardCount.count.textContent = `x${count}`; // the x is for like x3, x4
       existingCardCount.faces.push(cardItem.face);
       existingCardCount.faceElement.textContent =
-        "Face: " + existingCardCount.faces.join(", ");
+        "Face: " + existingCardCount.faces.join(", "); // R, U, F blabalbbla
+      if (
+        cardItem.name.toUpperCase() === "FULL FACE" &&
+        existingCardCount.faces.length === 6
+      ) {
+        cardCurrEXP = cardCurrEXP * 6 * 6 - cardItem.exp * 5;
+      }
+      totalEXP += cardCurrEXP;
+      animateEXP();
+
       await delay(850);
       continue;
     }
-    const newCard = document.createElement("button");
-    const newTitleContainer = document.createElement("div");
-    const newTitle = document.createElement("h3");
-    const newLine = document.createElement("div");
-    const newEXP = document.createElement("p");
-    const newRarity = document.createElement("p");
-    const newFace = document.createElement("p");
-    const newInform = document.createElement("div");
-    const newBottom = document.createElement("div");
-    const cardCount = document.createElement("p");
-
-    newTitleContainer.className = "titleContainer";
-    newLine.className = "line";
-    newEXP.textContent = "EXP: " + cardItem.exp;
-    newRarity.textContent = cardItem.rarity.toUpperCase();
-    newTitle.textContent = cardItem.name.toUpperCase();
-    newFace.textContent = "Face: " + cardItem.face;
-    newCard.className = "card";
-    newInform.className = "cardInformation";
-    newBottom.className = "cardBottom";
-    cardCount.className = "cardCount";
-    cardCount.textContent = "x1";
-
-    newTitleContainer.appendChild(newTitle);
-    newTitleContainer.appendChild(newRarity);
-    newInform.appendChild(newEXP);
-    newInform.appendChild(newFace);
-    newBottom.appendChild(newInform);
-    newBottom.appendChild(cardCount);
-    newCard.appendChild(newTitleContainer);
-    newCard.appendChild(newLine);
-    newCard.appendChild(newBottom);
-    Object.assign(newCard.dataset, cardItem);
-    cardContainer.prepend(newCard);
+    totalEXP += cardCurrEXP;
+    animateEXP();
+    facePopup.classList.remove("hidden");
+    finishedCards = true;
+    const newCard = maekCard(cardContainer, cardItem, cardCurrEXP);
 
     cardElementsMap.set(cardKey, {
-      count: cardCount,
+      count: newCard[0],
       faces: [cardItem.face],
-      faceElement: newFace,
+      faceElement: newCard[1],
     });
-    await delay(Math.min(Math.max(cardItem.exp, 400), 2500));
+    loadCard(newCard[2]);
+    await delay(Math.min(Math.max(cardItem.exp, 400), 4000));
   }
   facePopup.classList.remove("hidden");
   finishedCards = true;
@@ -326,4 +308,7 @@ async function handleCards() {
 const cubeRender = document.querySelector("canvas");
 maekCamDrag(cubeRender);
 
-textInteraction();
+window.addEventListener("setupShit", () => {
+  textInteraction();
+  setupSounds();
+});

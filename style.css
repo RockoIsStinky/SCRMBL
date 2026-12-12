@@ -20,7 +20,7 @@
   --dark-col: #09160e;
   --accent-col: #f4a228;
   --bright-col: #f4f6f0;
-  --pop-col: #d16c39;
+  --pop-col: #ee9229;
   --pop-glow-col: hsl(16, 85%, 53%);
   --under-pop: #a74717;
   --accent-glow-col: rgb(255, 104, 23);
@@ -313,25 +313,6 @@ canvas {
 
 .statsContainer {
   text-align: center;
-}
-
-button.pop {
-  color: var(--bright-col);
-  background-color: var(--pop-col);
-  border-color: var(--pop-col);
-  box-shadow: 0 0 0.3125rem var(--pop-glow-col);
-}
-
-button.pop:hover {
-  color: var(--bright-col);
-  border-color: var(--bright-col);
-  box-shadow: 0 0.375rem 0 var(--under-pop);
-}
-
-button.pop:active {
-  color: var(--pop-col);
-  border-color: var(--pop-col);
-  box-shadow: 0 0 0 var(--under-pop);
 }
 
 button {
@@ -767,7 +748,7 @@ input[type="number"] {
 
 .numberInput {
   position: relative;
-  top: -35px;
+  top: -70px;
 
   cursor: pointer;
   caret-color: var(--bright-col);
