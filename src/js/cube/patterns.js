@@ -64,6 +64,7 @@ export const patterns = [
     ],
     rotatable: "true",
   },
+  // contries
 
   {
     name: "China",
@@ -78,7 +79,6 @@ export const patterns = [
     rotatable: "true",
   },
 
-  // COUNTRY FLAGS
   {
     name: "England",
     tier: "epic",
@@ -171,7 +171,7 @@ export const patterns = [
   },
 
   {
-    name: "Portugal",
+    name: "Portugal", // sewy
     tier: "epic",
     type: "color",
     exp: 70000,
@@ -301,7 +301,7 @@ export const patterns = [
   },
 
   {
-    name: "Brazil",
+    name: "Brazil", // i que feh (i'm so sorry)
     tier: "epic",
     type: "color",
     exp: 75000,
@@ -353,6 +353,7 @@ export const patterns = [
   },
 
   {
+    // viet viet viet
     name: "Vietnam",
     tier: "epic",
     type: "color",
@@ -416,8 +417,10 @@ export const patterns = [
     ],
     rotatable: "true",
   },
+  // SHAPES N SHIT
 
   {
+    // the og dih,
     name: "Wierdly Shaped Spaceship",
     tier: "epic",
     type: "shape",
@@ -430,6 +433,7 @@ export const patterns = [
     rotatable: "true",
   },
   {
+    // x6 u get a 6^2 multiplier
     name: "Full Face",
     tier: "anomaly",
     type: "shape",
@@ -455,6 +459,7 @@ export const patterns = [
     rotatable: "true",
   },
   {
+    // drake
     name: "W's IN THE SHATT",
     tier: "anomaly",
     type: "shape",

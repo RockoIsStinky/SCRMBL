@@ -44,6 +44,8 @@ export async function loadLeaderboard() {
 export async function loadAllLeaderboard() {
   const leaderboardContainer = document.getElementById("leaderboardContainer");
   leaderboardContainer.innerHTML = "<tr><td colspan='4'>Loading...</td></tr>";
+
+  const top3 = [];
   try {
     const res = await fetch(API_URL);
     const all = await res.json();
@@ -55,6 +57,11 @@ export async function loadAllLeaderboard() {
       const row = document.createElement("tr");
       if (rank <= 5) row.classList.add(`rank-${rank}`);
       const rankCell = document.createElement("td");
+
+      if (Number(rankCell.textContent) <= 3) {
+        top3.push(user.username);
+      }
+
       rankCell.textContent =
         rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
 
@@ -78,6 +85,7 @@ export async function loadAllLeaderboard() {
       "<tr><td colspan='4'>Failed to load leaderboard waaa</td></tr>";
     console.error(err);
   }
+  return top3;
 }
 
 export async function addUser(username, exp, seed) {

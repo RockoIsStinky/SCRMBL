@@ -5,6 +5,9 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/Addons.js";
 import { bayerdither } from "../js/shaders/bayerdither";
 
+// ao is finally remvoed for performance, ig it does look good if the cube doesn't have any material
+// but now it has allat, ambient occlusion is no longer needed
+// meaning faster cube ( i think )
 export function setupPostProcessing(scene, composer, camera, windowPx) {
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),

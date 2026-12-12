@@ -23,7 +23,7 @@ const down = new Audio(downURL);
 hover.preservesPitch = false;
 
 export function setupSounds() {
-  // more funciton splitters hopefully
+  // more funciton splitters hopefully, very messy function
   const genBtn = document.getElementById("generate");
   const linkBtns = document.querySelectorAll(".linkbtn");
   if (!genBtn) return;

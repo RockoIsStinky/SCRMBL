@@ -23,7 +23,12 @@ import { setupPostProcessing } from "./js/scene/postprocessing";
 import { ThreeMFLoader } from "three/examples/jsm/Addons.js";
 import { textInteraction } from "./js/animations/textInteraction";
 
-import { setupSounds, scrambleLoading } from "./js/audio/audioHandler.js";
+import {
+  setupSounds,
+  scrambleLoading,
+  loadCard,
+  turn,
+} from "./js/audio/audioHandler.js";
 import {} from "./js/animations/loading.js";
 
 import { larp, delay } from "./js/helper/functions.js";
@@ -175,6 +180,7 @@ function findScramble() {
   const rawText = scrambleVec.join(" ");
   const rawScramble = scrambleVec.join("");
   scramText.innerHTML = "";
+  scrambleLoading(true);
   rawText.split("").forEach((finalChar, index) => {
     const span = document.createElement("span");
     span.className = "slot-char";
@@ -198,6 +204,7 @@ function findScramble() {
       span.classList.remove("spinning");
       completedCount++;
       if (completedCount === rawScramble.length) {
+        scrambleLoading(false);
         playScramble();
       }
       span.classList.add("locked");
@@ -208,6 +215,7 @@ function findScramble() {
 async function playScramble() {
   for (const move of scrambleVec) {
     scrambling = true;
+    turn();
     await moveToRot(move);
     await delay(50);
   }

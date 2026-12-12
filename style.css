@@ -20,7 +20,7 @@
   --dark-col: #09160e;
   --accent-col: #f4a228;
   --bright-col: #f4f6f0;
-  --pop-col: #ee9229;
+  --pop-col: #c95b33;
   --pop-glow-col: hsl(16, 85%, 53%);
   --under-pop: #a74717;
   --accent-glow-col: rgb(255, 104, 23);
@@ -655,7 +655,6 @@ input[type="text"]:focus-visible {
   align-items: center;
   justify-content: center;
   margin: 0rem auto 1.25rem;
-  filter: drop-shadow(0px 2px 0px var(--button-under));
 }
 
 table {
@@ -698,16 +697,21 @@ tbody tr {
   background-color: var(--dark-col);
   color: var(--accent-col);
   border-radius: 10px;
-  box-shadow: 0 0 0 var(--button-under);
+  box-shadow: 0px 0px 0px var(--button-under);
   transition: all 0.35s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
 tbody tr:hover {
   background-color: var(--accent-col);
-  transform: translateY(-3px);
-  box-shadow: 0 3px 0 var(--button-under);
+  transform: translateY(-5px);
+  box-shadow: 0 5px 0 var(--button-under);
   color: var(--bright-col);
   cursor: pointer;
+}
+
+tbody tr:active {
+  transform: translateY(0px);
+  box-shadow: 0 0px 0 var(--button-under);
 }
 
 input:focus,
@@ -960,14 +964,18 @@ input[type="number"] {
 .stand {
   position: relative;
   top: 2px;
+  width: 20%;
   display: flex;
   flex-direction: column;
-  background-color: var(--dark--col);
-  border: 2px solid var(--accent-col);
+  background-color: var(--pop-col);
   padding: 5px 20px;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   transition: all 0.3s cubic-bezier(0.5, 2.3, 0.1, 0.8);
+}
+
+.stand + .stand {
+  margin-left: -10px;
 }
 
 .leaderboardName {
