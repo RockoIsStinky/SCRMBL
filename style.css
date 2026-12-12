@@ -100,7 +100,7 @@ h2 {
 h3 {
   user-select: none;
   padding: 0;
-  color: rgb(255, 255, 255);
+  color: var(--bright-col);
   text-align: center;
   letter-spacing: 2px !important;
   font-family: "Blocky", sans-serif;

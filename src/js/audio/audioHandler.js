@@ -1,3 +1,6 @@
+// future rocko reading this in disappointment
+// i'm already disappointed by what shit in a kettle i have wipped up
+
 import hoverURL from "../../../audio/hover.wav";
 import clickURL from "../../../audio/click.wav";
 import downURL from "../../../audio/shutter.mp3";
@@ -20,6 +23,7 @@ const down = new Audio(downURL);
 hover.preservesPitch = false;
 
 export function setupSounds() {
+  // more funciton splitters hopefully
   const genBtn = document.getElementById("generate");
   const linkBtns = document.querySelectorAll(".linkbtn");
   if (!genBtn) return;
@@ -155,19 +159,19 @@ export function addShareAudio() {
   shareShutter.preservesPitch = false;
 
   shareBtn.addEventListener("mouseenter", () => {
-    shareShutter.volume = 0.4;
+    shareShutter.volume = 0.25;
     shareShutter.currentTime = 0;
     shareShutter.playbackRate = 3 + Math.random() * 2;
     shareShutter.play().catch(() => {});
   });
   shareBtn.addEventListener("mouseleave", () => {
-    shareShutter.volume = 0.4;
+    shareShutter.volume = 0.25;
     shareShutter.currentTime = 0;
     shareShutter.playbackRate = 2 + Math.random() * 2;
     shareShutter.play().catch(() => {});
   });
   shareBtn.addEventListener("click", () => {
-    shareShutter.volume = 0.6;
+    shareShutter.volume = 0.5;
     shareShutter.currentTime = 0;
     shareShutter.playbackRate = 1 + Math.random() * 0.3;
     shareShutter.play().catch(() => {});

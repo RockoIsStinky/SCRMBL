@@ -28,6 +28,7 @@ import { loadLeaderboard } from "./js/leaderboard/leaderboards.js";
 import { addUsername } from "./js/leaderboard/username.js";
 import { setupLight } from "./js/scene/lighting.js";
 import { setupPostProcessing } from "./js/scene/postprocessing.js";
+import { maekCard } from "./js/ui/cards.js";
 import {} from "./js/animations/loading.js";
 
 import { larp, delay } from "./js/helper/functions.js";
@@ -365,14 +366,11 @@ async function handleCards() {
   }
 
   for (const cardItem of totalCards) {
-    // YESS I FIXED IT :D
     const cardKey = `${cardItem.name}`;
-
     const count = (totalCardsMap.get(cardKey) || 0) + 1;
     totalCardsMap.set(cardKey, count);
 
-    totalEXP += cardItem.exp;
-    animateEXP();
+    let cardCurrEXP = cardItem.exp;
 
     if (cardElementsMap.has(cardKey)) {
       const existingCardCount = cardElementsMap.get(cardKey);
@@ -380,51 +378,34 @@ async function handleCards() {
       existingCardCount.faces.push(cardItem.face);
       existingCardCount.faceElement.textContent =
         "Face: " + existingCardCount.faces.join(", ");
+
+      if (
+        cardItem.name.toUpperCase() === "FULL FACE" &&
+        existingCardCount.faces.length === 6
+      ) {
+        // incase the cube is fully solved, we give it a little bump ;)
+        cardCurrEXP = cardCurrEXP * 6 * 6 - cardItem.exp * 5;
+      }
+
+      totalEXP += cardCurrEXP;
+      animateEXP();
+
       await delay(850);
       continue;
     }
 
-    const newCard = document.createElement("button");
-    const newTitleContainer = document.createElement("div");
-    const newTitle = document.createElement("h3");
-    const newLine = document.createElement("div");
-    const newEXP = document.createElement("p");
-    const newRarity = document.createElement("p");
-    const newFace = document.createElement("p");
-    const newInform = document.createElement("div");
-    const newBottom = document.createElement("div");
-    const cardCount = document.createElement("p");
+    totalEXP += cardCurrEXP;
+    animateEXP();
 
-    newTitleContainer.className = "titleContainer";
-    newLine.className = "line";
-    newEXP.textContent = "EXP: " + cardItem.exp;
-    newRarity.textContent = cardItem.rarity.toUpperCase();
-    newTitle.textContent = cardItem.name.toUpperCase();
-    newFace.textContent = "Face: " + cardItem.face;
-    newCard.className = "card";
-    newInform.className = "cardInformation";
-    newBottom.className = "cardBottom";
-    cardCount.className = "cardCount";
-    cardCount.textContent = "x1";
-
-    newTitleContainer.appendChild(newTitle);
-    newTitleContainer.appendChild(newRarity);
-    newInform.appendChild(newEXP);
-    newInform.appendChild(newFace);
-    newBottom.appendChild(newInform);
-    newBottom.appendChild(cardCount);
-    newCard.appendChild(newTitleContainer);
-    newCard.appendChild(newLine);
-    newCard.appendChild(newBottom);
-    Object.assign(newCard.dataset, cardItem);
-    cardContainer.prepend(newCard);
+    // much better now! messy returns but whatever
+    const newCard = maekCard(cardContainer, cardItem, cardCurrEXP);
 
     cardElementsMap.set(cardKey, {
-      count: cardCount,
+      count: newCard[0],
       faces: [cardItem.face],
-      faceElement: newFace,
+      faceElement: newCard[1],
     });
-    loadCard(newCard);
+    loadCard(newCard[2]);
     await delay(Math.min(Math.max(cardItem.exp, 400), 4000));
   }
   facePopup.classList.remove("hidden");
@@ -682,7 +663,7 @@ cubeRender.addEventListener("pointermove", (e) => {
   spinnyBoi(e);
 });
 
-// reciever
+// reciever to setup the website after loading screen is clicked
 window.addEventListener("setupShit", () => {
   setupSounds();
   textInteraction();
