@@ -3,18 +3,20 @@ import { addUser } from "./leaderboards";
 const midContainer = document.getElementById("midContainer");
 const usernameHTML = `    
 <div id="usernameContainer">
-  <h3 style="color: #ffbb36;">Enter Username</h3>
-  <input
-    type="text"
-    id="username"
-    name="username"
-    autocomplete="off"
-    autocorrect="off"
-    placeholder="rockothechud67"
-    minlength="4"
-    maxlength="16"
-  />
-  <button id="leaderboardAdd">add to leaderboards</button>
+  <h3>Enter Username</h3>
+  <div id="usernameInputContainer">
+    <input
+      type="text"
+      id="username"
+      name="username"
+      autocomplete="off"
+      autocorrect="off"
+      placeholder="rockothechud67"
+      minlength="4"
+      maxlength="16"
+    />
+    <button class="pop" id="leaderboardAdd">add</button>
+  </div>
 </div>`;
 export function addUsername(exp, seed) {
   midContainer.insertAdjacentHTML("beforeend", usernameHTML);

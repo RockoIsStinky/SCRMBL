@@ -297,7 +297,7 @@ const cubeRender = document.querySelector("canvas");
 maekCamDrag(cubeRender);
 
 const shareHTML = `
-  <button type="button" class="share">
+  <button type="button" class="share pop">
     <img class="shareicon" src="${shareIcon}" alt="share" />
   </button>
 `;

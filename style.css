@@ -18,8 +18,11 @@
 
 :root {
   --dark-col: #09160e;
-  --accent-col: #ffbb36;
-  --bright-col: rgb(255, 246, 232);
+  --accent-col: #f4a228;
+  --bright-col: #f4f6f0;
+  --pop-col: #d16c39;
+  --pop-glow-col: hsl(16, 85%, 53%);
+  --under-pop: #a74717;
   --accent-glow-col: rgb(255, 104, 23);
   --bright-glow-col: rgb(255, 246, 232);
   --button-under: #c26e00;
@@ -312,6 +315,25 @@ canvas {
   text-align: center;
 }
 
+button.pop {
+  color: var(--bright-col);
+  background-color: var(--pop-col);
+  border-color: var(--pop-col);
+  box-shadow: 0 0 0.3125rem var(--pop-glow-col);
+}
+
+button.pop:hover {
+  color: var(--bright-col);
+  border-color: var(--bright-col);
+  box-shadow: 0 0.375rem 0 var(--under-pop);
+}
+
+button.pop:active {
+  color: var(--pop-col);
+  border-color: var(--pop-col);
+  box-shadow: 0 0 0 var(--under-pop);
+}
+
 button {
   cursor: grab;
   margin: 0.625rem auto;
@@ -405,7 +427,7 @@ button:active {
   }
   100% {
     transform: scale(1, 1) translateY(0);
-    filter: drop-shadow(0px 0px 0px --dark--col);
+    filter: drop-shadow(0px 0px 0px --dark-col);
     color: var(--bright-col);
   }
 }
@@ -526,7 +548,9 @@ a {
 
 #rocko {
   width: min(10vw, 5.625rem);
-  filter: drop-shadow(0 0 var(--text-glow) var(--accent-glow-col));
+  filter: brightness(0) saturate(100%) invert(55%) sepia(95%) saturate(289%)
+    hue-rotate(334deg) brightness(76%) contrast(125%)
+    drop-shadow(0 0 var(--text-glow) var(--accent-glow-col));
 }
 
 #blackedoutlikeaphantom {
@@ -535,7 +559,7 @@ a {
   font-style: italic;
   color: var(--accent-col);
   letter-spacing: normal;
-  filter: drop-shadow(0 0 var(--text-glow) var(--accent-glow-col));
+  filter: drop-shadow(0px 0px 5px var(--accent-glow-col));
 }
 
 #blackedoutlikeaphantom:hover {
@@ -583,15 +607,26 @@ a {
 
 #usernameContainer {
   display: flex;
-  width: fit-content;
-  margin: 0 auto 0.875rem auto;
   flex-direction: column;
   justify-content: center;
-  border: 0.125rem solid var(--accent-col);
-  border-radius: var(--button-radius);
+  width: 85%;
+  box-sizing: border-box;
+  margin: 0 auto 0.875rem auto;
   padding: 1.25rem;
-  box-shadow: 0 0 0.625rem var(--accent-glow-col);
   gap: 0.625rem;
+  background: var(--accent-col);
+  border-radius: var(--button-radius);
+}
+
+#usernameContainer > button {
+  color: var(--accent-col);
+  background-color: var(--bright-col);
+}
+
+#usernameInputContainer {
+  display: flex;
+  gap: 0px;
+  align-items: center;
 }
 
 input[type="text"] {
@@ -599,15 +634,33 @@ input[type="text"] {
   font-family: "Buse", sans-serif;
   background-color: var(--dark-col);
   color: var(--accent-col);
-  border: 0.25rem solid var(--accent-col);
+  border: none;
   padding: 0.3125rem 0.625rem 0.625rem 0.625rem;
+  box-shadow: 0px 0px 0px var(--button-under);
   border-radius: var(--button-radius);
-  transition: outline 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+  transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
+  width: 80%;
+  height: 2.2rem;
 }
 
 input[type="text"]:focus-visible {
-  outline: 0.125rem solid;
-  outline-color: var(--bright-col);
+  transform: translateY(-3px);
+  box-shadow: 0px 3px 5px #894408;
+}
+
+#leaderboardAdd {
+  background-color: var(--bright-col);
+  color: var(--accent-col);
+  border: none;
+  box-shadow: 0px 0px #894408;
+}
+#leaderboardAdd:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 3px 5px #894408;
+}
+#leaderboardAdd:active {
+  transform: translateY(0px);
+  box-shadow: 0px 0px 0px #894408;
 }
 
 #tableMargin {
@@ -615,17 +668,18 @@ input[type="text"]:focus-visible {
 }
 
 #tableContainer {
-  display: block;
+  display: flex;
   overflow-x: auto;
   border-radius: var(--button-radius);
   align-items: center;
-  width: fit-content;
+  justify-content: center;
   margin: 0rem auto 1.25rem;
   filter: drop-shadow(0px 2px 0px var(--button-under));
 }
 
 table {
   font-family: "Codetta", sans-serif;
+  width: 80%;
 }
 
 th {
@@ -660,23 +714,19 @@ td {
 }
 
 tbody tr {
-  background-color: var(--dark--col);
+  background-color: var(--dark-col);
   color: var(--accent-col);
-  filter: drop-shadow(0 0 0 var(--button-under));
+  border-radius: 10px;
+  box-shadow: 0 0 0 var(--button-under);
   transition: all 0.35s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
 tbody tr:hover {
   background-color: var(--accent-col);
   transform: translateY(-3px);
-  filter: drop-shadow(0 3px 0 var(--button-under));
+  box-shadow: 0 3px 0 var(--button-under);
   color: var(--bright-col);
   cursor: pointer;
-}
-
-#leaderboardAdd {
-  margin: 0.5rem auto 0;
-  padding: 0.625rem 0.9375rem;
 }
 
 input:focus,
