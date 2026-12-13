@@ -17,16 +17,16 @@
 }
 
 :root {
-  --dark-col: #09160e;
-  --accent-col: #f4a228;
+  --dark-col: #091e1c;
+  --accent-col: #e8a838;
   --bright-col: #f4f6f0;
   --pop-col: #ff3b1d;
   --pop-glow-col: hsl(8, 100%, 56%);
   --under-pop: #9e1b08;
 
-  --accent-glow-col: rgb(255, 104, 23);
+  --accent-glow-col: rgba(232, 168, 56, 0.55);
   --bright-glow-col: rgb(255, 246, 232);
-  --button-under: #c26e00;
+  --button-under: #9e5714;
   --text-glow: 0.5rem;
   --button-radius: 0.5rem;
 }
@@ -363,6 +363,7 @@ button {
 }
 
 button:hover {
+  cursor: pointer;
   transform: translateY(-0.375rem);
   border-color: white;
   border-width: 0.125rem;
