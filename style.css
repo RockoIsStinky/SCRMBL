@@ -75,26 +75,6 @@ body::after {
   color: rgb(255, 255, 255);
 }
 
-.pop {
-  background-color: var(--pop-col);
-  box-shadow: 0px 0px 5px var(--pop-glow-col);
-}
-button.pop {
-  background-color: var(--pop-col);
-  border-color: var(--pop-col);
-}
-button.pop:hover {
-  background-color: var(--pop-col);
-  border-color: var(--bright-col);
-  box-shadow: 0px 5px 0px var(--under-pop);
-}
-button.pop:active {
-  background-color: var(--dark-col);
-  color: var(--pop-col);
-  border-color: var(--pop-col);
-  box-shadow: 0px 0px 0px var(--under-pop);
-}
-
 h1 {
   user-select: none;
   padding: 0;
@@ -1085,4 +1065,31 @@ input[type="number"] {
 
 .popup p {
   text-align: center !important;
+}
+
+.pop {
+  background-color: var(--pop-col);
+  box-shadow: 0px 0px 5px var(--pop-glow-col);
+  border-color: var(--pop-col);
+}
+
+button.pop,
+.linkbtn.pop {
+  background-color: var(--pop-col);
+  border-color: var(--pop-col);
+}
+
+button.pop:hover,
+.linkbtn.pop:hover {
+  background-color: var(--pop-col);
+  border-color: var(--bright-col);
+  box-shadow: 0px 5px 0px var(--under-pop);
+}
+
+button.pop:active,
+.linkbtn.pop:active {
+  background-color: var(--dark-col);
+  color: var(--pop-col);
+  border-color: var(--pop-col);
+  box-shadow: 0px 0px 0px var(--under-pop);
 }
