@@ -122,6 +122,7 @@ export function layerRotHelp({ cube, pieces }) {
     });
   }
 
+  // after layer rotaiton
   function updateGroupPos(group, axis, quaterTurns) {
     const direction = Math.sign(quaterTurns);
     for (const piece of group.children) {

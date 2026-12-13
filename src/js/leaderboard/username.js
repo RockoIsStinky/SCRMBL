@@ -25,7 +25,10 @@ export function addUsername(exp, seed) {
   const leaderboardAdd = document.getElementById("leaderboardAdd");
   leaderboardAdd.addEventListener(
     "click",
-    () => addUser(userInput.value, exp, seed),
+    () => {
+      addUser(userInput.value, exp, seed);
+      leaderboardAdd.textContent = "added!";
+    },
     { once: true },
   );
 }

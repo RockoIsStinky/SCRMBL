@@ -177,11 +177,11 @@ canvas {
   margin: 0.625rem auto 0;
   width: fit-content;
   font-size: clamp(0.75rem, 0.9375rem, 0.9375rem);
-  background-color: #ffbb00;
+  background-color: var(--pop-col);
   padding: 0.3125rem 0.9375rem;
   border-radius: var(--button-radius);
   color: rgb(255, 255, 255);
-  box-shadow: 0 0 0.3125rem #ffbb00;
+  box-shadow: 0 0 0.3125rem var(--pop-glow-col);
   text-align: center;
   transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
@@ -646,6 +646,8 @@ input[type="text"]:focus-visible {
   color: var(--accent-col);
   border: none;
   box-shadow: 0px 0px #894408;
+  width: 30%;
+  margin-left: 1rem;
 }
 #leaderboardAdd:hover {
   transform: translateY(-3px);
