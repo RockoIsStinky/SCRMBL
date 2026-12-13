@@ -24,7 +24,7 @@
   --pop-glow-col: hsl(8, 100%, 56%);
   --under-pop: #9e1b08;
 
-  --accent-glow-col: rgba(232, 168, 56, 0.55);
+  --accent-glow-col: rgba(251, 90, 15, 0.55);
   --bright-glow-col: rgb(255, 246, 232);
   --button-under: #9e5714;
   --text-glow: 0.5rem;
@@ -1024,4 +1024,65 @@ input[type="number"] {
 
 #top {
   padding-bottom: 30px;
+}
+
+.popup {
+  border: none;
+  border-radius: var(--button-radius);
+  padding: 0;
+  max-width: 600px;
+  width: 900%;
+  background-color: var(--accent-col);
+  box-shadow: 0px 0px 20px var(--accent-glow-col);
+}
+
+.popup[open] {
+  animation: popity 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.popup[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .popup[open]::backdrop {
+    opacity: 0;
+  }
+}
+@keyframes popity {
+  0% {
+    opacity: 0;
+    transform: scale(0.01, 0.005);
+    filter: brightness(4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04, 0.008);
+    filter: brightness(3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+    filter: brightness(1);
+  }
+}
+
+.popup::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.popupContent {
+  padding: 24px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.popup button {
+  width: 100%;
+}
+
+.popup p {
+  text-align: center !important;
 }

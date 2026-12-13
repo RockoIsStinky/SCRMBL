@@ -42,8 +42,28 @@
     </div>
     <div class="subtitle">
       <p class="subtitleText interactable softglow">Gambling for nerds</p>
-      <button class="pop" id="questionMark">?</button>
+      <button
+        class="pop"
+        id="questionMark"
+        onclick="document.getElementById('modal').showModal()"
+      >
+        ?
+      </button>
     </div>
+    <dialog id="modal" class="popup">
+      <div class="popupContent">
+        <h3>Hello!</h3>
+
+        <p>
+          You set your wager on certain patterns and odds (in the works), get
+          your scramble, if your wages are right, your exp will get a magic
+          multiplier. More modes coming soon
+        </p>
+        <button class="close pop" onclick="this.closest('dialog').close()">
+          alright
+        </button>
+      </div>
+    </dialog>
 
     <p class="facepopup hidden">double click to select a face</p>
     <div id="canvasContainer"></div>
