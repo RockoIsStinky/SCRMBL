@@ -365,8 +365,8 @@ button:active {
 }
 
 .genbtn.down.lookup {
-  top: 20px;
-  margin-bottom: 0;
+  top: 5px;
+  margin-bottom: 15px;
 }
 
 .slot-char {
