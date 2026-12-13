@@ -38,6 +38,7 @@ import {
   loadCard,
   scrambleLoading,
   turn,
+  shutterRot,
   addShareAudio,
 } from "./js/audio/audioHandler.js";
 
@@ -529,8 +530,15 @@ document.addEventListener("click", function handleCardRotation(event) {
   state.currVelY = 0;
   state.currVelX = 0;
 
-  state.targetRotY = properties.faceAngle[face].y;
-  state.targetRotX = properties.faceAngle[face].x;
+  if (
+    state.targetRotX != properties.faceAngle[face].x ||
+    state.targetRotY != properties.faceAngle[face].y
+  ) {
+    shutterRot();
+
+    state.targetRotY = properties.faceAngle[face].y;
+    state.targetRotX = properties.faceAngle[face].x;
+  }
 });
 let hit;
 

@@ -16,7 +16,7 @@ const usernameHTML = `
       minlength="4"
       maxlength="16"
     />
-    <button class="pop" id="leaderboardAdd">add</button>
+    <button id="leaderboardAdd">add</button>
   </div>
 </div>`;
 export function addUsername(exp, seed) {

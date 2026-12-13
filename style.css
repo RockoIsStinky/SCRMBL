@@ -20,9 +20,10 @@
   --dark-col: #09160e;
   --accent-col: #f4a228;
   --bright-col: #f4f6f0;
-  --pop-col: #c95b33;
-  --pop-glow-col: hsl(16, 85%, 53%);
-  --under-pop: #a74717;
+  --pop-col: #ff3b1d;
+  --pop-glow-col: hsl(8, 100%, 56%);
+  --under-pop: #9e1b08;
+
   --accent-glow-col: rgb(255, 104, 23);
   --bright-glow-col: rgb(255, 246, 232);
   --button-under: #c26e00;
@@ -72,6 +73,26 @@ body::after {
 ::selection {
   background-color: rgba(255, 255, 255, 0.605);
   color: rgb(255, 255, 255);
+}
+
+.pop {
+  background-color: var(--pop-col);
+  box-shadow: 0px 0px 5px var(--pop-glow-col);
+}
+button.pop {
+  background-color: var(--pop-col);
+  border-color: var(--pop-col);
+}
+button.pop:hover {
+  background-color: var(--pop-col);
+  border-color: var(--bright-col);
+  box-shadow: 0px 5px 0px var(--under-pop);
+}
+button.pop:active {
+  background-color: var(--dark-col);
+  color: var(--pop-col);
+  border-color: var(--pop-col);
+  box-shadow: 0px 0px 0px var(--under-pop);
 }
 
 h1 {
@@ -152,6 +173,16 @@ canvas {
   gap: 16px;
   padding: 0;
   width: 100%;
+}
+
+#questionMark {
+  margin: 0;
+  padding: 0 5px;
+}
+.subtitle {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
 }
 
 .softglow {

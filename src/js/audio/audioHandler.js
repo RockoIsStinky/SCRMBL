@@ -3,10 +3,10 @@
 
 import hoverURL from "../../../audio/zoomity.wav";
 import clickURL from "../../../audio/click.wav";
-import downURL from "../../../audio/shutter.mp3";
+import shutterURL from "../../../audio/shutter.mp3";
 import seedloadUrl from "../../../audio/seedload.wav";
 import cardURL from "../../../audio/confirm.wav";
-import cardHoverURL from "../../../audio/drop_002.ogg";
+import cardHoverURL from "../../../audio/keyboardhover.wav";
 import wooshURL from "../../../audio/whoosh.wav";
 import shareShutterURL from "../../../audio/shareshutter.wav";
 
@@ -19,7 +19,7 @@ import turn5URL from "../../../audio/turn5.mp3";
 const turnURLs = [turn1URL, turn2URL, turn3URL, turn4URL, turn5URL];
 
 const hover = new Audio(hoverURL);
-const down = new Audio(downURL);
+const shutter = new Audio(shutterURL);
 hover.preservesPitch = false;
 
 let cardPitch = 3;
@@ -33,22 +33,22 @@ export function setupSounds() {
   click.preservesPitch = false;
 
   genBtn.addEventListener("mouseenter", () => {
-    hover.volume = 0.1;
+    hover.volume = 0.3;
     hover.currentTime = 0;
     hover.playbackRate = 5.6 + Math.random() * 0.5;
     hover.play().catch(() => {});
   });
   genBtn.addEventListener("mouseleave", () => {
-    hover.volume = 0.1;
+    hover.volume = 0.3;
     hover.currentTime = 0;
     hover.playbackRate = 4.6 + Math.random() * 0.5;
     hover.play().catch(() => {});
   });
   genBtn.addEventListener("click", () => {
-    down.volume = 0.3;
-    down.currentTime = 0;
-    down.playbackRate = 1.7 + Math.random() * 0.5;
-    down.play().catch(() => {});
+    shutter.volume = 0.35;
+    shutter.currentTime = 0;
+    shutter.playbackRate = 1.7 + Math.random() * 0.5;
+    shutter.play().catch(() => {});
   });
   linkBtns.forEach((linkBtn) => {
     linkBtn.addEventListener("mouseenter", () => {
@@ -82,34 +82,38 @@ export function loadCard(card) {
   const cardLoad = new Audio(cardURL);
 
   cardLoad.preservesPitch = false;
-  hover.preservesPitch = false;
+  const cardHover = new Audio(cardHoverURL);
+  cardHover.preservesPitch = false;
 
-  hover.preload = "auto";
+  cardHover.preload = "auto";
 
   cardLoad.volume = 0.3;
   cardLoad.playbackRate = cardPitch + Math.random() * 0.2;
   cardLoad.play().catch(() => {});
 
   card.addEventListener("mouseenter", () => {
-    hover.pause();
-    hover.currentTime = 0;
-    hover.volume = 0.1;
-    hover.playbackRate = 4.6 + Math.random() * 0.5;
-    hover.play().catch(() => {});
+    cardHover.pause();
+    cardHover.currentTime = 0;
+    cardHover.volume = 0.1;
+    cardHover.playbackRate = 1.5 + Math.random() * 0.3;
+    cardHover.play().catch(() => {});
   });
 
   card.addEventListener("mouseleave", () => {
-    hover.pause();
-    hover.currentTime = 0;
-    hover.volume = 0.1;
-    hover.playbackRate = 3.7 + Math.random() * 0.5;
-    hover.play().catch(() => {});
+    cardHover.pause();
+    cardHover.currentTime = 0;
+    cardHover.volume = 0.1;
+    cardHover.playbackRate = 1 + Math.random() * 0.3;
+
+    cardHover.play().catch(() => {});
   });
   card.addEventListener("click", () => {
-    down.volume = 0.3;
-    down.currentTime = 0;
-    down.playbackRate = 2.4 + Math.random() * 0.5;
-    down.play().catch(() => {});
+    cardHover.pause();
+    cardHover.currentTime = 0;
+    cardHover.volume = 0.6;
+    cardHover.playbackRate = 1 + Math.random() * 0.3;
+
+    cardHover.play().catch(() => {});
   });
   cardPitch += 0.4;
 }
@@ -179,4 +183,11 @@ export function addShareAudio() {
     shareShutter.playbackRate = 1 + Math.random() * 0.3;
     shareShutter.play().catch(() => {});
   });
+}
+
+export function shutterRot() {
+  shutter.volume = 0.3;
+  shutter.currentTime = 0;
+  shutter.playbackRate = 2.4 + Math.random() * 0.5;
+  shutter.play().catch(() => {});
 }
