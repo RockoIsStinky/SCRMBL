@@ -528,7 +528,7 @@ a {
   align-items: center;
   gap: 0.625rem;
   text-align: center;
-  padding-bottom: 3.125rem;
+  padding-bottom: 0.6rem;
 }
 
 #logo {
@@ -1094,4 +1094,11 @@ button.pop:active,
   color: var(--pop-col);
   border-color: var(--pop-col);
   box-shadow: 0px 0px 0px var(--under-pop);
+}
+
+.bottomText {
+  opacity: 0.3;
+  font-size: small;
+  text-align: center;
+  padding-bottom: 20px;
 }
