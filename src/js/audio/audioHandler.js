@@ -1,11 +1,11 @@
 // future rocko reading this in disappointment
 // i'm already disappointed by what shit in a kettle i have wipped up
 
-import hoverURL from "../../../audio/hover.wav";
+import hoverURL from "../../../audio/zoomity.wav";
 import clickURL from "../../../audio/click.wav";
 import downURL from "../../../audio/shutter.mp3";
 import seedloadUrl from "../../../audio/seedload.wav";
-import cardURL from "../../../audio/drop_002.ogg";
+import cardURL from "../../../audio/confirm.wav";
 import cardHoverURL from "../../../audio/drop_002.ogg";
 import wooshURL from "../../../audio/whoosh.wav";
 import shareShutterURL from "../../../audio/shareshutter.wav";
@@ -22,6 +22,8 @@ const hover = new Audio(hoverURL);
 const down = new Audio(downURL);
 hover.preservesPitch = false;
 
+let cardPitch = 3;
+
 export function setupSounds() {
   // more funciton splitters hopefully, very messy function
   const genBtn = document.getElementById("generate");
@@ -33,13 +35,13 @@ export function setupSounds() {
   genBtn.addEventListener("mouseenter", () => {
     hover.volume = 0.1;
     hover.currentTime = 0;
-    hover.playbackRate = 4.6 + Math.random() * 0.5;
+    hover.playbackRate = 5.6 + Math.random() * 0.5;
     hover.play().catch(() => {});
   });
   genBtn.addEventListener("mouseleave", () => {
     hover.volume = 0.1;
     hover.currentTime = 0;
-    hover.playbackRate = 3.7 + Math.random() * 0.5;
+    hover.playbackRate = 4.6 + Math.random() * 0.5;
     hover.play().catch(() => {});
   });
   genBtn.addEventListener("click", () => {
@@ -84,8 +86,8 @@ export function loadCard(card) {
 
   hover.preload = "auto";
 
-  cardLoad.volume = 0.1;
-  cardLoad.playbackRate = 3 + Math.random();
+  cardLoad.volume = 0.3;
+  cardLoad.playbackRate = cardPitch + Math.random() * 0.2;
   cardLoad.play().catch(() => {});
 
   card.addEventListener("mouseenter", () => {
@@ -109,6 +111,7 @@ export function loadCard(card) {
     down.playbackRate = 2.4 + Math.random() * 0.5;
     down.play().catch(() => {});
   });
+  cardPitch += 0.4;
 }
 export function scrambleLoading(enabler) {
   // the entire point of the pool is that we can rapid fire audios

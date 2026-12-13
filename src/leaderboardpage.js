@@ -11,11 +11,12 @@ window.addEventListener("setupShit", () => {
   setupSounds();
 });
 
+// so we can have the usernames :D
 top3.forEach((podium, index) => {
   const idName = `#${index + 1}`;
   const name = document.getElementById(idName);
 
   if (name) {
-    name.textContent = podium;
+    name.textContent = "- " + podium + " -";
   }
 });

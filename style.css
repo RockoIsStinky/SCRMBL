@@ -287,7 +287,7 @@ canvas {
   text-align: center;
   color: #fffffe;
   box-shadow: 0 0 0.3125rem var(--accent-col);
-  margin: 0 auto;
+  margin: 0 auto 5px;
   transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -972,6 +972,7 @@ input[type="number"] {
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
   transition: all 0.3s cubic-bezier(0.5, 2.3, 0.1, 0.8);
+  z-index: -10;
 }
 
 .stand + .stand {
