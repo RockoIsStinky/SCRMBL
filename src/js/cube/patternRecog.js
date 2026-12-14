@@ -267,6 +267,19 @@ export function patternRecog({
     }
     return grid;
   }
+  function compareGrids(g1, g2) {
+    // larp larp larp sahur
+    if (g1.length !== g2.length) return false;
+    return g1.every((grid1, gIdx) => {
+      const grid2 = g2[gIdx];
+      if (grid1.length !== grid2.length) return false;
+      return grid1.every((row1, rIdx) => {
+        const row2 = grid2[rIdx];
+        if (row1.length !== row2.length) return false;
+        return row1.every((val, cIdx) => val === row2[cIdx]);
+      });
+    });
+  }
 
   return {
     rotateGrid,
@@ -274,6 +287,7 @@ export function patternRecog({
     oppositesMatch,
     gridMatch,
     matchPattern,
+    compareGrids,
     getCurrFace,
     getFaceDir,
     getFaceGrid,

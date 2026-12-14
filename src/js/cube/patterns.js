@@ -889,4 +889,54 @@ export const patterns = [
     ],
     rotatable: "true",
   },
+
+  // ENTIRE CUBE PATTERN
+  // here you go unk
+  /* 
+  F: 1
+  B: 2
+  U: 3
+  D: 4
+  R: 5
+  L: 6
+
+  */
+  {
+    name: "Solved Cube",
+    tier: "epic",
+    type: "entire",
+    exp: 12000,
+    grid: [
+      [
+        ["G", "G", "G"],
+        ["G", "G", "G"],
+        ["G", "G", "G"],
+      ],
+      [
+        ["B", "B", "B"],
+        ["B", "B", "B"],
+        ["B", "B", "B"],
+      ],
+      [
+        ["W", "W", "W"],
+        ["W", "W", "W"],
+        ["W", "W", "W"],
+      ],
+      [
+        ["Y", "Y", "Y"],
+        ["Y", "Y", "Y"],
+        ["Y", "Y", "Y"],
+      ],
+      [
+        ["R", "R", "R"],
+        ["R", "R", "R"],
+        ["R", "R", "R"],
+      ],
+      [
+        ["O", "O", "O"],
+        ["O", "O", "O"],
+        ["O", "O", "O"],
+      ],
+    ],
+  },
 ];

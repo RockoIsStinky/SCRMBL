@@ -56,12 +56,12 @@ export const properties = {
   },
 
   rarityIndex: {
-    common: 1,
-    uncommon: 2,
-    rare: 3,
-    anomally: 4,
-    epic: 5,
-    mythic: 6,
+    common: 6,
+    uncommon: 5,
+    rare: 4,
+    anomally: 3,
+    epic: 2,
+    mythic: 1,
   },
 
   faceColors: {

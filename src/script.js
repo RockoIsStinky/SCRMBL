@@ -117,7 +117,7 @@ const cubeTools = cubeHelp({
   innerMaterial: properties.innerMaterial,
 });
 
-const totalCards = [];
+let totalCards = [];
 const totalCardsMap = new Map();
 const patternTools = patternRecog({
   pieces,
@@ -126,8 +126,14 @@ const patternTools = patternRecog({
   Card,
   adjacentFaces: properties.adjacentFaces,
 });
-const { getCurrFace, getFaceDir, getFaceGrid, matchPattern, oppositesMatch } =
-  patternTools;
+const {
+  getCurrFace,
+  getFaceDir,
+  getFaceGrid,
+  compareGrids,
+  matchPattern,
+  oppositesMatch,
+} = patternTools;
 const highlightTools = highlightHelp({
   cube,
   pieces,
@@ -331,22 +337,52 @@ async function handleCards() {
   cardContainer.innerHTML = "";
 
   const cardElementsMap = new Map();
+  const cubeFaces = [];
 
   // maximum check passes is 24 per pattern
   for (let i = 0; i < 6; i++) {
     const face = properties.faceIndex[i];
     const faceGrid = getFaceGrid(face);
+    console.log(faceGrid);
+    cubeFaces.push(faceGrid);
 
-    for (let j = 0; j < patterns.length; j++) {
-      if (matchPattern(patterns[j], faceGrid, face)) {
-        console.log(patterns[j].name + ": true on " + face);
+    oppositesMatch(faceGrid, face);
+  }
+  for (let currPattern = 0; currPattern < patterns.length; currPattern++) {
+    if (patterns[currPattern].type !== "entire") {
+      for (let faceIdx = 0; faceIdx < 6; faceIdx++) {
+        const face = properties.faceIndex[faceIdx];
+        const faceGrid = cubeFaces[faceIdx];
+
+        if (matchPattern(patterns[currPattern], faceGrid, face)) {
+          console.log(patterns[currPattern].name + ": true on " + face);
+          totalCards.push(
+            new Card(
+              patterns[currPattern].name,
+              face,
+              patterns[currPattern].exp,
+              patterns[currPattern].tier,
+            ),
+          );
+        }
+      }
+    } else {
+      if (compareGrids(patterns[currPattern].grid, cubeFaces)) {
+        if ((patterns[currPattern].name = "Solved Cube"))
+          totalCards = totalCards.filter((card) => card.name !== "Full Face");
+        console.log(patterns[currPattern].name + ": true on cube");
         totalCards.push(
-          new Card(patterns[j].name, face, patterns[j].exp, patterns[j].tier),
+          new Card(
+            patterns[currPattern].name,
+            "all",
+            patterns[currPattern].exp,
+            patterns[currPattern].tier,
+          ),
         );
       }
     }
-    oppositesMatch(faceGrid, face);
   }
+
   // sort it so it wont be jumbeled up
   totalCards.sort((a, b) => {
     const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
@@ -383,15 +419,6 @@ async function handleCards() {
       existingCardCount.faces.push(cardItem.face);
       existingCardCount.faceElement.textContent =
         "Face: " + existingCardCount.faces.join(", ");
-
-      if (
-        cardItem.name.toUpperCase() === "FULL FACE" &&
-        existingCardCount.faces.length === 6
-      ) {
-        // incase the cube is fully solved, we give it a little bump ;)
-        cardCurrEXP = cardCurrEXP * 6 * 6 - cardItem.exp * 5;
-      }
-
       totalEXP += cardCurrEXP;
       animateEXP();
 
