@@ -46,12 +46,7 @@ export function patternRecog({
     // so we just match the color of the target grid to the current face grid
     // and yeah that's it
     if (type === "color") {
-      for (let y = 0; y < 3; y++) {
-        for (let x = 0; x < 3; x++) {
-          if (patternGrid[y][x] !== faceGrid[y][x]) return false;
-        }
-      }
-      return true;
+      if (!compareGrid(patternGrid, faceGrid)) return false;
     }
     // SHAPE
     // terrible time complexity BUT it works and i don't really care about alat
@@ -268,17 +263,28 @@ export function patternRecog({
     return grid;
   }
   function compareGrids(g1, g2) {
-    // larp larp larp sahur
+    // 21 more mins till gamble
     if (g1.length !== g2.length) return false;
-    return g1.every((grid1, gIdx) => {
-      const grid2 = g2[gIdx];
-      if (grid1.length !== grid2.length) return false;
-      return grid1.every((row1, rIdx) => {
-        const row2 = grid2[rIdx];
-        if (row1.length !== row2.length) return false;
-        return row1.every((val, cIdx) => val === row2[cIdx]);
-      });
-    });
+    for (let g = 0; g < g1.length; g++) {
+      if (!compareGrid(g1[g], g2[g])) return false;
+    }
+    return true;
+  }
+  function compareGrid(g1, g2) {
+    const rows = g1.length;
+    if (rows !== g2.length) return false;
+
+    for (let r = 0; r < rows; r++) {
+      const r1 = g1[r];
+      const r2 = g2[r];
+      if (r1 === r2) continue;
+      const cols = r1.length;
+      if (cols !== r2.length) return false;
+      for (let c = 0; c < cols; c++) {
+        if (THREE.RGBA_S3TC_DXT1_Format[c] !== r2[c]) return false;
+      }
+    }
+    return true;
   }
 
   return {
