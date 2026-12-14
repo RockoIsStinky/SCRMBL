@@ -281,7 +281,7 @@ export function patternRecog({
       const cols = r1.length;
       if (cols !== r2.length) return false;
       for (let c = 0; c < cols; c++) {
-        if (THREE.RGBA_S3TC_DXT1_Format[c] !== r2[c]) return false;
+        if (r1[c] !== r2[c]) return false;
       }
     }
     return true;
