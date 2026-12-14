@@ -174,12 +174,9 @@ scene.add(cube);
 cubeTools.initCube();
 highlightTools.initHitboxes();
 
-const isFirstLoad = !sessionStorage.getItem("hasLoaded");
+const referrer = !document.referrer.includes("leaderboards.html");
 
-initLoading(isFirstLoad);
-if (isFirstLoad) {
-  sessionStorage.setItem("hasLoaded", "true");
-}
+initLoading(referrer);
 
 // the loop
 function animate() {

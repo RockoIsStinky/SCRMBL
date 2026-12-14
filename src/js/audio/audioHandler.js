@@ -33,15 +33,15 @@ export function setupSounds() {
   click.preservesPitch = false;
 
   genBtn.addEventListener("mouseenter", () => {
-    hover.volume = 0.3;
+    hover.volume = 0.2;
     hover.currentTime = 0;
-    hover.playbackRate = 5.6 + Math.random() * 0.5;
+    hover.playbackRate = 7.6 + Math.random() * 0.5;
     hover.play().catch(() => {});
   });
   genBtn.addEventListener("mouseleave", () => {
-    hover.volume = 0.3;
+    hover.volume = 0.2;
     hover.currentTime = 0;
-    hover.playbackRate = 4.6 + Math.random() * 0.5;
+    hover.playbackRate = 6.6 + Math.random() * 0.5;
     hover.play().catch(() => {});
   });
   genBtn.addEventListener("click", () => {

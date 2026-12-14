@@ -22,7 +22,7 @@ function fade() {
 
   insert.currentTime = 0;
   pew.currentTime = 0;
-  pew.volume = 0.5;
+  pew.volume = 0.2;
   insert.volume = 0.67; // AHAHAHAHAHA
   pew.playbackRate = 5.7;
   pew.play().catch(() => {});
