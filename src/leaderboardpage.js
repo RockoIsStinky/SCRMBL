@@ -2,9 +2,11 @@ import { textInteraction } from "./js/animations/textInteraction.js";
 import { loadAllLeaderboard } from "./js/leaderboard/leaderboards.js";
 import { setupSounds } from "./js/audio/audioHandler.js";
 
-import {} from "./js/animations/loading.js";
+import { initLoading } from "./js/animations/loading.js";
 
 const top3 = await loadAllLeaderboard();
+
+initLoading(false);
 
 window.addEventListener("setupShit", () => {
   textInteraction();

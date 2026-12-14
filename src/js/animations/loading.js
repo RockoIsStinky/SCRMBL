@@ -15,41 +15,52 @@ function maekBar(pct, length) {
   return "=".repeat(filled) + "~".repeat(empty);
 }
 
-function updatePct(currTime) {
-  if (!startTime) startTime = currTime;
-  const passed = currTime - startTime;
-  percentage = Math.min((passed / duration) * 100, 100);
-  const bar = maekBar(percentage, barLength);
-  loadingPct.textContent = Math.floor(percentage) + " % " + bar; // draw the bar
+function fade() {
+  const insert = new Audio(insertURL);
+  const pew = new Audio(pewURL);
+  pew.preservesPitch = false;
 
-  if (percentage < 100) {
-    requestAnimationFrame(updatePct);
-  } else {
-    // probably need scursor polish / animations. This will do for now
-    loadingPct.textContent = "100% [ CLICK TO START ]";
-    loadingScreen.style.cursor = "pointer";
-
-    const insert = new Audio(insertURL);
-    const pew = new Audio(pewURL);
-    pew.preservesPitch = false;
-    loadingScreen.addEventListener(
-      "click", // the reason why we need to listen to a click is so that the sfx can play properly
-      () => {
-        insert.currentTime = 0;
-        pew.currentTime = 0;
-        pew.volume = 0.5;
-        insert.volume = 0.67; // AHAHAHAHAHA
-        pew.playbackRate = 5.7;
-        pew.play().catch(() => {});
-        insert.play().catch(() => {});
-        loadingScreen.classList.add("fade");
-        window.dispatchEvent(new CustomEvent("setupShit"));
-      },
-      { once: true },
-    );
-  }
+  insert.currentTime = 0;
+  pew.currentTime = 0;
+  pew.volume = 0.5;
+  insert.volume = 0.67; // AHAHAHAHAHA
+  pew.playbackRate = 5.7;
+  pew.play().catch(() => {});
+  insert.play().catch(() => {});
+  loadingScreen.classList.add("fade");
+  window.dispatchEvent(new CustomEvent("setupShit"));
 }
-requestAnimationFrame(updatePct);
+
+export function initLoading(click = true) {
+  function updatePct(currTime) {
+    if (!startTime) startTime = currTime;
+    const passed = currTime - startTime;
+    percentage = Math.min((passed / duration) * 100, 100);
+    const bar = maekBar(percentage, barLength);
+    loadingPct.textContent = Math.floor(percentage) + " % " + bar; // draw the bar
+
+    if (percentage < 100) {
+      requestAnimationFrame(updatePct);
+    } else {
+      if (click) {
+        // probably need scursor polish / animations. This will do for now
+        loadingPct.textContent = "100% [ CLICK TO START ]";
+        loadingScreen.style.cursor = "pointer";
+
+        loadingScreen.addEventListener(
+          "click", // the reason why we need to listen to a click is so that the sfx can play properly
+          () => {
+            fade();
+          },
+          { once: true },
+        );
+      } else {
+        fade();
+      }
+    }
+  }
+  requestAnimationFrame(updatePct);
+}
 
 document.addEventListener("click", (e) => {
   const link = e.target.closest("a.transition");

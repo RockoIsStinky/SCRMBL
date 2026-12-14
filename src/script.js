@@ -29,7 +29,7 @@ import { addUsername } from "./js/leaderboard/username.js";
 import { setupLight } from "./js/scene/lighting.js";
 import { setupPostProcessing } from "./js/scene/postprocessing.js";
 import { maekCard } from "./js/ui/cards.js";
-import {} from "./js/animations/loading.js";
+import { initLoading } from "./js/animations/loading.js";
 
 import { larp, delay } from "./js/helper/functions.js";
 import {
@@ -173,6 +173,13 @@ scene.add(cube);
 
 cubeTools.initCube();
 highlightTools.initHitboxes();
+
+const isFirstLoad = !sessionStorage.getItem("hasLoaded");
+
+initLoading(isFirstLoad);
+if (isFirstLoad) {
+  sessionStorage.setItem("hasLoaded", "true");
+}
 
 // the loop
 function animate() {
