@@ -29,7 +29,7 @@ import {
   loadCard,
   turn,
 } from "./js/audio/audioHandler.js";
-import {} from "./js/animations/loading.js";
+import { initLoading } from "./js/animations/loading.js";
 
 import { larp, delay } from "./js/helper/functions.js";
 
@@ -148,6 +148,7 @@ setupLight(scene);
 
 scene.add(cube);
 cubeTools.initCube();
+initLoading(false);
 
 function animate() {
   requestAnimationFrame(animate);
