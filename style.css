@@ -365,9 +365,15 @@ button:active {
 }
 
 .genbtn.down {
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(10px);
+  opacity: 0;
+
   top: 0px;
-  margin-top: 1.6rem;
-  margin-bottom: 10px;
+  margin: 0 0;
+
+  transition: all 0.4s ease;
 }
 
 .genbtn.lookup {
