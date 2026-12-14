@@ -7,11 +7,11 @@ export async function loadLeaderboard() {
   try {
     const res = await fetch(API_URL);
     const all = await res.json();
-    const top10 = await all.slice(0, 10);
+    const top5 = await all.slice(0, 5);
 
     leaderboardContainer.innerHTML = "";
 
-    top10.forEach((user, idx) => {
+    top5.forEach((user, idx) => {
       const rank = idx + 1;
       const row = document.createElement("tr");
       if (rank <= 5) row.classList.add(`rank-${rank}`);

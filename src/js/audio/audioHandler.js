@@ -22,6 +22,9 @@ const hover = new Audio(hoverURL);
 const shutter = new Audio(shutterURL);
 hover.preservesPitch = false;
 
+const cardHover = new Audio(cardHoverURL);
+cardHover.preservesPitch = false;
+
 let cardPitch = 3;
 
 export function setupSounds() {
@@ -52,16 +55,19 @@ export function setupSounds() {
   });
   linkBtns.forEach((linkBtn) => {
     linkBtn.addEventListener("mouseenter", () => {
-      hover.volume = 0.1;
-      hover.currentTime = 0;
-      hover.playbackRate = 4.6 + Math.random() * 0.5;
-      hover.play().catch(() => {});
+      cardHover.pause();
+      cardHover.currentTime = 0;
+      cardHover.volume = 0.1;
+      cardHover.playbackRate = 1.5 + Math.random() * 0.3;
+      cardHover.play().catch(() => {});
     });
     linkBtn.addEventListener("mouseleave", () => {
-      hover.volume = 0.1;
-      hover.currentTime = 0;
-      hover.playbackRate = 3.7 + Math.random() * 0.5;
-      hover.play().catch(() => {});
+      cardHover.pause();
+      cardHover.currentTime = 0;
+      cardHover.volume = 0.1;
+      cardHover.playbackRate = 1 + Math.random() * 0.3;
+
+      cardHover.play().catch(() => {});
     });
     linkBtn.addEventListener("click", () => {
       click.volume = 0.3;
@@ -82,8 +88,6 @@ export function loadCard(card) {
   const cardLoad = new Audio(cardURL);
 
   cardLoad.preservesPitch = false;
-  const cardHover = new Audio(cardHoverURL);
-  cardHover.preservesPitch = false;
 
   cardHover.preload = "auto";
 

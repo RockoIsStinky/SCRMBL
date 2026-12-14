@@ -324,6 +324,7 @@ canvas {
 
 .statsContainer {
   text-align: center;
+  transition: margin-bottom 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 button {
@@ -379,7 +380,14 @@ button:active {
   cursor: grab;
   position: relative;
 }
+.genbtn.lookup.down-visible {
+  margin-top: 50px;
+  margin-bottom: 0;
+}
 
+.statsContainer:has(.down-visible) {
+  margin-bottom: 75px;
+}
 .slot-char {
   display: inline-block;
   font-family: monospace;
@@ -430,7 +438,7 @@ button:active {
   justify-content: center;
   gap: 0.9375rem;
   padding: 0 30vw;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .btnContainer:has(.genbtn) {
@@ -962,14 +970,16 @@ input[type="number"] {
 
 .stand {
   position: relative;
+  font-weight: 600;
   top: 2px;
   width: 20%;
   display: flex;
   flex-direction: column;
   background-color: var(--pop-col);
-  padding: 5px 20px;
+  padding: 10px 15px;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
+  box-shadow: 0px 0px 10px black;
   transition: all 0.3s cubic-bezier(0.5, 2.3, 0.1, 0.8);
   z-index: -10;
 }
@@ -978,6 +988,9 @@ input[type="number"] {
   margin-left: -10px;
 }
 
+.stand:nth-child(2) {
+  z-index: -5;
+}
 .leaderboardName {
   font-size: 1rem;
   font-family: "Buse", sans-serif;
@@ -985,14 +998,18 @@ input[type="number"] {
 
 .stand p {
   text-align: center;
-  font-size: 1rem;
+  font-size: 1.3rem;
   border: none;
 }
 
 #top {
-  padding-bottom: 30px;
+  padding-bottom: 70px;
 }
 
+.medal {
+  font-size: 40px !important;
+  margin-top: 10px;
+}
 .popup {
   border: none;
   border-radius: var(--button-radius);

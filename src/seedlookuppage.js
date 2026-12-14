@@ -51,6 +51,7 @@ const { moveToRot, updateGroupPos, getLayer } = layerRotHelp({ cube, pieces });
 const scrambleVec = [];
 let currSeed = "";
 
+let scrambled = false;
 let scrambling = false;
 let shakeIntensity = 0;
 const shakeNoise = new SimplexNoise();
@@ -133,7 +134,6 @@ const seedInput = document.querySelector(".numberInput");
 const scramText = document.getElementById("scramble");
 const expCount = document.querySelector(".expCount");
 const buttonContainer = document.querySelector(".btnContainer");
-const facePopup = document.querySelector(".facepopup");
 
 container.appendChild(renderer.domElement);
 
@@ -161,6 +161,13 @@ function animate() {
     shakeIntensity = larp(shakeIntensity, 0, 0.1);
   }
   shake(shakeIntensity, 3);
+
+  if (scrambled) {
+    seedInput.addEventListener("input", () => {
+      scrambleBtn.classList.remove("down");
+      scrambleBtn.classList.add("down-visible");
+    });
+  }
 }
 
 animate();
@@ -221,6 +228,7 @@ async function playScramble() {
     await delay(50);
   }
   scrambling = false;
+  scrambled = true;
   await handleCards();
 }
 
@@ -298,7 +306,6 @@ async function handleCards() {
     }
     totalEXP += cardCurrEXP;
     animateEXP();
-    facePopup.classList.remove("hidden");
     finishedCards = true;
     const newCard = maekCard(cardContainer, cardItem, cardCurrEXP);
 
@@ -310,7 +317,6 @@ async function handleCards() {
     loadCard(newCard[2]);
     await delay(Math.min(Math.max(cardItem.exp, 400), 4000));
   }
-  facePopup.classList.remove("hidden");
   finishedCards = true;
 }
 
