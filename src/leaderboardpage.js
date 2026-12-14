@@ -8,11 +8,6 @@ const top3 = await loadAllLeaderboard();
 
 initLoading(false);
 
-window.addEventListener("setupShit", () => {
-  textInteraction();
-  setupSounds();
-});
-
 // so we can have the usernames :D
 top3.forEach((podium, index) => {
   const idName = `#${index + 1}`;
@@ -21,4 +16,9 @@ top3.forEach((podium, index) => {
   if (name) {
     name.textContent = "- " + podium + " -";
   }
+});
+
+window.addEventListener("setupShit", () => {
+  textInteraction();
+  setupSounds();
 });

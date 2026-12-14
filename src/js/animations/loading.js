@@ -2,7 +2,7 @@ import pewURL from "../../../audio/pew.wav";
 import insertURL from "../../../audio/insert.wav";
 
 let percentage = 0;
-let duration = 600; // yes, loading is fake but i mean come on the cube takes a while to load even with the cache shit and of course the sfx got cut out if theres no loading so
+let duration = 400; // yes, loading is fake but i mean come on the cube takes a while to load even with the cache shit and of course the sfx got cut out if theres no loading so
 let startTime = null;
 let barLength = 20;
 
