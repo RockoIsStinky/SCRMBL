@@ -6,7 +6,7 @@ import hoverURL from "../../../audio/zoomity.wav";
 import clickURL from "../../../audio/click.wav";
 import shutterURL from "../../../audio/shutter.mp3";
 import seedloadUrl from "../../../audio/seedload.wav";
-import cardURL from "../../../audio/confirm.wav";
+import cardURL from "../../../audio/cardpop.wav";
 import cardHoverURL from "../../../audio/keyboardhover.wav";
 import wooshURL from "../../../audio/whoosh.wav";
 import shareShutterURL from "../../../audio/shareshutter.wav";
@@ -28,7 +28,7 @@ const cardHover = new Audio(cardHoverURL);
 cardHover.preservesPitch = false;
 
 // card pitch will slowly increase, i will prolly change the sfx later
-let cardPitch = 3;
+let cardPitch = 3.2;
 
 export function setupSounds() {
   // more funciton splitters hopefully, very messy function
@@ -126,7 +126,7 @@ export function loadCard(card) {
 
     cardHover.play().catch(() => {});
   });
-  cardPitch += 0.4;
+  cardPitch += 0.6;
 }
 export function scrambleLoading(enabler) {
   // the entire point of the pool is that we can rapid fire audios
