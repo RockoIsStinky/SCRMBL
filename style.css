@@ -493,7 +493,6 @@ button:active {
   0% {
     opacity: 0;
     scale: 0.01 0.005;
-    transform: rotate(-35deg);
     filter: brightness(2);
   }
   25% {
