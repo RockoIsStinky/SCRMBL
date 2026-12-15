@@ -69,7 +69,7 @@ export function layerRotHelp({ cube, pieces }) {
 
   // this is the main function we call
   // group the pieces rotate the group, and then ungroup
-  function moveToRot(move) {
+  function moveToRot(move, speed) {
     return new Promise((resolve) => {
       const face = move[0];
       const modifier = move[1] || "";
@@ -96,10 +96,10 @@ export function layerRotHelp({ cube, pieces }) {
       const angle = (turns * Math.PI) / 2;
       const moveGroup = createRotGroup(face);
       const start = performance.now();
-      const duration = 200;
+
 
       function animate(now) {
-        const t = Math.min((now - start) / duration, 1);
+        const t = Math.min((now - start) / speed, 1);
 
         moveGroup.rotation[axis] = angle * easeOutBack(t);
 

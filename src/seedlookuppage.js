@@ -28,6 +28,7 @@ import {
   scrambleLoading,
   loadCard,
   turn,
+  shutterRot,
 } from "./js/audio/audioHandler.js";
 import { initLoading } from "./js/animations/loading.js";
 
@@ -49,6 +50,7 @@ const cube = new THREE.Group();
 const { moveToRot, updateGroupPos, getLayer } = layerRotHelp({ cube, pieces });
 
 const scrambleVec = [];
+let lastScramVec = [];
 let currSeed = "";
 
 let scrambled = false;
@@ -172,9 +174,10 @@ function animate() {
 
 animate();
 
-function findScramble() {
+function findScramble(rst) {
   currSeed = parseInt(seedInput.value, 10);
   let completedCount = 0;
+  lastScramVec = [...scrambleVec];
   scrambleVec.length = 0;
 
   scrambleVec.push(...genScramb(currSeed));
@@ -213,27 +216,53 @@ function findScramble() {
       completedCount++;
       if (completedCount === rawScramble.length) {
         scrambleLoading(false);
-        playScramble();
+        playScramble(rst);
       }
       span.classList.add("locked");
     }, spinDuration);
   });
 }
 
-async function playScramble() {
-  for (const move of scrambleVec) {
-    scrambling = true;
-    turn();
-    await moveToRot(move);
-    await delay(50);
+async function playScramble(rst) {
+  scrambled = false;
+  if (!rst) {
+    for (const move of scrambleVec) {
+      scrambling = true;
+      turn();
+      await moveToRot(move, 200);
+      await delay(50);
+    }
+    scrambling = false;
+    scrambled = true;
+    await handleCards();
+  } else {
+    if (lastScramVec) {
+      for (const move of [...lastScramVec].reverse()) {
+        scrambling = true;
+        turn();
+        await moveToRot(properties.oppositeMoves[move], 40);
+      }
+      await delay(200);
+      for (const move of scrambleVec) {
+        scrambling = true;
+        turn();
+        await moveToRot(move, 200);
+        await delay(50);
+      }
+      scrambling = false;
+      scrambled = true;
+      await handleCards();
+    }
   }
-  scrambling = false;
-  scrambled = true;
-  await handleCards();
 }
 
 scrambleBtn.addEventListener("click", (event) => {
-  if (scrambleVec.length === 0 && seedInput.value) findScramble();
+  if (!scrambleBtn.classList.contains("down-visible")) {
+    if (scrambleVec.length === 0 && seedInput.value) findScramble(false);
+  } else {
+    scrambleBtn.classList.remove("down-visible");
+    findScramble(true);
+  }
 });
 
 async function handleCards() {
@@ -326,4 +355,25 @@ maekCamDrag(cubeRender);
 window.addEventListener("setupShit", () => {
   textInteraction();
   setupSounds();
+});
+
+document.addEventListener("click", function handleCardRotation(event) {
+  const clickedCard = event.target.closest(".card");
+  if (!clickedCard) return;
+
+  const face = clickedCard.dataset.face;
+  if (properties.faceAngle[face] === undefined) return;
+
+  state.currVelY = 0;
+  state.currVelX = 0;
+
+  if (
+    state.targetRotX != properties.faceAngle[face].x ||
+    state.targetRotY != properties.faceAngle[face].y
+  ) {
+    shutterRot();
+
+    state.targetRotY = properties.faceAngle[face].y;
+    state.targetRotX = properties.faceAngle[face].x;
+  }
 });

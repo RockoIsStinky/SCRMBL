@@ -1,6 +1,7 @@
 // future rocko reading this in disappointment
 // i'm already disappointed by what shit in a kettle i have wipped up
 
+// imports
 import hoverURL from "../../../audio/zoomity.wav";
 import clickURL from "../../../audio/click.wav";
 import shutterURL from "../../../audio/shutter.mp3";
@@ -18,6 +19,7 @@ import turn5URL from "../../../audio/turn5.mp3";
 
 const turnURLs = [turn1URL, turn2URL, turn3URL, turn4URL, turn5URL];
 
+// theese audios are used alot so they are global variables
 const hover = new Audio(hoverURL);
 const shutter = new Audio(shutterURL);
 hover.preservesPitch = false;
@@ -25,6 +27,7 @@ hover.preservesPitch = false;
 const cardHover = new Audio(cardHoverURL);
 cardHover.preservesPitch = false;
 
+// card pitch will slowly increase, i will prolly change the sfx later
 let cardPitch = 3;
 
 export function setupSounds() {
@@ -35,47 +38,51 @@ export function setupSounds() {
   const click = new Audio(clickURL);
   click.preservesPitch = false;
 
-  genBtn.addEventListener("mouseenter", () => {
-    hover.volume = 0.2;
-    hover.currentTime = 0;
-    hover.playbackRate = 7.6 + Math.random() * 0.5;
-    hover.play().catch(() => {});
-  });
-  genBtn.addEventListener("mouseleave", () => {
-    hover.volume = 0.2;
-    hover.currentTime = 0;
-    hover.playbackRate = 6.6 + Math.random() * 0.5;
-    hover.play().catch(() => {});
-  });
-  genBtn.addEventListener("click", () => {
-    shutter.volume = 0.35;
-    shutter.currentTime = 0;
-    shutter.playbackRate = 1.7 + Math.random() * 0.5;
-    shutter.play().catch(() => {});
-  });
-  linkBtns.forEach((linkBtn) => {
-    linkBtn.addEventListener("mouseenter", () => {
-      cardHover.pause();
-      cardHover.currentTime = 0;
-      cardHover.volume = 0.1;
-      cardHover.playbackRate = 1.5 + Math.random() * 0.3;
-      cardHover.play().catch(() => {});
+  if (genBtn) {
+    genBtn.addEventListener("mouseenter", () => {
+      hover.volume = 0.2;
+      hover.currentTime = 0;
+      hover.playbackRate = 7.6 + Math.random() * 0.5;
+      hover.play().catch(() => {});
     });
-    linkBtn.addEventListener("mouseleave", () => {
-      cardHover.pause();
-      cardHover.currentTime = 0;
-      cardHover.volume = 0.1;
-      cardHover.playbackRate = 1 + Math.random() * 0.3;
+    genBtn.addEventListener("mouseleave", () => {
+      hover.volume = 0.2;
+      hover.currentTime = 0;
+      hover.playbackRate = 6.6 + Math.random() * 0.5;
+      hover.play().catch(() => {});
+    });
+    genBtn.addEventListener("click", () => {
+      shutter.volume = 0.35;
+      shutter.currentTime = 0;
+      shutter.playbackRate = 1.7 + Math.random() * 0.5;
+      shutter.play().catch(() => {});
+    });
+  }
+  if (linkBtns) {
+    linkBtns.forEach((linkBtn) => {
+      linkBtn.addEventListener("mouseenter", () => {
+        cardHover.pause();
+        cardHover.currentTime = 0;
+        cardHover.volume = 0.1;
+        cardHover.playbackRate = 1.5 + Math.random() * 0.3;
+        cardHover.play().catch(() => {});
+      });
+      linkBtn.addEventListener("mouseleave", () => {
+        cardHover.pause();
+        cardHover.currentTime = 0;
+        cardHover.volume = 0.1;
+        cardHover.playbackRate = 1 + Math.random() * 0.3;
 
-      cardHover.play().catch(() => {});
+        cardHover.play().catch(() => {});
+      });
+      linkBtn.addEventListener("click", () => {
+        click.volume = 0.3;
+        click.currentTime = 0;
+        click.playbackRate = 1.7 + Math.random() * 0.5;
+        click.play().catch(() => {});
+      });
     });
-    linkBtn.addEventListener("click", () => {
-      click.volume = 0.3;
-      click.currentTime = 0;
-      click.playbackRate = 1.7 + Math.random() * 0.5;
-      click.play().catch(() => {});
-    });
-  });
+  }
 }
 
 export function scrambleLoaded() {

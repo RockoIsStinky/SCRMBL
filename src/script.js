@@ -321,7 +321,7 @@ async function playScramble() {
   for (const move of scrambleVec) {
     scrambling = true;
     turn();
-    await moveToRot(move);
+    await moveToRot(move, 200);
   }
   scrambling = false;
   await handleCards();
@@ -368,7 +368,7 @@ async function handleCards() {
       }
     } else {
       if (compareGrids(patterns[currPattern].grid, cubeFaces)) {
-        if ((patterns[currPattern].name = "Solved Cube"))
+        if (patterns[currPattern].name === "Solved Cube")
           totalCards = totalCards.filter((card) => card.name !== "Full Face");
         console.log(patterns[currPattern].name + ": true on cube");
         totalCards.push(

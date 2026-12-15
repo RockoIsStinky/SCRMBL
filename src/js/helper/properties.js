@@ -120,6 +120,33 @@ export const properties = {
     B: "z",
   },
 
+  // buh buh buh pluh blmbaba
+  oppositeMoves: {
+    R: "R'",
+    "R'": "R",
+    R2: "R2",
+
+    L: "L'",
+    "L'": "L",
+    L2: "L2",
+
+    U: "U'",
+    "U'": "U",
+    U2: "U2",
+
+    D: "D'",
+    "D'": "D",
+    D2: "D2",
+
+    F: "F'",
+    "F'": "F",
+    F2: "F2",
+
+    B: "B'",
+    "B'": "B",
+    B2: "B2",
+  },
+
   // for the final face spin
   layerMultiplier: {
     F: -1,

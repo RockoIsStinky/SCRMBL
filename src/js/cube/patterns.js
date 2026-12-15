@@ -495,6 +495,30 @@ export const patterns = [
     ],
     rotatable: "true",
   },
+  {
+    name: "Letter P",
+    tier: "anomaly",
+    type: "shape",
+    exp: 3500,
+    grid: [
+      ["X", "+", "+"],
+      ["X", "+", "+"],
+      ["X", "+", "X"],
+    ],
+    rotatable: "true",
+  },
+  {
+    name: "Letter P",
+    tier: "anomaly",
+    type: "shape",
+    exp: 3500,
+    grid: [
+      ["+", "+", "X"],
+      ["+", "+", "X"],
+      ["X", "+", "X"],
+    ],
+    rotatable: "true",
+  },
 
   {
     name: "Letter L",
@@ -679,7 +703,7 @@ export const patterns = [
     name: "Teewee",
     tier: "uncommon",
     type: "shape",
-    exp: 800,
+    exp: 900,
     grid: [
       ["X", "+", "X"],
       ["+", "+", "+"],
