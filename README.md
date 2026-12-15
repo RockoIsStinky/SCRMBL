@@ -1,5 +1,5 @@
 # SCRMBL 
-https://hackatime.hackclub.com/api/v1/badge/U0BN6TX5LTH/project/CubeRng
+![image](https://hackatime.hackclub.com/api/v1/badge/U0BN6TX5LTH/project/CubeRng)
 
 An RNG and skill-based game website, made by a cuber for cubers & gamblers!! You get one seed-based scramble each day, and share it with your cubing/gambling friends <img src="https://emoji.slack-edge.com/T09V59WQY1E/gambling/3dc7d20d7f000f1b.gif" width="20" alt="gambling">
 
@@ -66,3 +66,4 @@ Hi reviewers! A little background on this project: I originally made this for Ci
 - **Procedural SFX:** Generated using [GLORB](https://github.io) by Matteo Bassi.
 - **Asset Packs:** Audio assets by [Kenney](https://kenney.nl) (CC0 1.0 Universal).
 - **Sound Effects:** Additional CC0 sound effects sourced from [Freesound](https://freesound.org) (including recordings by [MrFossy](https://freesound.org), [Funky_Audio](https://freesound.org/people/Funky_Audio/) and [Pixabay](https://pixabay.com).
+
