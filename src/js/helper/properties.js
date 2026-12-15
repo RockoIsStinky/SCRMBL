@@ -17,6 +17,8 @@ export const properties = {
   pieceScale: 0.17,
 
   pxCount: 256,
+  // for highlighting N shit
+  animatedMaterials: [],
   // mmm primary internals
   innerMaterial: new THREE.MeshPhysicalMaterial({
     color: 0xffffff,

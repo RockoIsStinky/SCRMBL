@@ -178,7 +178,11 @@ setupLight(scene);
 scene.add(cube);
 
 cubeTools.initCube();
+console.log("pices go br: ", pieces.length);
 highlightTools.initHitboxes();
+
+console.log(properties.animatedMaterials.length);
+console.log(properties.animatedMaterials);
 
 const referrer = !document.referrer.includes("leaderboards.html");
 
@@ -215,12 +219,9 @@ function animate() {
     camera.zoom = larp(camera.zoom, 1, 0.08);
     camera.updateProjectionMatrix();
   }
-  for (const piece of pieces) {
-    piece.traverse((child) => {
-      if (!child.material || !child.material.targetCol) return;
 
-      child.material.color.lerp(child.material.targetCol, 0.1);
-    });
+  for (const material of properties.animatedMaterials) {
+    material.color.lerp(material.targetCol, 0.15);
   }
   clock.update();
   const frameDt = Math.min(clock.getDelta(), 0.05);
@@ -237,9 +238,11 @@ function handleGeneration() {
   finalSeed = "";
   let completedCount = 0;
   scrambleVec.length = 0;
-
-  for (let i = 0; i < 8; i++) {
-    finalSeed += String(Math.floor(Math.random() * 10));
+  if (finalSeed.length === 0) {
+    // so we avoid empty scrambles (except for like 0.00000001)
+    for (let i = 0; i < 8; i++) {
+      finalSeed += String(Math.floor(Math.random() * 10));
+    }
   }
   scrambleVec.push(...genScramb(parseInt(finalSeed, 10)));
 
@@ -706,6 +709,14 @@ cubeRender.addEventListener("pointermove", (e) => {
 window.addEventListener("setupShit", () => {
   setupSounds();
   textInteraction();
+  for (const piece of pieces) {
+    // cache the materials
+    piece.traverse((child) => {
+      if (child.material?.targetCol) {
+        properties.animatedMaterials.push(child.material);
+      }
+    });
+  }
 });
 
 loadLeaderboard();

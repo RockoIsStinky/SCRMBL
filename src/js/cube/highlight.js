@@ -111,7 +111,7 @@ export function highlightHelp({
       if (!facePiece.material?.targetCol) continue;
       facePiece.material.targetCol
         .set(facePiece.material.oldCol)
-        .multiplyScalar(2.25);
+        .multiplyScalar(2.4);
     }
   }
 

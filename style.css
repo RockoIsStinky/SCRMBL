@@ -1015,10 +1015,14 @@ input[type="number"] {
   border: none;
   border-radius: var(--button-radius);
   padding: 0;
-  max-width: 600px;
-  width: 900%;
+  max-width: 820px;
+  width: 90%;
   background-color: var(--accent-col);
   box-shadow: 0px 0px 20px var(--accent-glow-col);
+}
+
+.flex {
+  display: flex;
 }
 
 .popup[open] {
@@ -1056,20 +1060,36 @@ input[type="number"] {
 }
 
 .popupContent {
-  padding: 24px;
+  padding: 24px 24px;
   position: relative;
   display: flex;
-  justify-content: center;
   flex-direction: column;
   gap: 20px;
+  border: 2px solid var(--bright-col);
+  border-radius: var(--button-radius);
 }
 
 .popup button {
-  width: 100%;
+  justify-self: right;
+  margin-right: 0;
+  width: fit-content;
+  font-size: clamp(1.5rem, 6vw, 4rem);
+  padding: 0 2rem;
+}
+
+#vietmentioned {
+  opacity: 0.6;
+  margin-left: 4vw;
+  align-self: center;
 }
 
 .popup p {
-  text-align: center !important;
+  text-align: left !important;
+}
+
+.popup h3 {
+  text-align: left;
+  font-size: 3rem !important;
 }
 
 .pop {
