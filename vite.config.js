@@ -13,6 +13,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "index.html"),
         leaderboards: resolve(__dirname, "leaderboard/leaderboards.html"),
+        seedlookup: resolve(__dirname, "seedlookup/seedlookup.html"),
       },
     },
   },

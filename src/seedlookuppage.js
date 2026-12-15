@@ -257,11 +257,13 @@ async function playScramble(rst) {
 }
 
 scrambleBtn.addEventListener("click", (event) => {
-  if (!scrambleBtn.classList.contains("down-visible")) {
-    if (scrambleVec.length === 0 && seedInput.value) findScramble(false);
-  } else {
-    scrambleBtn.classList.remove("down-visible");
-    findScramble(true);
+  if (seedInput.value) {
+    if (!scrambleBtn.classList.contains("down-visible")) {
+      if (scrambleVec.length === 0) findScramble(false);
+    } else {
+      scrambleBtn.classList.remove("down-visible");
+      findScramble(true);
+    }
   }
 });
 
