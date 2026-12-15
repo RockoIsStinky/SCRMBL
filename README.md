@@ -1,4 +1,6 @@
 # SCRMBL 
+https://hackatime.hackclub.com/api/v1/badge/U0BN6TX5LTH/project/CubeRng
+
 An RNG and skill-based game website, made by a cuber for cubers & gamblers!! You get one seed-based scramble each day, and share it with your cubing/gambling friends <img src="https://emoji.slack-edge.com/T09V59WQY1E/gambling/3dc7d20d7f000f1b.gif" width="20" alt="gambling">
 
 <p align="center">
