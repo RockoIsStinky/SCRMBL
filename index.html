@@ -72,16 +72,25 @@
           the leaderboard to become a speedcubing larper
         </p>
       </div>
+      <div class="popupOverlay"></div>
     </dialog>
 
     <dialog id="wagerPopup" class="popup">
       <div class="popupContent">
-
-            <h3>WAGER</h3>
-
-
-        <div id="wagerCardContainer">
+        <h3>WAGER</h3>
+        <input
+          type="text"
+          id="wagerSearch"
+          name="wagerSearch"
+          autocomplete="off"
+          autocorrect="off"
+          placeholder="search for a card"
+          minlength="0"
+          maxlength="100"
+        />
+        <div id="wagerCardContainer"></div>
       </div>
+      <div class="popupOverlay"></div>
     </dialog>
 
     <p class="facepopup hidden">double click to select a face</p>

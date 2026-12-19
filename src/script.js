@@ -179,10 +179,10 @@ setupLight(scene);
 
 scene.add(cube);
 
-initWager();
 cubeTools.initCube();
 console.log("pices go br: ", pieces.length);
 highlightTools.initHitboxes();
+initWager();
 
 console.log(properties.animatedMaterials.length);
 console.log(properties.animatedMaterials);
@@ -353,16 +353,8 @@ function loadWagerCards() {
 
     let cardCurrEXP = cardItem.exp;
 
-    if (cardElementsMap.has(cardKey)) {
-      const existingCardCount = cardElementsMap.get(cardKey);
-      existingCardCount.count.textContent = `x${count}`;
-      existingCardCount.faces.push(cardItem.face);
-      existingCardCount.faceElement.textContent = "Face: ??";
-      continue;
-    }
-
-    // much better now! messy returns but whatever
-    const newCard = maekCard(wagerCardContainer, cardItem, cardCurrEXP);
+    // wager card, no extras needed (false)
+    const newCard = maekCard(wagerCardContainer, cardItem, cardCurrEXP, false);
 
     cardElementsMap.set(cardKey, {
       count: newCard[0],
@@ -372,10 +364,31 @@ function loadWagerCards() {
   }
 }
 
+const wagerPopup = document.getElementById("wagerPopup");
+const wagerSearch = document.getElementById("wagerSearch");
+let prevSearched = null;
+
+function updateWagerSearch() {
+  const query = wagerSearch.value.trim().toLowerCase();
+  const searchedPatterns = patterns.filter((p) =>
+    p.name.toLowerCase().includes(query),
+  );
+  // so we can stop constant reloading since its anoying on the animations
+  const currSearched = searchedPatterns.map((p) => p.name).join("|");
+  if (currSearched === prevSearched) return;
+  prevSearched = currSearched;
+  wagerCards = searchedPatterns.map(
+    (p) => new Card(p.name, "??", p.exp, p.tier),
+  );
+  loadWagerCards();
+}
+
 function wager() {
-  const wagerPopup = document.getElementById("wagerPopup");
   loadWagerCards();
   wagerPopup.showModal();
+  wagerSearch.addEventListener("input", () => {
+    updateWagerSearch();
+  });
 }
 
 async function playScramble() {
@@ -491,7 +504,7 @@ async function handleCards() {
     animateEXP();
 
     // much better now! messy returns but whatever
-    const newCard = maekCard(cardContainer, cardItem, cardCurrEXP);
+    const newCard = maekCard(cardContainer, cardItem, cardCurrEXP, true);
 
     cardElementsMap.set(cardKey, {
       count: newCard[0],
