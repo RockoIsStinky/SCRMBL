@@ -118,7 +118,9 @@ const cubeTools = cubeHelp({
 });
 
 let totalCards = [];
+let wagerCards = [];
 const totalCardsMap = new Map();
+const wagerCardsMap = new Map();
 const patternTools = patternRecog({
   pieces,
   opposites: properties.opposites,
@@ -177,6 +179,7 @@ setupLight(scene);
 
 scene.add(cube);
 
+initWager();
 cubeTools.initCube();
 console.log("pices go br: ", pieces.length);
 highlightTools.initHitboxes();
@@ -317,8 +320,63 @@ const shareHTML = `
 `;
 
 genBtn.addEventListener("click", (event) => {
-  if (scrambleVec.length === 0) handleGeneration();
+  if (genBtn.classList.contains("wager")) {
+    console.log("wager time woo");
+    wager();
+  } else if (scrambleVec.length === 0) handleGeneration();
 });
+
+function initWager() {
+  for (let i = 0; i < patterns.length; i++) {
+    wagerCards.push(
+      new Card(patterns[i].name, "??", patterns[i].exp, patterns[i].tier),
+    );
+  }
+}
+
+function loadWagerCards() {
+  const cardElementsMap = new Map();
+
+  const wagerCardContainer = document.getElementById("wagerCardContainer");
+  wagerCardContainer.innerHTML = "";
+  // sort it so it wont be jumbeled up
+  wagerCards.sort((a, b) => {
+    const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
+    const rankB = properties.rarityIndex[b.rarity.toLowerCase()] || 99;
+    return rankA - rankB;
+  });
+
+  for (const cardItem of wagerCards) {
+    const cardKey = `${cardItem.name}`;
+    const count = (wagerCardsMap.get(cardKey) || 0) + 1;
+    wagerCardsMap.set(cardKey, count);
+
+    let cardCurrEXP = cardItem.exp;
+
+    if (cardElementsMap.has(cardKey)) {
+      const existingCardCount = cardElementsMap.get(cardKey);
+      existingCardCount.count.textContent = `x${count}`;
+      existingCardCount.faces.push(cardItem.face);
+      existingCardCount.faceElement.textContent = "Face: ??";
+      continue;
+    }
+
+    // much better now! messy returns but whatever
+    const newCard = maekCard(wagerCardContainer, cardItem, cardCurrEXP);
+
+    cardElementsMap.set(cardKey, {
+      count: newCard[0],
+      faces: [cardItem.face],
+      faceElement: newCard[1],
+    });
+  }
+}
+
+function wager() {
+  const wagerPopup = document.getElementById("wagerPopup");
+  loadWagerCards();
+  wagerPopup.showModal();
+}
 
 async function playScramble() {
   for (const move of scrambleVec) {
@@ -386,13 +444,6 @@ async function handleCards() {
     }
   }
 
-  // sort it so it wont be jumbeled up
-  totalCards.sort((a, b) => {
-    const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
-    const rankB = properties.rarityIndex[b.rarity.toLowerCase()] || 99;
-    return rankA - rankB;
-  });
-
   let expAnimationActive = false;
 
   async function animateEXP() {
@@ -408,6 +459,13 @@ async function handleCards() {
     expCount.textContent = "EXP: " + totalEXP;
     expAnimationActive = false;
   }
+
+  // sort it so it wont be jumbeled up
+  totalCards.sort((a, b) => {
+    const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
+    const rankB = properties.rarityIndex[b.rarity.toLowerCase()] || 99;
+    return rankA - rankB;
+  });
 
   for (const cardItem of totalCards) {
     const cardKey = `${cardItem.name}`;

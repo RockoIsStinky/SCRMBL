@@ -53,13 +53,15 @@ html::-webkit-scrollbar {
   display: none;
 }
 
-body::after {
+html::after,
+dialog::after,
+[popover]::after {
   content: "";
   position: fixed;
   inset: 0;
-  width: 100%;
+  width: 100vw;
   height: 100vh;
-  z-index: 999999;
+  z-index: 2147483647;
   pointer-events: none;
   background-image:
     url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="4" height="4" viewBox="0 0 4 4"><circle cx="2" cy="2" r="1.2" fill="black" opacity="0.35"/><circle cx="2" cy="2" r="0.8" fill="black" opacity="0.15"/></svg>'),
@@ -91,14 +93,13 @@ h1 {
 h2 {
   user-select: none;
   padding: 0;
-  color: var(--accent-col);
+  color: var(--bright-col);
   text-align: center;
   font-family: "Buse", sans-serif;
   font-size: clamp(2rem, 6.25rem, 6.25rem);
   font-weight: 400;
-  margin-top: 0;
-  margin-bottom: 0;
-  filter: drop-shadow(0 0 0.625rem var(--accent-glow-col));
+  margin: 0;
+  filter: drop-shadow(0 5px 0px rgba(0, 0, 0, 0.462));
 }
 
 h3 {
@@ -208,10 +209,16 @@ canvas {
   padding: 0.3125rem;
   border-radius: var(--button-radius);
   color: rgb(241, 163, 8);
-  filter: drop-shadow(0 0 0.3125rem rgb(241, 163, 8));
 }
 
 #cardContainer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+#wagerCardContainer {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -229,6 +236,15 @@ canvas {
   }
 }
 
+#wagerPopup .card {
+  width: 100%;
+}
+
+#wagerPopup {
+  background-color: var(--dark-col);
+  box-shadow: none;
+}
+
 .card {
   cursor: grab;
   margin: 0.325rem auto;
@@ -241,24 +257,27 @@ canvas {
   animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
   transition: all 0.35s cubic-bezier(0.5, 2, 0.1, 0.8);
 }
-
 .cardBottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
+.card:active {
+  box-shadow: 0 0 10px var(--accent-glow-col);
+}
+
 .card:active * {
-  color: #ffbb00;
+  color: var(--accent-col);
 }
 
 .card:active .line {
-  background-color: #ffbb00;
+  background-color: var(--accent-col);
 }
 
 .card:active .cardCount {
-  background-color: #ffbb00;
-  color: #0e120e;
+  background-color: var(--accent-col);
+  color: var(--dark-col);
 }
 
 .genNum {
@@ -1014,7 +1033,7 @@ input[type="number"] {
 .popup {
   border: none;
   border-radius: var(--button-radius);
-  padding: 0;
+  padding: 0 0;
   max-width: 820px;
   width: 90%;
   background-color: var(--accent-col);
@@ -1028,9 +1047,11 @@ input[type="number"] {
 .popup[open] {
   animation: popity 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
-.popup[open]::backdrop {
-  opacity: 1;
+dialog[open]::backdrop,
+[popover]:popover-open::backdrop {
+  background: transparent;
 }
+
 @starting-style {
   .popup[open]::backdrop {
     opacity: 0;
@@ -1056,7 +1077,7 @@ input[type="number"] {
 
 .popup::backdrop {
   background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(30px);
 }
 
 .popupContent {
@@ -1069,7 +1090,7 @@ input[type="number"] {
   border-radius: var(--button-radius);
 }
 
-.popup button {
+.ok {
   justify-self: right;
   margin-right: 0;
   width: fit-content;
@@ -1083,11 +1104,11 @@ input[type="number"] {
   align-self: center;
 }
 
-.popup p {
+.left p {
   text-align: left !important;
 }
 
-.popup h3 {
+.left h3 {
   text-align: left;
   font-size: 3rem !important;
 }

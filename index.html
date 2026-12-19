@@ -54,23 +54,33 @@
       <div class="popupContent">
         <div class="flex">
           <div>
-            <h3>WHAT EVEN IS</h3>
-            <h3 class="flex">
+            <h3 class="left">WHAT EVEN IS</h3>
+            <h3 class="flex left">
               THIS?
-              <p id="vietmentioned">viet mentioned -></p>
+              <p id="vietmentioned left">viet mentioned -></p>
             </h3>
           </div>
-          <button class="close pop" onclick="this.closest('dialog').close()">
+          <button class="close pop ok" onclick="this.closest('dialog').close()">
             👌
           </button>
         </div>
 
-        <p>
+        <p class="left">
           Press the scramble button, And it will give you a certain seed &
           scramble! after the cube is scrambled, you will get different patterns
           on the cube with different rarity and exps, finally add your name to
           the leaderboard to become a speedcubing larper
         </p>
+      </div>
+    </dialog>
+
+    <dialog id="wagerPopup" class="popup">
+      <div class="popupContent">
+
+            <h3>WAGER</h3>
+
+
+        <div id="wagerCardContainer">
       </div>
     </dialog>
 
@@ -80,7 +90,7 @@
       <h3 class="genNum softglow hidden interactable" id="genNum">10428523</h3>
       <p class="scramble softglow hidden" id="scramble">R U R F</p>
       <div class="btnContainer">
-        <button class="genbtn" id="generate">Scramble Cube</button>
+        <button class="genbtn wager pop" id="generate">Wager Stakes</button>
       </div>
       <p class="expCount hidden">EXP: 0</p>
     </div>
