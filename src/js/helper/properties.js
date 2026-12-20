@@ -61,7 +61,7 @@ export const properties = {
     common: 1,
     uncommon: 2,
     rare: 3,
-    anomally: 4,
+    anomaly: 4,
     epic: 5,
     mythic: 6,
   },

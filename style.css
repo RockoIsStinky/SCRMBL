@@ -159,6 +159,16 @@ canvas {
   margin: 0 0;
   padding: 0 6px;
 }
+
+#wagerTitle {
+  position: relative;
+  font-size: 5rem;
+  align-self: center;
+  top: -10px;
+
+  border-bottom: 15px solid var(--bright-col);
+
+}
 .subtitle {
   display: flex;
   justify-content: center;
@@ -817,7 +827,6 @@ input[type="number"] {
   }
 }
 
-/* Mobile adjustments */
 @media (max-width: 40rem) {
   h1 {
     font-size: 4rem;
@@ -1021,18 +1030,21 @@ input[type="number"] {
   margin-top: 10px;
 }
 .popup {
-  overflow: 0;
+  overflow: hidden;
   border: 2px solid var(--bright-col);
   border-radius: var(--button-radius);
   padding: 0 0;
   max-width: 820px;
   width: 90%;
+  max-height: 85vh;
   background-color: var(--accent-col);
   box-shadow: 0px 0px 20px var(--accent-glow-col);
 }
 
 .flex {
   display: flex;
+  align-items: center;
+  gap: 30px;
 }
 
 .popup[open] {
@@ -1077,6 +1089,7 @@ dialog[open]::backdrop,
   display: flex;
   flex-direction: column;
   gap: 20px;
+  max-height: 85vh;
   border-radius: var(--button-radius);
   overflow-y: auto;
 }
@@ -1118,23 +1131,18 @@ input::placeholder {
 .ok {
   justify-self: right;
   margin-right: 0;
-  width: fit-content;
+  width: 50%;
+  padding: 2.5% 0;
   font-size: clamp(1.5rem, 6vw, 4rem);
-  padding: 0 2rem;
 }
 
-#vietmentioned {
-  opacity: 0.6;
-  margin-left: 4vw;
-  align-self: center;
-}
 
 .left p {
   text-align: left !important;
 }
 
 .left h3 {
-  text-align: left;
+  text-align: left !important;
   font-size: 3rem !important;
 }
 
