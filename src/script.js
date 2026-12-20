@@ -361,6 +361,9 @@ function loadWagerCards() {
       faces: [cardItem.face],
       faceElement: newCard[1],
     });
+    newCard[2].addEventListener('click', () => {
+      newCard[2].classList.toggle("pop");
+    })
   }
 }
 
