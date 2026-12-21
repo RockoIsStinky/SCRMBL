@@ -40,6 +40,5 @@ export function maekCard(parent, cardItem, expCount, extra) {
   newCard.appendChild(newBottom);
   Object.assign(newCard.dataset, cardItem);
   parent.prepend(newCard);
-
   return [cardCount, newFace, newCard];
 }

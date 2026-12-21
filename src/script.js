@@ -31,7 +31,7 @@ import { setupPostProcessing } from "./js/scene/postprocessing.js";
 import { maekCard } from "./js/ui/cards.js";
 import { initLoading } from "./js/animations/loading.js";
 
-import "./js/ui/popups.js"
+import "./js/ui/popups.js";
 
 import { larp, delay } from "./js/helper/functions.js";
 import {
@@ -337,10 +337,8 @@ function initWager() {
   }
 }
 
-const toggleItem = (arr, item) => 
-  arr.includes(item) 
-    ? arr.filter(i => i !== item) 
-    : [...arr, item];
+const toggleItem = (arr, item) =>
+  arr.includes(item) ? arr.filter((i) => i !== item) : [...arr, item];
 
 function loadWagerCards() {
   const cardElementsMap = new Map();
@@ -369,11 +367,11 @@ function loadWagerCards() {
       faces: [cardItem.face],
       faceElement: newCard[1],
     });
-    newCard[2].addEventListener('click', () => {
-      // toggleespam 
-      newCard[2].classList.toggle("pop");      
-      selectedWagers = toggleItem(selectedWagers, cardItem.name); 
-    })
+    newCard[2].addEventListener("click", () => {
+      // toggleespam
+      newCard[2].classList.toggle("pop");
+      selectedWagers = toggleItem(selectedWagers, cardItem.name);
+    });
   }
 }
 
@@ -401,6 +399,14 @@ function wager() {
   wagerPopup.showModal();
   wagerSearch.addEventListener("input", () => {
     updateWagerSearch();
+  });
+}
+
+async function checkWager() {
+  selectedWagers.forEach((wager) => {
+    const wagerExp = patterns.find((i) => i.name == wager).exp;
+    const wagerMultipler = Math.pow(wagerExp / 100, 0.65);
+    const payoutExp = wagerExp * wagerMultipler;
   });
 }
 
@@ -746,6 +752,8 @@ initSpinnyBoi({
     facePopup.classList.add("hidden");
 
     await handleCards();
+
+    await checkWager();
 
     addUsername(totalEXP, finalSeed);
     addShare();
