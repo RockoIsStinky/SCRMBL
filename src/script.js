@@ -79,6 +79,9 @@ const loader = new GLTFLoader();
 let finishedCards = false;
 let faceShot = false;
 
+// legendary generate button
+let genBtn;
+
 const clock = new THREE.Timer();
 
 let currentHighlightedFace = null;
@@ -239,6 +242,106 @@ function animate() {
 
 animate();
 
+function initWager() {
+  for (let i = 0; i < patterns.length; i++) {
+    wagerCards.push(
+      new Card(patterns[i].name, "??", patterns[i].exp, patterns[i].tier),
+    );
+  }
+}
+
+const toggleItem = (arr, item) =>
+  arr.includes(item) ? arr.filter((i) => i !== item) : [...arr, item];
+
+function loadWagerCards() {
+  const cardElementsMap = new Map();
+
+  const wagerCardContainer = document.getElementById("wagerCardContainer");
+  wagerCardContainer.innerHTML = "";
+  // sort it so it wont be jumbeled up
+  wagerCards.sort((a, b) => {
+    const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
+    const rankB = properties.rarityIndex[b.rarity.toLowerCase()] || 99;
+    return rankA - rankB;
+  });
+
+  for (const cardItem of wagerCards) {
+    const cardKey = `${cardItem.name}`;
+    const count = (wagerCardsMap.get(cardKey) || 0) + 1;
+    wagerCardsMap.set(cardKey, count);
+
+    let cardCurrEXP = cardItem.exp;
+
+    // wager card, no extras needed (false)
+    const newCard = maekCard(wagerCardContainer, cardItem, cardCurrEXP, false);
+
+    cardElementsMap.set(cardKey, {
+      count: newCard[0],
+      faces: [cardItem.face],
+      faceElement: newCard[1],
+    });
+    newCard[2].addEventListener("click", () => {
+      // toggleespam
+      newCard[2].classList.toggle("pop");
+      selectedWagers = toggleItem(selectedWagers, cardItem.name);
+    });
+  }
+}
+
+const wagerPopup = document.getElementById("wagerPopup");
+const wagerSearch = document.getElementById("wagerSearch");
+const wagerBtn = document.getElementById("wagerBtn");
+let prevSearched = null;
+
+function updateWagerSearch() {
+  const query = wagerSearch.value.trim().toLowerCase();
+  const searchedPatterns = patterns.filter((p) =>
+    p.name.toLowerCase().includes(query),
+  );
+  // so we can stop constant reloading since its anoying on the animations
+  const currSearched = searchedPatterns.map((p) => p.name).join("|");
+  if (currSearched === prevSearched) return;
+  prevSearched = currSearched;
+  wagerCards = searchedPatterns.map(
+    (p) => new Card(p.name, "??", p.exp, p.tier),
+  );
+  loadWagerCards();
+}
+
+function wager() {
+  // i love async
+  loadWagerCards();
+  wagerPopup.showModal();
+  wagerSearch.addEventListener("input", () => {
+    updateWagerSearch();
+  });
+  wagerBtn.addEventListener("click", () => {
+    wagerSelected();
+  });
+}
+
+async function checkWager() {
+  selectedWagers.forEach((wager) => {
+    const wagerExp = patterns.find((i) => i.name == wager).exp;
+    const wagerMultipler = Math.pow(wagerExp / 100, 0.65);
+    const payoutExp = wagerExp * wagerMultipler;
+
+    totalEXP += payoutExp;
+  });
+}
+
+const genBtnHTML = `<button class="genbtn" id="generate">Scramble Cube</button>`;
+
+function wagerSelected() {
+  buttonContainer.innerHTML = "";
+  buttonContainer.insertAdjacentHTML("beforeend", genBtnHTML);
+  genBtn = document.getElementById("generate");
+
+  genBtn.addEventListener("click", (event) => {
+    if (scrambleVec.length === 0) handleGeneration();
+  });
+}
+
 // once i click the gen btn it generates the scramble
 function handleGeneration() {
   finalSeed = "";
@@ -304,7 +407,6 @@ function handleGeneration() {
 let totalEXP = 0;
 let currEXP = 0;
 
-const genBtn = document.getElementById("generate");
 const genNum = document.getElementById("genNum");
 const scramText = document.getElementById("scramble");
 const cardContainer = document.getElementById("cardContainer");
@@ -322,93 +424,11 @@ const shareHTML = `
   </button>
 `;
 
-genBtn.addEventListener("click", (event) => {
-  if (genBtn.classList.contains("wager")) {
-    console.log("wager time woo");
-    wager();
-  } else if (scrambleVec.length === 0) handleGeneration();
+const startWager = document.getElementById("startWager");
+startWager.addEventListener("click", () => {
+  console.log("wager time woo");
+  wager();
 });
-
-function initWager() {
-  for (let i = 0; i < patterns.length; i++) {
-    wagerCards.push(
-      new Card(patterns[i].name, "??", patterns[i].exp, patterns[i].tier),
-    );
-  }
-}
-
-const toggleItem = (arr, item) =>
-  arr.includes(item) ? arr.filter((i) => i !== item) : [...arr, item];
-
-function loadWagerCards() {
-  const cardElementsMap = new Map();
-
-  const wagerCardContainer = document.getElementById("wagerCardContainer");
-  wagerCardContainer.innerHTML = "";
-  // sort it so it wont be jumbeled up
-  wagerCards.sort((a, b) => {
-    const rankA = properties.rarityIndex[a.rarity.toLowerCase()] || 99;
-    const rankB = properties.rarityIndex[b.rarity.toLowerCase()] || 99;
-    return rankA - rankB;
-  });
-
-  for (const cardItem of wagerCards) {
-    const cardKey = `${cardItem.name}`;
-    const count = (wagerCardsMap.get(cardKey) || 0) + 1;
-    wagerCardsMap.set(cardKey, count);
-
-    let cardCurrEXP = cardItem.exp;
-
-    // wager card, no extras needed (false)
-    const newCard = maekCard(wagerCardContainer, cardItem, cardCurrEXP, false);
-
-    cardElementsMap.set(cardKey, {
-      count: newCard[0],
-      faces: [cardItem.face],
-      faceElement: newCard[1],
-    });
-    newCard[2].addEventListener("click", () => {
-      // toggleespam
-      newCard[2].classList.toggle("pop");
-      selectedWagers = toggleItem(selectedWagers, cardItem.name);
-    });
-  }
-}
-
-const wagerPopup = document.getElementById("wagerPopup");
-const wagerSearch = document.getElementById("wagerSearch");
-let prevSearched = null;
-
-function updateWagerSearch() {
-  const query = wagerSearch.value.trim().toLowerCase();
-  const searchedPatterns = patterns.filter((p) =>
-    p.name.toLowerCase().includes(query),
-  );
-  // so we can stop constant reloading since its anoying on the animations
-  const currSearched = searchedPatterns.map((p) => p.name).join("|");
-  if (currSearched === prevSearched) return;
-  prevSearched = currSearched;
-  wagerCards = searchedPatterns.map(
-    (p) => new Card(p.name, "??", p.exp, p.tier),
-  );
-  loadWagerCards();
-}
-
-function wager() {
-  loadWagerCards();
-  wagerPopup.showModal();
-  wagerSearch.addEventListener("input", () => {
-    updateWagerSearch();
-  });
-}
-
-async function checkWager() {
-  selectedWagers.forEach((wager) => {
-    const wagerExp = patterns.find((i) => i.name == wager).exp;
-    const wagerMultipler = Math.pow(wagerExp / 100, 0.65);
-    const payoutExp = wagerExp * wagerMultipler;
-  });
-}
 
 async function playScramble() {
   for (const move of scrambleVec) {

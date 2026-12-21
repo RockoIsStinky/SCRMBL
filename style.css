@@ -89,8 +89,6 @@ h1 {
   filter: drop-shadow(0 10px 0 var(--button-under));
 }
 
-
-
 h2 {
   user-select: none;
   padding: 0;
@@ -103,7 +101,6 @@ h2 {
   color: var(--accent-col);
   filter: drop-shadow(0 5px 0 var(--button-under));
 }
-
 
 h3 {
   user-select: none;
@@ -171,7 +168,6 @@ canvas {
   top: -10px;
 
   border-bottom: 15px solid var(--bright-col);
-
 }
 .subtitle {
   display: flex;
@@ -382,7 +378,8 @@ button:active {
   box-shadow: 0 0 0 var(--button-under);
 }
 
-.genbtn {
+.genbtn,
+#startWager {
   cursor: grab;
   position: relative;
   top: -80px;
@@ -1132,7 +1129,6 @@ input[type="number"] {
   overflow-y: auto;
 }
 
-
 .popupContent {
   padding: 24px 24px;
   position: relative;
@@ -1173,7 +1169,6 @@ input[type="number"] {
   margin: 0;
 }
 
-
 input::placeholder {
   text-align: center;
   color: var(--bright-col);
@@ -1187,7 +1182,6 @@ input::placeholder {
   padding: 2.5% 0;
   font-size: clamp(1.5rem, 6vw, 4rem);
 }
-
 
 .left p {
   text-align: left !important;
