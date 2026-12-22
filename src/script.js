@@ -270,6 +270,8 @@ function loadWagerCards() {
     const count = (wagerCardsMap.get(cardKey) || 0) + 1;
     wagerCardsMap.set(cardKey, count);
 
+    if (cardElementsMap.has(cardKey)) continue; // removes duplicates
+
     let cardCurrEXP = cardItem.exp;
 
     // wager card, no extras needed (false)
@@ -280,10 +282,13 @@ function loadWagerCards() {
       faces: [cardItem.face],
       faceElement: newCard[1],
     });
+    if (selectedWagers.includes(cardKey.toLowerCase())) {
+      newCard[2].classList.add("pop");
+    }
     newCard[2].addEventListener("click", () => {
       // toggleespam
       newCard[2].classList.toggle("pop");
-      selectedWagers = toggleItem(selectedWagers, cardItem.name);
+      selectedWagers = toggleItem(selectedWagers, cardKey.toLowerCase());
     });
   }
 }
@@ -322,11 +327,19 @@ function wager() {
 
 async function checkWager() {
   selectedWagers.forEach((wager) => {
-    const wagerExp = patterns.find((i) => i.name == wager).exp;
+    const wagerExp = patterns.find((i) => i.name.toLowerCase() == wager).exp;
     const wagerMultipler = Math.pow(wagerExp / 100, 0.65);
     const payoutExp = wagerExp * wagerMultipler;
 
     totalEXP += payoutExp;
+    console.log(
+      "wager true on: " +
+        wager +
+        " mutliplier: " +
+        wagerMultipler +
+        " payout: " +
+        payoutExp,
+    );
   });
 }
 
