@@ -325,8 +325,9 @@ function wager() {
   });
 }
 
+let addedWagerContainer = false;
 async function checkWager() {
-  selectedWagers.forEach((wager) => {
+  for (const wager of selectedWagers) {
     const targetName = String(wager).trim().toLowerCase();
     const matchedPattern = totalCards.find(
       (i) => i.name.trim().toLowerCase() === targetName,
@@ -334,16 +335,21 @@ async function checkWager() {
     if (!matchedPattern) {
       console.log("no patterns found for: ", wager);
       return;
+    } else {
+      if (!addedWagerContainer) {
+        cardContainer.insertAdjacentHTML("beforeend", sucessfulWagerHTML);
+        addedWagerContainer = false;
+      }
     }
 
     const wagerExp = Number(matchedPattern.exp) || 0;
-    const wagerMultiplier = Math.pow(wagerExp / 100, 0.65);
+    const wagerMultiplier = Math.pow(wagerExp / 100, 0.3);
     const payoutExp = wagerExp * wagerMultiplier;
+    totalEXP = Math.trunc(Number(totalEXP) + payoutExp); // remove decimals
 
     loadSucessfulWagers(wager, 1, payoutExp);
-
-    totalEXP = Math.trunc(Number(totalEXP) + payoutExp); // remove decimals
-  });
+    await delay(Math.min(Math.max(payoutExp, 100), 1000));
+  }
 }
 
 function wagerSelected() {
@@ -789,7 +795,6 @@ initSpinnyBoi({
     facePopup.classList.add("hidden");
 
     await handleCards();
-    cardContainer.insertAdjacentHTML("beforeend", sucessfulWagerHTML);
 
     await checkWager();
 
