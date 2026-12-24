@@ -227,6 +227,19 @@ canvas {
   gap: 0;
 }
 
+#sucessfulWagerContainer {
+  background-color: var(--pop-col);
+  padding: 1rem 2rem;
+  border-radius: var(--button-radius);
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+#sucessfulWagerContainer h3 {
+  border-bottom: 6px solid var(--bright-col);
+  margin-bottom: 5px;
+}
+
 #wagerCardContainer {
   display: flex;
   justify-content: center;
@@ -787,7 +800,7 @@ input[type="number"] {
   caret-shape: block;
   caret-animation: manual;
   display: block;
-  margin: 0 min(35vw, 37.5rem) -20px;
+  margin: 0 min(35vw, 37.5rem) -10px;
   padding: min(2vw, 1.125rem);
   height: 0.2rem;
   text-align: center;

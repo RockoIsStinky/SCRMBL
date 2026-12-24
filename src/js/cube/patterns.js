@@ -421,7 +421,7 @@ export const patterns = [
 
   {
     // the og dih,
-    name: "Wierdly Shaped Spaceship",
+    name: "Weirdly Shaped Spaceship",
     tier: "epic",
     type: "shape",
     exp: 12500,

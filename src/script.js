@@ -31,6 +31,8 @@ import { setupPostProcessing } from "./js/scene/postprocessing.js";
 import { maekCard } from "./js/ui/cards.js";
 import { initLoading } from "./js/animations/loading.js";
 
+import { loadSucessfulWagers } from "./js/ui/wagers.js";
+
 import "./js/ui/popups.js";
 
 import { larp, delay } from "./js/helper/functions.js";
@@ -78,9 +80,6 @@ const loader = new GLTFLoader();
 // events
 let finishedCards = false;
 let faceShot = false;
-
-// legendary generate button
-let genBtn;
 
 const clock = new THREE.Timer();
 
@@ -322,37 +321,33 @@ function wager() {
   });
   wagerBtn.addEventListener("click", () => {
     wagerSelected();
+    if (scrambleVec.length === 0) handleGeneration();
   });
 }
 
 async function checkWager() {
   selectedWagers.forEach((wager) => {
-    const wagerExp = patterns.find((i) => i.name.toLowerCase() == wager).exp;
-    const wagerMultipler = Math.pow(wagerExp / 100, 0.65);
-    const payoutExp = wagerExp * wagerMultipler;
-
-    totalEXP += payoutExp;
-    console.log(
-      "wager true on: " +
-        wager +
-        " mutliplier: " +
-        wagerMultipler +
-        " payout: " +
-        payoutExp,
+    const targetName = String(wager).trim().toLowerCase();
+    const matchedPattern = totalCards.find(
+      (i) => i.name.trim().toLowerCase() === targetName,
     );
+    if (!matchedPattern) {
+      console.log("no patterns found for: ", wager);
+      return;
+    }
+
+    const wagerExp = Number(matchedPattern.exp) || 0;
+    const wagerMultiplier = Math.pow(wagerExp / 100, 0.65);
+    const payoutExp = wagerExp * wagerMultiplier;
+
+    loadSucessfulWagers(wager, 1, payoutExp);
+
+    totalEXP = Math.trunc(Number(totalEXP) + payoutExp); // remove decimals
   });
 }
 
-const genBtnHTML = `<button class="genbtn" id="generate">Scramble Cube</button>`;
-
 function wagerSelected() {
   buttonContainer.innerHTML = "";
-  buttonContainer.insertAdjacentHTML("beforeend", genBtnHTML);
-  genBtn = document.getElementById("generate");
-
-  genBtn.addEventListener("click", (event) => {
-    if (scrambleVec.length === 0) handleGeneration();
-  });
 }
 
 // once i click the gen btn it generates the scramble
@@ -373,7 +368,6 @@ function handleGeneration() {
   scramText.textContent = scrambleVec.join(" ");
   genNum.textContent = "SEED: " + finalSeed;
   scramText.dataset.split = "false";
-  genBtn.classList.add("down");
   textInteraction();
   scrambleLoaded();
 
@@ -436,6 +430,17 @@ const shareHTML = `
     <img class="shareicon" src="${shareIcon}" alt="share" />
   </button>
 `;
+
+const sucessfulWagerHTML = `
+      <div id="sucessfulWagerContainer">
+        <h3>SUCESSFUL WAGERS</h3>
+        <div style="display: flex">
+          <div id="wagerItems" style="margin-right: auto">
+          </div>
+          <div id="wagerEXPs" style="margin-left: auto">
+          </div>
+        </div>
+      </div>`;
 
 const startWager = document.getElementById("startWager");
 startWager.addEventListener("click", () => {
@@ -573,7 +578,6 @@ async function handleCards() {
 function addShare() {
   // this just adds the sharing button :D
   if (buttonContainer && !buttonShareSpawn) {
-    genBtn.remove();
     buttonContainer.insertAdjacentHTML("beforeend", shareHTML);
     addShareAudio();
     buttonShareSpawn = true;
@@ -785,6 +789,7 @@ initSpinnyBoi({
     facePopup.classList.add("hidden");
 
     await handleCards();
+    cardContainer.insertAdjacentHTML("beforeend", sucessfulWagerHTML);
 
     await checkWager();
 
