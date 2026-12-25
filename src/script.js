@@ -334,6 +334,9 @@ async function checkWager() {
     );
     if (!matchedPattern) {
       console.log("no patterns found for: ", wager);
+      const wagerEXP = patterns[wager].exp;
+      const expLoss = Math.pow(wagerEXP / 100, 0.3);
+      totalEXP = Math.trunc(Number(totalEXP) - expLoss);
       return;
     } else {
       if (!addedWagerContainer) {
