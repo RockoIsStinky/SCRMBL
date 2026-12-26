@@ -261,19 +261,20 @@ canvas {
   align-items: center;
 }
 
-.wagerItemExp {
+.wagerItems span,
+.wagerItemExp,
+.wagerItemExp span {
   font-family: "Buse", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
   margin: 0;
-}
-
-.wagerItems span {
-  margin: 0;
-  font-family: "Buse", sans-serif;
+  white-space: nowrap;
 }
 
 .wagerEXPs {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 0.5rem;
   text-align: right;
 }
