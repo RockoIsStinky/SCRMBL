@@ -347,7 +347,7 @@ async function checkWager() {
         cardContainer.insertAdjacentHTML("beforeend", failedWagerHTML);
         addedFailedWagerContainer = true;
       }
-      loadWager(wager, 1, expLoss, "-");
+      loadWager("#failedWagerContainer", wager, 1, expLoss, "-");
       await delay(Math.min(Math.max(expLoss, 100), 1000));
     } else {
       const wagerEXP = Number(matchedPattern.exp) || 0;
@@ -362,7 +362,13 @@ async function checkWager() {
           cardContainer.insertAdjacentHTML("beforeend", sucessfulWagerHTML);
           addedSucessfulWagerContainer = true;
         }
-        const ui = loadWager(wager, 1, expPayout, "+");
+        const ui = loadWager(
+          "#sucessfulWagerContainer",
+          wager,
+          1,
+          expPayout,
+          "+",
+        );
         sucessfulWagerMap.set(targetName, {
           count: 1,
           totalPayout: expPayout,
@@ -372,10 +378,7 @@ async function checkWager() {
       } else {
         existing.count += 1;
         existing.totalPayout += expPayout;
-
-        existing.ui.item.textContent =
-          String(wager).toUpperCase() + " | " + existing.count + "X";
-
+        existing.ui.countItem.textContent = `${existing.count}X`;
         existing.ui.animateEXP(existing.totalPayout);
       }
     }
@@ -468,26 +471,22 @@ const shareHTML = `
 `;
 
 const sucessfulWagerHTML = `
-      <div id="sucessfulWagerContainer">
-        <h3>SUCESSFUL WAGERS</h3>
-        <div style="display: flex">
-          <div id="wagerItems" style="margin-right: auto">
-          </div>
-          <div id="wagerEXPs" style="margin-left: auto">
-          </div>
-        </div>
-      </div>`;
+<div id="sucessfulWagerContainer">
+  <h3>SUCESSFUL WAGERS</h3>
+  <div style="display: flex">
+    <div class="wagerItems" style="margin-right: auto"></div>
+    <div class="wagerEXPs" style="margin-left: auto"></div>
+  </div>
+</div>`;
 
 const failedWagerHTML = `
-      <div id="failedWagerContainer">
-        <h3>FAILED WAGERS</h3>
-        <div style="display: flex">
-          <div id="wagerItems" style="margin-right: auto">
-          </div>
-          <div id="wagerEXPs" style="margin-left: auto">
-          </div>
-        </div>
-      </div>`;
+<div id="failedWagerContainer">
+  <h3>LOST WAGERS</h3>
+  <div style="display: flex">
+    <div class="wagerItems" style="margin-right: auto"></div>
+    <div class="wagerEXPs" style="margin-left: auto"></div>
+  </div>
+</div>`;
 
 const startWager = document.getElementById("startWager");
 startWager.addEventListener("click", () => {

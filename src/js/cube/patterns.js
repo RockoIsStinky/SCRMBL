@@ -904,7 +904,7 @@ export const patterns = [
     // my favorite patter :D
     name: "B-2 Spirit",
     tier: "anomaly",
-    type: "3d",
+    type: "shape",
     exp: 9500,
     grid: [
       ["+", "+", "+"],

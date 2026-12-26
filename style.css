@@ -109,7 +109,7 @@ h3 {
   text-align: center;
   letter-spacing: 2px !important;
   font-family: "Blocky", sans-serif;
-  font-size: 2rem;
+  font-size: clamp(1.25rem, 4vw, 2rem);
   letter-spacing: 0.3125rem;
   font-weight: 100;
   margin: 0;
@@ -228,8 +228,20 @@ canvas {
 }
 
 #sucessfulWagerContainer {
+  width: 75%;
   border: 2px solid var(--bright-col);
   background-color: var(--pop-col);
+  padding: 1rem 2rem;
+  border-radius: var(--button-radius);
+  margin-top: 5px;
+  margin-bottom: 10px;
+  animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
+}
+
+#failedWagerContainer {
+  width: 75%;
+  border: 2px solid var(--accent-col);
+  background-color: var(--dark-col);
   padding: 1rem 2rem;
   border-radius: var(--button-radius);
   margin-top: 5px;
@@ -241,20 +253,35 @@ canvas {
   border-bottom: 6px solid var(--bright-col);
   margin-bottom: 5px;
 }
+
+.wagerItems {
+  display: grid !important;
+  grid-template-columns: max-content max-content max-content;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+.wagerItemExp {
+  font-family: "Buse", sans-serif;
+  margin: 0;
+}
+
+.wagerItems span {
+  margin: 0;
+  font-family: "Buse", sans-serif;
+}
+
+.wagerEXPs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: right;
+}
+
 #failedWagerContainer h3 {
   color: var(--accent-col);
   border-bottom: 6px solid var(--accent-col);
   margin-bottom: 5px;
-}
-
-#failedWagerContainer {
-  border: 2px solid var(--accent-col);
-  background-color: var(--dark-col);
-  padding: 1rem 2rem;
-  border-radius: var(--button-radius);
-  margin-top: 5px;
-  margin-bottom: 10px;
-  animation: slideUp 0.6s cubic-bezier(0.075, 0.82, 0.165, 1) 1 none;
 }
 
 #wagerCardContainer {
@@ -515,6 +542,7 @@ button:active {
   overflow: hidden;
   flex-shrink: 0;
   margin-top: 1.75rem;
+  margin-bottom: 0;
   padding: 0.625rem 1rem;
 }
 
@@ -859,7 +887,8 @@ input[type="number"] {
 
 @media (max-width: 40rem) {
   h1 {
-    font-size: 4rem;
+    font-size: 5.6rem;
+    filter: drop-shadow(0 5px 0 var(--button-under));
   }
 
   h2 {
