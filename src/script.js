@@ -31,7 +31,7 @@ import { setupPostProcessing } from "./js/scene/postprocessing.js";
 import { maekCard } from "./js/ui/cards.js";
 import { initLoading } from "./js/animations/loading.js";
 
-import { loadSucessfulWagers } from "./js/ui/wagers.js";
+import { loadWager } from "./js/ui/wagers.js";
 
 import "./js/ui/popups.js";
 
@@ -325,8 +325,11 @@ function wager() {
   });
 }
 
-let addedWagerContainer = false;
+let addedSucessfulWagerContainer = false;
+let addedFailedWagerContainer = false;
+
 async function checkWager() {
+  const sucessfulWagerMap = new Map();
   for (const wager of selectedWagers) {
     const targetName = String(wager).trim().toLowerCase();
     const matchedPattern = totalCards.find(
@@ -334,24 +337,48 @@ async function checkWager() {
     );
     if (!matchedPattern) {
       console.log("no patterns found for: ", wager);
-      const wagerEXP = patterns[wager].exp;
-      const expLoss = Math.pow(wagerEXP / 100, 0.3);
-      totalEXP = Math.trunc(Number(totalEXP) - expLoss);
-      return;
+      const wagerEXP = patterns.find(
+        (i) => i.name.trim().toLowerCase() === targetName,
+      ).exp;
+      const expLoss = Math.trunc(wagerEXP * 0.45);
+      console.log("expLoss: ", expLoss);
+      totalEXP = Math.max(0, Number(totalEXP) - expLoss); // prevent < 0
+      if (!addedFailedWagerContainer) {
+        cardContainer.insertAdjacentHTML("beforeend", failedWagerHTML);
+        addedFailedWagerContainer = true;
+      }
+      loadWager(wager, 1, expLoss, "-");
+      await delay(Math.min(Math.max(expLoss, 100), 1000));
     } else {
-      if (!addedWagerContainer) {
-        cardContainer.insertAdjacentHTML("beforeend", sucessfulWagerHTML);
-        addedWagerContainer = false;
+      const wagerEXP = Number(matchedPattern.exp) || 0;
+      const wagerMultiplier = Math.pow(wagerEXP / 100, 0.4);
+      const expPayout = wagerEXP * wagerMultiplier;
+      totalEXP = Math.trunc(Number(totalEXP) + expPayout);
+
+      const existing = sucessfulWagerMap.get(targetName); // storing for updating the count
+
+      if (!existing) {
+        if (!addedSucessfulWagerContainer) {
+          cardContainer.insertAdjacentHTML("beforeend", sucessfulWagerHTML);
+          addedSucessfulWagerContainer = true;
+        }
+        const ui = loadWager(wager, 1, expPayout, "+");
+        sucessfulWagerMap.set(targetName, {
+          count: 1,
+          totalPayout: expPayout,
+          ui: ui,
+        });
+        await delay(Math.min(Math.max(expPayout, 100), 1400));
+      } else {
+        existing.count += 1;
+        existing.totalPayout += expPayout;
+
+        existing.ui.item.textContent =
+          String(wager).toUpperCase() + " | " + existing.count + "X";
+
+        existing.ui.animateEXP(existing.totalPayout);
       }
     }
-
-    const wagerExp = Number(matchedPattern.exp) || 0;
-    const wagerMultiplier = Math.pow(wagerExp / 100, 0.3);
-    const payoutExp = wagerExp * wagerMultiplier;
-    totalEXP = Math.trunc(Number(totalEXP) + payoutExp); // remove decimals
-
-    loadSucessfulWagers(wager, 1, payoutExp);
-    await delay(Math.min(Math.max(payoutExp, 100), 1000));
   }
 }
 
@@ -443,6 +470,17 @@ const shareHTML = `
 const sucessfulWagerHTML = `
       <div id="sucessfulWagerContainer">
         <h3>SUCESSFUL WAGERS</h3>
+        <div style="display: flex">
+          <div id="wagerItems" style="margin-right: auto">
+          </div>
+          <div id="wagerEXPs" style="margin-left: auto">
+          </div>
+        </div>
+      </div>`;
+
+const failedWagerHTML = `
+      <div id="failedWagerContainer">
+        <h3>FAILED WAGERS</h3>
         <div style="display: flex">
           <div id="wagerItems" style="margin-right: auto">
           </div>

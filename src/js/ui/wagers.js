@@ -1,4 +1,5 @@
-export function loadSucessfulWagers(name, count, exp) {
+export function loadWager(name, count, exp, character) {
+  console.log("exp received:", exp);
   const wagerItems = document.querySelector("#wagerItems");
   const wagerEXPs = document.querySelector("#wagerEXPs");
 
@@ -7,22 +8,30 @@ export function loadSucessfulWagers(name, count, exp) {
   console.log("wager true on: ", name);
 
   item.textContent = name.toUpperCase() + " | " + count + "X";
-  payoutItem.textContent = "+0 EXP";
+  payoutItem.textContent = character + "0 EXP";
 
   wagerItems.appendChild(item);
   wagerEXPs.appendChild(payoutItem);
 
-  const duration = 3000;
-  const startTime = performance.now();
+  let currEXP = 0;
 
-  function animate(now) {
-    const t = Math.min((now - startTime) / duration, 1);
-    const currentEXP = Math.trunc(exp * t);
+  function animateEXP(targetEXP) {
+    const startEXP = currEXP;
+    const duration = 3000;
+    const startTime = performance.now();
+    function animate(now) {
+      const t = Math.min((now - startTime) / duration, 1);
+      currEXP = Math.trunc(startEXP + (targetEXP - startEXP) * t);
 
-    payoutItem.textContent = "+" + currentEXP + " EXP";
+      payoutItem.textContent = character + currEXP + " EXP";
 
-    if (t < 1) requestAnimationFrame(animate);
+      if (t < 1) requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
   }
 
-  requestAnimationFrame(animate);
+  animateEXP(exp);
+
+  return { item, animateEXP };
 }

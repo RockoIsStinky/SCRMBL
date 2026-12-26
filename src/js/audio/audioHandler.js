@@ -132,9 +132,9 @@ export function scrambleLoading(enabler) {
   // the entire point of the pool is that we can rapid fire audios
   if (!scrambleLoading.pool) {
     scrambleLoading.pool = Array.from({ length: 6 }, () => {
-      const a = new Audio(clickURL);
+      const a = new Audio(cardHoverURL);
       a.preservesPitch = false;
-      a.volume = 0.2;
+      a.volume = 0.3;
       return a;
     });
     scrambleLoading.index = 0;
