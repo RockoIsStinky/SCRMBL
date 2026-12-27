@@ -610,10 +610,11 @@ export const patterns = [
   },
 
   {
+    // faek dih not og
     name: "DIH",
     tier: "epic",
     type: "shape",
-    exp: 67000,
+    exp: 16700,
     grid: [
       ["+", "+", "+"],
       ["X", "+", "X"],
@@ -929,7 +930,7 @@ export const patterns = [
     name: "Solved Cube",
     tier: "epic",
     type: "entire",
-    exp: 12000,
+    exp: 120000,
     grid: [
       [
         ["G", "G", "G"],
