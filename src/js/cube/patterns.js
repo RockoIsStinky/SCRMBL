@@ -930,7 +930,7 @@ export const patterns = [
     name: "Solved Cube",
     tier: "epic",
     type: "entire",
-    exp: 120000,
+    exp: 9999,
     grid: [
       [
         ["G", "G", "G"],

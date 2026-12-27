@@ -15,6 +15,9 @@ import { SimplexNoise } from "three/addons/math/SimplexNoise.js";
 // share icon bruh
 import shareIcon from "../assets/share.svg";
 
+//auth
+import { initAuth } from "./js/auth.js";
+
 // theese are all the helper fucntions
 import { patterns } from "./js/cube/patterns.js";
 import { cubeHelp } from "./js/cube/cube.js";
@@ -894,4 +897,5 @@ window.addEventListener("setupShit", () => {
   }
 });
 
+await initAuth();
 loadLeaderboard();

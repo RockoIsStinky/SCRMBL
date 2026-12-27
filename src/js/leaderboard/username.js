@@ -1,8 +1,9 @@
 import { addUser } from "./leaderboards";
+import { getUsername, setUsername } from "../auth";
 
 const midContainer = document.getElementById("midContainer");
-// username html for the input
-const usernameHTML = `    
+
+const usernameHTML = `
 <div id="usernameContainer">
   <h3>Enter Username</h3>
   <div id="usernameInputContainer">
@@ -12,23 +13,43 @@ const usernameHTML = `
       name="username"
       autocomplete="off"
       autocorrect="off"
-      placeholder="rockothechud67"
+      placeholder="choose your username (1 time only)"
       minlength="4"
       maxlength="16"
     />
     <button id="leaderboardAdd">add</button>
   </div>
 </div>`;
-export function addUsername(exp, seed) {
+
+export async function addUsername(exp, seed) {
+  const username = await getUsername();
+  console.log("saved username: ", username);
+  console.log("username exists: ", !!username);
+
+  if (username) {
+    await addUser(username, exp, seed);
+    return;
+  }
+
   midContainer.insertAdjacentHTML("beforeend", usernameHTML);
+
   const userInput = document.getElementById("username");
   const leaderboardAdd = document.getElementById("leaderboardAdd");
-  leaderboardAdd.addEventListener(
-    "click",
-    () => {
-      addUser(userInput.value, exp, seed);
+
+  leaderboardAdd.addEventListener("click", async () => {
+    const value = userInput.value.trim();
+
+    if (value.length < 4 || value.length > 16) return;
+
+    try {
+      await setUsername(value);
+      await addUser(value, exp, seed);
+
       leaderboardAdd.textContent = "added!";
-    },
-    { once: true },
-  );
+      leaderboardAdd.disabled = true;
+    } catch (error) {
+      console.error(error);
+      leaderboardAdd.textContent = "try again";
+    }
+  });
 }
