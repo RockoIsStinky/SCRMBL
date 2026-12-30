@@ -774,6 +774,30 @@ export const patterns = [
     rotatable: "true",
   },
   {
+    name: "Lightning",
+    tier: "uncommon",
+    type: "shape",
+    exp: 950,
+    grid: [
+      ["+", "+", "X"],
+      ["X", "+", "X"],
+      ["X", "+", "+"],
+    ],
+    rotatable: "true",
+  },
+  {
+    name: "Lightning",
+    tier: "uncommon",
+    type: "shape",
+    exp: 950,
+    grid: [
+      ["X", "+", "+"],
+      ["X", "+", "X"],
+      ["+", "+", "X"],
+    ],
+    rotatable: "true",
+  },
+  {
     name: "Cleveland Z",
     tier: "uncommon",
     type: "shape",

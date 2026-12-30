@@ -346,6 +346,7 @@ async function checkWager() {
       const expLoss = Math.trunc(wagerEXP * 0.45);
       console.log("expLoss: ", expLoss);
       totalEXP = Math.max(0, Number(totalEXP) - expLoss); // prevent < 0
+      animateEXP();
       if (!addedFailedWagerContainer) {
         cardContainer.insertAdjacentHTML("beforeend", failedWagerHTML);
         addedFailedWagerContainer = true;
@@ -357,6 +358,7 @@ async function checkWager() {
       const wagerMultiplier = Math.pow(wagerEXP / 100, 0.4);
       const expPayout = wagerEXP * wagerMultiplier;
       totalEXP = Math.trunc(Number(totalEXP) + expPayout);
+      animateEXP();
 
       const existing = sucessfulWagerMap.get(targetName); // storing for updating the count
 
