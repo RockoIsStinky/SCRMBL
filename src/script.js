@@ -509,6 +509,22 @@ async function playScramble() {
   await handleCards();
 }
 
+let expAnimationActive = false;
+
+async function animateEXP() {
+  // i might change the curve later
+  if (expAnimationActive) return;
+  expAnimationActive = true;
+  while (totalEXP - currEXP > 0.1) {
+    currEXP = larp(currEXP, totalEXP, 0.25); // larp larp larp sahur
+    expCount.textContent = "EXP: " + Math.floor(currEXP);
+    await delay(30);
+  }
+  currEXP = totalEXP;
+  expCount.textContent = "EXP: " + totalEXP;
+  expAnimationActive = false;
+}
+
 async function handleCards() {
   // reset everything
   expCount.classList.remove("hidden");
@@ -563,22 +579,6 @@ async function handleCards() {
         );
       }
     }
-  }
-
-  let expAnimationActive = false;
-
-  async function animateEXP() {
-    // i might change the curve later
-    if (expAnimationActive) return;
-    expAnimationActive = true;
-    while (totalEXP - currEXP > 0.1) {
-      currEXP = larp(currEXP, totalEXP, 0.25); // larp larp larp sahur
-      expCount.textContent = "EXP: " + Math.floor(currEXP);
-      await delay(30);
-    }
-    currEXP = totalEXP;
-    expCount.textContent = "EXP: " + totalEXP;
-    expAnimationActive = false;
   }
 
   // sort it so it wont be jumbeled up
