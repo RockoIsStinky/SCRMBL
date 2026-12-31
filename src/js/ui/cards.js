@@ -8,6 +8,9 @@ export function maekCard(parent, cardItem, expCount, extra) {
   const newInform = document.createElement("div");
   const newBottom = document.createElement("div");
 
+  const patternGrid = document.createElement("div");
+  patternGrid.className = "patternGrid";
+
   let newFace;
   let cardCount;
   newTitleContainer.className = "titleContainer";
@@ -23,6 +26,31 @@ export function maekCard(parent, cardItem, expCount, extra) {
   newTitleContainer.appendChild(newRarity);
   newInform.appendChild(newEXP);
   newBottom.appendChild(newInform);
+
+  const cellClasses = {
+    "+": "positiveCell",
+    R: "redCell",
+    G: "greenCell",
+    B: "blueCell",
+    O: "orangeCell",
+    W: "whiteCell",
+    Y: "yellowCell",
+  };
+
+  if (cardItem.type !== "entire") {
+    for (let row = 0; row < cardItem.grid.length; row++) {
+      for (let col = 0; col < cardItem.grid[row].length; col++) {
+        const symbol = cardItem.grid[row][col];
+        const cellClass = cellClasses[symbol] || "negativeCell";
+
+        patternGrid.insertAdjacentHTML(
+          "beforeend",
+          `<div class="${cellClass}"></div>`,
+        );
+      }
+    }
+    newTitle.appendChild(patternGrid);
+  }
 
   if (extra) {
     newFace = document.createElement("p");

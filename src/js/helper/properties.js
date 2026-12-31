@@ -3,11 +3,13 @@ import * as THREE from "three";
 let roughness = 0; // face material roughness, i like it shiny because of uv coat
 
 export class Card {
-  constructor(name, face, exp, rarity) {
+  constructor(name, face, exp, rarity, type, grid) {
     this.name = name;
     this.face = face;
     this.exp = exp;
     this.rarity = rarity;
+    this.type = type;
+    this.grid = grid;
   }
 }
 

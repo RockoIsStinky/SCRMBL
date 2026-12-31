@@ -1289,3 +1289,50 @@ button.pop:active,
   text-align: center;
   padding-bottom: 20px;
 }
+
+.patternGrid {
+  display: inline-grid;
+  vertical-align: middle;
+  grid-template-columns: repeat(3, 2fr);
+  gap: 0.1rem;
+  width: 30px;
+  margin-left: 10px;
+}
+
+.patternGrid > div {
+  border-radius: 20%;
+  aspect-ratio: 1;
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.278);
+}
+
+.positiveCell {
+  background-color: var(--bright-col);
+}
+
+.negativeCell {
+  background-color: rgba(19, 10, 0, 0.361);
+}
+
+.redCell {
+  background-color: rgb(217, 55, 33);
+}
+
+.orangeCell {
+  background-color: rgb(255, 98, 0);
+}
+
+.blueCell {
+  background-color: rgb(18, 86, 244);
+}
+
+.greenCell {
+  background-color: rgb(27, 158, 77);
+}
+
+.whiteCell {
+  background-color: var(--bright-col);
+}
+
+.yellowCell {
+  background-color: rgb(242, 226, 0);
+}

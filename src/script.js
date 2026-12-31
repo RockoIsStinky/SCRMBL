@@ -247,7 +247,7 @@ animate();
 function initWager() {
   for (let i = 0; i < patterns.length; i++) {
     wagerCards.push(
-      new Card(patterns[i].name, "??", patterns[i].exp, patterns[i].tier),
+      new Card(patterns[i].name, "??", patterns[i].exp, patterns[i].tier, patterns[i].type, patterns[i].grid),
     );
   }
 }
