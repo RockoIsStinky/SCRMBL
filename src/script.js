@@ -600,6 +600,7 @@ async function handleCards() {
   });
 
   for (const cardItem of totalCards) {
+    console.log(cardItem);
     const cardKey = `${cardItem.name}`;
     const count = (totalCardsMap.get(cardKey) || 0) + 1;
     totalCardsMap.set(cardKey, count);
@@ -610,7 +611,7 @@ async function handleCards() {
       const existingCardCount = cardElementsMap.get(cardKey);
       existingCardCount.count.textContent = `x${count}`;
       existingCardCount.faces.push(cardItem.face);
-      existingCardCount.faceElement.textContent =
+      existingCardCount.faceElement.textConOtent =
         "Face: " + existingCardCount.faces.join(", ");
       totalEXP += cardCurrEXP;
       animateEXP();
@@ -884,7 +885,9 @@ cubeRender.addEventListener("pointerdown", (e) => {
 
       state.dragPivX = rect.left + ((center.x + 1) * rect.width) / 2;
       state.dragPivY = rect.top + ((1 - center.y) * rect.height) / 2;
-      createFaceRot(hit.object.name, cube);
+      if (!state.activeRotGroup) {
+        createFaceRot(hit.object.name, cube);
+      }
     }
   }
 

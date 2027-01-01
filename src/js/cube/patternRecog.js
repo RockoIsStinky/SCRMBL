@@ -36,7 +36,7 @@ export function patternRecog({
       faceGrid[2][1] == opposites[face] ||
       faceGrid[1][2] == opposites[face]
     ) {
-      totalCards.push(new Card("Opposite Edge", face, 150, "Common"));
+      totalCards.push(new Card("Opposite Edge", face, 150, "Common", "piece"));
     }
   }
   // match the grids together, there are 3 different types

@@ -37,7 +37,7 @@ export function maekCard(parent, cardItem, expCount, extra) {
     Y: "yellowCell",
   };
 
-  if (cardItem.type !== "entire") {
+  if (cardItem.type !== "entire" && cardItem.type !== "piece") {
     for (let row = 0; row < cardItem.grid.length; row++) {
       for (let col = 0; col < cardItem.grid[row].length; col++) {
         const symbol = cardItem.grid[row][col];
