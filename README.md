@@ -42,19 +42,17 @@ This is kind of an unprofessional README, but I don't really know how to write a
      Network: use --host to expose
      press h + enter to show help 
 ## FOR REVIEWERS
-Hi reviewers! A little background on this project: I originally made this for Citadel on September 10, however it got canceled so I used it for Phantom instead. Just wanna note that!
+Hi reviewers! A little background on this project: I originally made this for Citadel on September 10, however, it got canceled so I used it for Phantom instead. Just wanna note that!
    ### USE OF AI
-   - I did use Replit when creating the face highlight because no matter what I did, it didn't work. However, the jank solution that ended up in the project was completely made from scratch by me :D (and yes, I'm proud of it)
-   - Aside from that, I did use multiple resources from the Google Search AI Recommendations; not sure if that counts as AI or not
+   - AI was asked and used for debugging, mostly in sorting/face recog
 
 ## WHAT IS PLANNED
 - [ ] PLL & OLL Recog
 - [X] Better Patterns
-- [ ] Juicy SFX 🧃 
-- [ ] Login & User System
-- [ ] Leaderboards & Seed Searcher
-- [ ] Seed Maker
-- [ ] Cube Choices
+- [X] Juicy SFX 🧃 
+- [X] Login & User System
+- [X] Leaderboards & Seed Searcher
+- [X] Seed Maker
 
 ## Credits
 - **4×4 Bayer Dithering** by [kbjwes77](https://www.shadertoy.com/user/kbjwes77), adapted for Three.js and compatibility.
