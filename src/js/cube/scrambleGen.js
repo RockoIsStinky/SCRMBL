@@ -15,7 +15,10 @@ export function mulberry32(seed) {
 // randomly generates the seed and the length of the scramble
 export function genScramb(seed) {
   const random = mulberry32(seed);
-  const length = Math.floor(random() * 25);
+  const length = Math.floor(random() * 20);
+  if (length === 0) {
+    return genScramb(seed + 1); // recursion brrr, this prevents empty scrambles
+  }
   const scramble = [];
   let previousFace = -1;
   for (let i = 0; i < length; i++) {

@@ -285,7 +285,14 @@ async function handleCards() {
     for (let j = 0; j < patterns.length; j++) {
       if (matchPattern(patterns[j], faceGrid, face)) {
         totalCards.push(
-          new Card(patterns[j].name, face, patterns[j].exp, patterns[j].tier),
+          new Card(
+            patterns[j].name,
+            face,
+            patterns[j].exp,
+            patterns[j].tier,
+            patterns[j].type,
+            patterns[j].grid,
+          ),
         );
       }
     }
@@ -312,33 +319,31 @@ async function handleCards() {
   }
 
   for (const cardItem of totalCards) {
+    console.log(cardItem);
     const cardKey = `${cardItem.name}`;
     const count = (totalCardsMap.get(cardKey) || 0) + 1;
     totalCardsMap.set(cardKey, count);
+
     let cardCurrEXP = cardItem.exp;
 
     if (cardElementsMap.has(cardKey)) {
       const existingCardCount = cardElementsMap.get(cardKey);
-      existingCardCount.count.textContent = `x${count}`; // the x is for like x3, x4
+      existingCardCount.count.textContent = `x${count}`;
       existingCardCount.faces.push(cardItem.face);
-      existingCardCount.faceElement.textContent =
-        "Face: " + existingCardCount.faces.join(", "); // R, U, F blabalbbla
-      if (
-        cardItem.name.toUpperCase() === "FULL FACE" &&
-        existingCardCount.faces.length === 6
-      ) {
-        cardCurrEXP = cardCurrEXP * 6 * 6 - cardItem.exp * 5;
-      }
+      existingCardCount.faceElement.textConOtent =
+        "Face: " + existingCardCount.faces.join(", ");
       totalEXP += cardCurrEXP;
       animateEXP();
 
       await delay(850);
       continue;
     }
+
     totalEXP += cardCurrEXP;
     animateEXP();
-    finishedCards = true;
-    const newCard = maekCard(cardContainer, cardItem, cardCurrEXP);
+
+    // much better now! messy returns but whatever
+    const newCard = maekCard(cardContainer, cardItem, cardCurrEXP, true);
 
     cardElementsMap.set(cardKey, {
       count: newCard[0],
@@ -348,6 +353,7 @@ async function handleCards() {
     loadCard(newCard[2]);
     await delay(Math.min(Math.max(cardItem.exp, 400), 4000));
   }
+  facePopup.classList.remove("hidden");
   finishedCards = true;
 }
 
