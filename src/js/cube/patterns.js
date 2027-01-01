@@ -306,9 +306,9 @@ export const patterns = [
     type: "color",
     exp: 75000,
     grid: [
-      ["B", "Y", "B"],
-      ["Y", "G", "Y"],
-      ["B", "Y", "B"],
+      ["G", "Y", "G"],
+      ["Y", "B", "Y"],
+      ["G", "Y", "G"],
     ],
     rotatable: "false",
   },
@@ -345,9 +345,9 @@ export const patterns = [
     type: "color",
     exp: 90000,
     grid: [
-      ["W", "W", "Y"],
-      ["Y", "Y", "W"],
-      ["G", "W", "G"],
+      ["W", "W", "O"],
+      ["O", "O", "W"],
+      ["O", "W", "W"],
     ],
     rotatable: "true",
   },
@@ -386,8 +386,8 @@ export const patterns = [
     exp: 65000,
     grid: [
       ["R", "R", "R"],
-      ["B", "Y", "B"],
-      ["Y", "Y", "Y"],
+      ["B", "W", "B"],
+      ["R", "R", "R"],
     ],
     rotatable: "true",
   },
@@ -699,6 +699,18 @@ export const patterns = [
     ],
     rotatable: "true",
   },
+  {
+    name: "Helmet",
+    tier: "uncommon",
+    type: "shape",
+    exp: 950,
+    grid: [
+      ["+", "+", "+"],
+      ["+", "X", "+"],
+      ["X", "X", "X"],
+    ],
+    rotatable: "true",
+  },
 
   {
     name: "Teewee",
@@ -712,6 +724,7 @@ export const patterns = [
     ],
     rotatable: "true",
   },
+
   {
     name: "Cross",
     tier: "uncommon",
@@ -935,6 +948,31 @@ export const patterns = [
       ["+", "+", "+"],
       ["X", "+", "+"],
       ["X", "X", "+"],
+    ],
+    rotatable: "true",
+  },
+  {
+    name: "Flip Off",
+    tier: "anomaly",
+    type: "shape",
+    exp: 5200,
+    grid: [
+      ["X", "+", "X"],
+      ["+", "+", "+"],
+      ["+", "+", "+"],
+    ],
+    rotatable: "true",
+  },
+  {
+    // my favorite patter :D
+    name: "Mace",
+    tier: "anomaly",
+    type: "shape",
+    exp: 7150,
+    grid: [
+      ["X", "+", "+"],
+      ["X", "+", "+"],
+      ["+", "X", "X"],
     ],
     rotatable: "true",
   },

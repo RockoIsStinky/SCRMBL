@@ -247,7 +247,14 @@ animate();
 function initWager() {
   for (let i = 0; i < patterns.length; i++) {
     wagerCards.push(
-      new Card(patterns[i].name, "??", patterns[i].exp, patterns[i].tier, patterns[i].type, patterns[i].grid),
+      new Card(
+        patterns[i].name,
+        "??",
+        patterns[i].exp,
+        patterns[i].tier,
+        patterns[i].type,
+        patterns[i].grid,
+      ),
     );
   }
 }
@@ -310,7 +317,7 @@ function updateWagerSearch() {
   if (currSearched === prevSearched) return;
   prevSearched = currSearched;
   wagerCards = searchedPatterns.map(
-    (p) => new Card(p.name, "??", p.exp, p.tier),
+    (p) => new Card(p.name, "??", p.exp, p.tier, p.type, p.grid),
   );
   loadWagerCards();
 }
@@ -560,6 +567,8 @@ async function handleCards() {
               face,
               patterns[currPattern].exp,
               patterns[currPattern].tier,
+              patterns[currPattern].type,
+              patterns[currPattern].grid,
             ),
           );
         }
@@ -575,6 +584,8 @@ async function handleCards() {
             "all",
             patterns[currPattern].exp,
             patterns[currPattern].tier,
+            patterns[currPattern].type,
+            patterns[currPattern].grid,
           ),
         );
       }
